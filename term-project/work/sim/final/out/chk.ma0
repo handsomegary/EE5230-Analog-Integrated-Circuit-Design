@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE 'final op.sp sanity check: open-loop ac + op'
+ gain_db          ugf              ph               pm              
+ temper           alter#          
+  9.00050e+01      4.74501e+06     -1.20564e+02      5.94365e+01    
+  2.50000e+01     1               

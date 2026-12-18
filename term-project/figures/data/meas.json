@@ -1,0 +1,161 @@
+{
+ "10_closed-stepn.mt0": [
+  {
+   "init": "4.00029e-01",
+   "final": "1.00075e-01",
+   "hlimit": "1.00375e-01",
+   "llimit": "9.97752e-02",
+   "htime": "2.99704e-06",
+   "ltime": "2.81202e-06",
+   "neg_settling_h": "9.97038e-07",
+   "neg_settling_l": "8.12018e-07",
+   "neg_settling": "9.97038e-07",
+   "v10": "3.70034e-01",
+   "v90": "1.30071e-01",
+   "srn_time": "1.85276e-07",
+   "srn": "1.29517e+06",
+   "initd": "2.99954e-01",
+   "finald": "-2.99954e-01",
+   "srnd_time": "1.73196e-07",
+   "srn_diff": "2.77100e+06",
+   "overshoot": "9.87077e-02",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "11_closed-cmstep.mt0": [
+  {
+   "cm_init": "2.50039e-01",
+   "cm_final": "2.69511e-01",
+   "cm_peak": "2.71314e-01",
+   "cm_overshoot_pct": "9.26318e+00",
+   "vod_dev": "4.20463e-04",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "12_closed-startup.mt0": [
+  {
+   "vop_end": "2.50031e-01",
+   "von_end": "2.50031e-01",
+   "vx_end": "3.60071e-01",
+   "idd_end": "-1.23576e-04",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "1_ac.ma0": [
+  {
+   "dcgain_in_db": "9.01249e+01",
+   "dcgain": "3.20809e+04",
+   "unity_frequency": "4.72962e+06",
+   "phase": "-1.20877e+02",
+   "phase_margin": "5.91232e+01",
+   "gain_1k_in_db": "7.43047e+01",
+   "gain_at_m175deg": "-1.02485e+01",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "2_dc.ms1": [
+  {
+   "vomax": "4.91272e-01",
+   "vomin": "8.46106e-03",
+   "vodmax": "4.82811e-01",
+   "vodmin": "-4.82811e-01",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "3_cmr.ma0": [
+  {
+   "acm_in_db": "-1.01995e+01",
+   "adm_1k_in_db": "7.43047e+01",
+   "adm_dc_in_db": "9.01249e+01",
+   "cmrr_1k": "8.45042e+01",
+   "cmrr_dcgain": "1.00324e+02",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "4_psrp.ma0": [
+  {
+   "psp_in_db": "-1.36931e+01",
+   "adm_1k_in_db": "7.43047e+01",
+   "adm_dc_in_db": "9.01249e+01",
+   "psrrp_1k": "8.79978e+01",
+   "psrrp_dcgain": "1.03818e+02",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "5_psrn.ma0": [
+  {
+   "psn_in_db": "-2.75630e+01",
+   "adm_1k_in_db": "7.43047e+01",
+   "adm_dc_in_db": "9.01249e+01",
+   "psrrn_1k": "1.01868e+02",
+   "psrrn_dcgain": "1.17688e+02",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "6_closed-ac.ma0": [
+  {
+   "dcgain_in_db": "-1.15528e-03",
+   "dcgain": "9.99867e-01",
+   "peak_in_db": "-1.15528e-03",
+   "bw_3db": "2.67948e+06",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "7_closed-swing.ms0": [
+  {
+   "vomax": "4.97008e-01",
+   "vomin": "1.00851e-02",
+   "vodmax": "4.86923e-01",
+   "vodmin": "-4.86923e-01",
+   "vop_hi": "4.00029e-01",
+   "vop_lo": "1.00075e-01",
+   "vod_hi": "2.99954e-01",
+   "vod_lo": "-2.99954e-01",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "8_closed-thd.mt0": [
+  {
+   "vopmax": "4.00028e-01",
+   "vopmin": "1.00075e-01",
+   "vop_pp": "2.99953e-01",
+   "vod_pp": "5.99906e-01",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ],
+ "9_closed-stepp.mt0": [
+  {
+   "init": "1.00075e-01",
+   "final": "4.00029e-01",
+   "hlimit": "4.00329e-01",
+   "llimit": "3.99729e-01",
+   "htime": "2.52036e-06",
+   "ltime": "2.81057e-06",
+   "pos_settling_h": "5.20357e-07",
+   "pos_settling_l": "8.10565e-07",
+   "pos_settling": "8.10565e-07",
+   "v10": "1.30071e-01",
+   "v90": "3.70034e-01",
+   "srp_time": "1.63775e-07",
+   "srp": "1.46521e+06",
+   "initd": "-2.99954e-01",
+   "finald": "2.99954e-01",
+   "srpd_time": "1.73196e-07",
+   "srp_diff": "2.77100e+06",
+   "overshoot": "4.06330e-01",
+   "temper": "2.50000e+01",
+   "alter#": "1"
+  }
+ ]
+}

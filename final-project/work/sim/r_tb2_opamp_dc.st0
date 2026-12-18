@@ -1,0 +1,43 @@
+****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+Input File: tb2_opamp_dc.sp
+lic:
+lic: FLEXlm: SDK_12.9.6
+lic: USER:   <USER>                 HOSTNAME: <HOST>
+lic: HOSTID: <HOSTID>         PID:      37760
+lic: Using FLEXlm license file:
+lic: <LICENSE_FILE>
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12
+lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+lic:
+
+ init: begin read circuit files, cpu clock= 7.44E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+       option measdgt =     8.00
+ init: end read circuit files, cpu clock= 7.44E+00 peak memory=      87 mb
+ init: begin check errors, cpu clock= 7.44E+00
+ init: end check errors, cpu clock= 7.45E+00 peak memory=      88 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.45E+00
+       establish matrix -- done, cpu clock= 7.45E+00 peak memory=      88 mb
+       re-order matrix -- done, cpu clock= 7.45E+00 peak memory=      88 mb
+ init: end setup matrix, cpu clock= 7.45E+00 peak memory=      88 mb
+ output: r_tb2_opamp_dc.ms0
+ sweep: dc dc0    begin, #sweeps=6001 cpu clock= 7.45E+00
+ sweep: dc dc0    end, cpu clock= 7.75E+00 peak memory=      88 mb
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

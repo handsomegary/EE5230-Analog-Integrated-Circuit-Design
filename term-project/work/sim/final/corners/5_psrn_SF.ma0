@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 5_psrn.sp : negative power-supply gain and psrr- @ 1 khz'
+ psn_in_db        adm_1k_in_db     adm_dc_in_db     psrrn_1k        
+ psrrn_dcgain     temper           alter#          
+ -1.57397e+01      7.26643e+01      8.40146e+01      8.84039e+01    
+  9.97543e+01      2.50000e+01     1               

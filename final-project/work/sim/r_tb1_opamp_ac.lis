@@ -1,0 +1,204 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb1_opamp_ac.sp                                                   
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb1_opamp_ac.sp -o r_tb1_opamp_ac
+  Start time: Sun Dec 13 09:56:02 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      4580 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb1: op amp open-loop ac response (dc gain, gbw, phase margin) and operating point
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            opamp              1.00 
+  **warning** (tb1_opamp_ac.sp:14) Capacitance of 1.0000E+09 for cfb is too high. Please verify capacitance value.
+  **warning** (tb1_opamp_ac.sp:13) Inductance for the inductor lfb >= 0.1 henry, please verify it.
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb1_opamp_ac.pa0
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * tb1: op amp open-loop ac response (dc gain, gbw, phase margin) and operating point
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:inn     =   1.6500  0:inp     =   1.6500  0:out     =   1.6500 
+ +0:vcm     =   1.6500  0:vdd     =   3.3000  1:n1      = 908.6958m
+ +1:n2      = 909.2308m 1:nb      =   2.2443  1:nz      = 909.2308m
+ +1:tail    =   2.5949 
+
+
+ **** voltage sources
+
+ subckt                                   
+ element  0:vcm      0:vdd      0:vin     
+  volts      1.6500     3.3000     0.     
+  current    0.      -422.2398u    0.     
+  power      0.         1.3934m    0.     
+
+     total voltage source power dissipation=    1.3934m       watts
+
+
+
+ **** resistors
+
+ subckt   xop        xop       
+ element  1:rb       1:rz      
+  r value  112.0000k    1.0000k
+  v drop     2.2443     0.     
+  current   20.0383u    0.     
+  power     44.9718u    0.     
+
+
+ **** inductors
+
+ subckt             
+ element  0:lfb     
+  l value    1.0000g
+  v drop     0.     
+  current    0.     
+  power      0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xop        xop        xop        xop        xop        xop       
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -20.0383u  -99.4834u  -49.7414u  -49.7419u   49.7414u   49.7419u
+  ibs      3.238e-21  1.608e-20  7.999e-21  7.999e-21 -8.284e-21 -8.284e-21
+  ibd      666.4364a    2.2257f    2.1183f    2.1176f -591.1528a -591.5009a
+  vgs       -1.0557    -1.0557  -944.8553m -944.8605m  908.6958m  908.6958m
+  vds       -1.0557  -705.1395m   -1.6862    -1.6856   908.6958m  909.2308m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -721.6371m -721.6641m -714.2073m -714.2089m  654.8546m  654.8544m
+  vdsat   -280.8699m -280.8505m -214.9193m -214.9218m  215.1244m  215.1245m
+  vod     -334.0720m -334.0450m -230.6481m -230.6517m  253.8411m  253.8413m
+  beta     417.7459u    2.0887m    1.8401m    1.8401m    1.7722m    1.7722m
+  gam eff  664.3075m  664.3075m  664.3074m  664.3074m  761.1515m  761.1515m
+  gm       108.5590u  538.3512u  357.7866u  357.7874u  341.0054u  341.0088u
+  gds      313.3118n    2.6799u    2.5075u    2.5077u  964.2379n  963.5462n
+  gmb       48.0610u  238.3548u  159.2040u  159.2044u  111.5498u  111.5509u
+  cdtot     13.1382f   70.2530f   23.9402f   23.9417f   11.1371f   11.1364f
+  cgtot     45.4120f  227.1928f   50.8303f   50.8303f   48.2662f   48.2662f
+  cstot     61.8895f  309.3777f   74.9596f   74.9597f   57.4252f   57.4252f
+  cbtot     38.3655f  196.1549f   56.6237f   56.6251f   32.0528f   32.0521f
+  cgs       39.4617f  197.3882f   41.0326f   41.0326f   39.6730f   39.6730f
+  cgd        3.9699f   19.9574f    7.8916f    7.8916f    4.0902f    4.0901f
+
+
+
+ subckt   xop        xop       
+ element  1:m6       1:m7      
+ model    0:n_33.1   0:p_33.1  
+ region   Saturation Saturation
+  id       302.7181u -302.7180u
+  ibs     -5.042e-20  4.892e-20
+  ibd       -6.4405f   15.6239f
+  vgs      909.2308m   -1.0557 
+  vds        1.6500    -1.6500 
+  vbs        0.         0.     
+  vth      654.5825m -721.5912m
+  vdsat    215.6654m -280.9028m
+  vod      254.6483m -334.1179m
+  beta      10.6332m    6.2662m
+  gam eff  761.1515m  664.3075m
+  gm         2.0676m    1.6400m
+  gds        3.4781u    2.8644u
+  gmb      676.0525u  726.0305u
+  cdtot     62.4117f  181.4748f
+  cgtot    289.5238f  681.0536f
+  cstot    344.6057f  928.4282f
+  cbtot    187.9873f  560.0375f
+  cgs      237.9811f  591.8159f
+  cgd       24.5019f   59.4722f
+
+
+
+ ******
+ * tb1: op amp open-loop ac response (dc gain, gbw, phase margin) and operating point
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ a0_db=  90.5145 
+ gbw=  34.6748x
+ ph_gbw=-101.9533 
+ pm=  78.0467 
+ f3db=   1.0964k
+
+          ***** job concluded
+ ******  
+ * tb1: op amp open-loop ac response (dc gain, gbw, phase margin) and operating point
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      27 # elements   =      17
+  # resistors   =       2 # capacitors =       3 # inductors   =       1
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       8 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1         149
+  ac analysis        0.00         451         451
+  readin             0.02
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         88.43 megabytes
+           total cpu time            0.04 seconds
+           total elapsed time        8.51 seconds
+           job started at     09:56:02 12/13/2026
+           job ended   at     09:56:10 12/13/2026
+           job total runtime         8.51 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        8.47(s)

@@ -1,0 +1,291 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb3_loop.sp                                                       
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb3_loop.sp -o r_tb3_loop
+  Start time: Sun Dec 13 09:56:20 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      14456 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb3: loop gain of the sampler in the sampling phase and in the hold phase
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xopa.                           opamp              1.00 
+        2 xopb.                           opamp              1.00 
+  **warning** (tb3_loop.sp:23) Capacitance of 1.0000E+09 for ca is too high. Please verify capacitance value.
+  **warning** (tb3_loop.sp:22) Inductance for the inductor la >= 0.1 henry, please verify it.
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb3_loop.pa0
+
+ **info** dc convergence successful at GMINDC ramping method 
+ ******  
+ * tb3: loop gain of the sampler in the sampling phase and in the hold phase
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:ga      =   1.6500  0:gb      =   1.6500  0:hi      =   3.3000 
+ +0:ina     =   0.      0:inb     =   0.      0:oa      =   1.6500 
+ +0:ob      =   1.6500  0:vcm     =   1.6500  0:vdd     =   3.3000 
+ +0:vin     =   1.6500  0:xa      =   1.6500  0:xb      =   1.6500 
+ +0:ya      =   1.6500  0:yb      =   1.6500  1:n1      = 908.6958m
+ +1:n2      = 909.2308m 1:nb      =   2.2443  1:nz      = 909.2308m
+ +1:tail    =   2.5949  2:n1      = 908.6958m 2:n2      = 909.2308m
+ +2:nb      =   2.2443  2:nz      = 909.2308m 2:tail    =   2.5949 
+
+
+ **** voltage sources
+
+ subckt                                                                    
+ element  0:vcm      0:vdd      0:vh       0:via      0:vib      0:vin     
+  volts      1.6500     3.3000     3.3000     0.         0.         1.6500 
+  current    0.      -844.4795u    0.         0.         0.        10.6581f
+  power      0.         2.7868m    0.         0.         0.       -17.5859f
+
+     total voltage source power dissipation=    2.7868m       watts
+
+
+
+ **** resistors
+
+ subckt   xopa       xopa       xopb       xopb      
+ element  1:rb       1:rz       2:rb       2:rz      
+  r value  112.0000k    1.0000k  112.0000k    1.0000k
+  v drop     2.2443     0.         2.2443     0.     
+  current   20.0383u    0.        20.0383u    0.     
+  power     44.9718u    0.        44.9718u    0.     
+
+
+ **** inductors
+
+ subckt                                   
+ element  0:la       0:lb       0:ldc     
+  l value    1.0000g    1.0000g  1.000e+12
+  v drop     0.         0.         0.     
+  current    0.         0.        -4.9508p
+  power      0.         0.         0.     
+
+
+
+ **** mosfets
+
+
+ subckt                                                                    
+ element  0:ms1n     0:ms1p     0:ms2      0:ms2d     0:ms3n     0:ms3p    
+ model    0:n_33.1   0:p_33.1   0:n_33.1   0:n_33.1   0:n_33.1   0:p_33.1  
+ region   Linear     Linear     Linear     Cutoff     Cutoff     Cutoff    
+  id         2.7849f    1.1411f   -4.9512p    0.         0.         0.     
+  ibs       -1.0734f    3.1041f -302.5450a -206.1846a -495.2656a    1.2478f
+  ibd       -1.0734f    3.1041f -302.5450a -206.1846a -495.2640a    1.2478f
+  vgs        1.6500    -1.6500     1.6500    -1.6500    -1.6500     1.6500 
+  vds      792.6992f  792.6992f   -7.0841n    0.        -5.1982u   -5.1982u
+  vbs       -1.6500     1.6500    -1.6500    -1.6500    -1.6500     1.6500 
+  vth      833.3704m   -1.2569   836.4282m  830.0379m  835.8092m   -1.2574 
+  vdsat    556.8299m -378.0587m  555.2321m   44.1104m   44.1439m  -45.7624m
+  vod      816.6296m -393.0879m  813.5666m   -2.4800    -2.4858     2.9074 
+  beta       5.6642m    3.8201m    1.1289m  585.8707u    2.3477m    1.5944m
+  gam eff  795.2935m  593.7029m  795.2936m  795.2936m  795.2935m  593.7031m
+  gm         2.5148f    2.7589f    4.4980p    0.         0.         0.     
+  gds        3.5191m    1.4399m  700.1675u    0.         0.         0.     
+  gmb       87.4330a  857.7250a   97.9082f    0.         0.         0.     
+  cdtot     28.8687f   77.8401f    5.0419f    1.1345f    4.2212f   14.4834f
+  cgtot     23.3668f   63.9713f    4.7136f    1.4344f    5.5777f   15.6537f
+  cstot     24.8353f   83.4472f    5.8719f    1.1345f    4.2212f   14.4834f
+  cbtot     15.6843f   57.9727f    3.3203f    2.0527f    7.4694f   25.5659f
+  cgs       10.0543f   29.7910f    2.1845f  412.6900a    1.6377f    4.7638f
+  cgd       10.8850f   35.4366f    1.9839f  412.6684a    1.6378f    4.7636f
+
+
+
+ subckt                                                                    
+ element  0:ms1nb    0:ms1pb    0:ms2b     0:ms2db    0:ms3nb    0:ms3pb   
+ model    0:n_33.1   0:p_33.1   0:n_33.1   0:n_33.1   0:n_33.1   0:p_33.1  
+ region   Cutoff     Cutoff     Cutoff     Linear     Linear     Linear    
+  id         0.         0.         0.         0.         4.6682f    1.9077f
+  ibs       -1.0734f    3.1041f -302.5450a -206.1846a -495.2656a    1.2478f
+  ibd       -1.0734f    3.1041f -302.5450a -206.1846a -495.2656a    1.2478f
+  vgs       -1.6500     1.6500    -1.6500     1.6500     1.6500    -1.6500 
+  vds        5.1911u    5.1911u    0.         0.         3.3342p    3.3342p
+  vbs       -1.6500     1.6500    -1.6500    -1.6500    -1.6500     1.6500 
+  vth      833.3702m   -1.2569   836.4282m  830.0379m  835.8096m   -1.2574 
+  vdsat     44.1547m  -45.9409m   44.1300m  558.4006m  555.5754m -376.3178m
+  vod       -2.4834     2.9069    -2.4864   819.9569m  814.1853m -392.6256m
+  beta       5.8787m    4.0092m    1.1718m  564.5597u    2.2618m    1.5201m
+  gam eff  795.2935m  593.7031m  795.2936m  795.2936m  795.2936m  593.7031m
+  gm         0.         0.         0.         0.         4.2336f    4.6220f
+  gds        0.         0.         0.         0.         1.4026m  572.3447u
+  gmb        0.         0.         0.         0.       114.2258a    1.4360f
+  cdtot     10.3994f   35.9834f    2.1625f    3.0065f   11.6180f   31.2199f
+  cgtot     13.8451f   39.1896f    2.8158f    2.3909f    9.3739f   25.5499f
+  cstot     10.3994f   35.9834f    2.1625f    2.5832f    9.9800f   33.5026f
+  cbtot     18.2742f   63.3592f    3.8603f    1.7785f    6.4086f   23.4116f
+  cgs        4.0926f   11.9492f  820.1769a  992.6911a    3.9870f   11.8884f
+  cgd        4.0923f   11.9497f  820.1342a    1.1014f    4.3580f   14.1439f
+
+
+
+ subckt   xopa       xopa       xopa       xopa       xopa       xopa      
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -20.0383u  -99.4834u  -49.7414u  -49.7419u   49.7414u   49.7419u
+  ibs      3.238e-21  1.608e-20  7.999e-21  7.999e-21 -8.284e-21 -8.284e-21
+  ibd      666.4364a    2.2257f    2.1183f    2.1176f -591.1528a -591.5009a
+  vgs       -1.0557    -1.0557  -944.8553m -944.8605m  908.6958m  908.6958m
+  vds       -1.0557  -705.1395m   -1.6862    -1.6856   908.6958m  909.2308m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -721.6371m -721.6641m -714.2073m -714.2089m  654.8546m  654.8544m
+  vdsat   -280.8699m -280.8505m -214.9193m -214.9218m  215.1244m  215.1245m
+  vod     -334.0720m -334.0450m -230.6481m -230.6517m  253.8411m  253.8413m
+  beta     417.7459u    2.0887m    1.8401m    1.8401m    1.7722m    1.7722m
+  gam eff  664.3075m  664.3075m  664.3074m  664.3074m  761.1515m  761.1515m
+  gm       108.5590u  538.3512u  357.7866u  357.7874u  341.0054u  341.0088u
+  gds      313.3118n    2.6799u    2.5075u    2.5077u  964.2379n  963.5462n
+  gmb       48.0610u  238.3548u  159.2040u  159.2044u  111.5498u  111.5509u
+  cdtot     13.1382f   70.2530f   23.9402f   23.9417f   11.1371f   11.1364f
+  cgtot     45.4120f  227.1928f   50.8303f   50.8303f   48.2662f   48.2662f
+  cstot     61.8895f  309.3777f   74.9596f   74.9597f   57.4252f   57.4252f
+  cbtot     38.3655f  196.1549f   56.6237f   56.6251f   32.0528f   32.0521f
+  cgs       39.4617f  197.3882f   41.0326f   41.0326f   39.6730f   39.6730f
+  cgd        3.9699f   19.9574f    7.8916f    7.8916f    4.0902f    4.0901f
+
+
+
+ subckt   xopa       xopa       xopb       xopb       xopb       xopb      
+ element  1:m6       1:m7       2:mb1      2:m5       2:m1       2:m2      
+ model    0:n_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       302.7180u -302.7180u  -20.0383u  -99.4834u  -49.7414u  -49.7419u
+  ibs     -5.042e-20  4.892e-20  3.238e-21  1.608e-20  7.999e-21  7.999e-21
+  ibd       -6.4405f   15.6239f  666.4364a    2.2257f    2.1183f    2.1176f
+  vgs      909.2308m   -1.0557    -1.0557    -1.0557  -944.8553m -944.8605m
+  vds        1.6500    -1.6500    -1.0557  -705.1395m   -1.6862    -1.6856 
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth      654.5825m -721.5912m -721.6371m -721.6641m -714.2073m -714.2089m
+  vdsat    215.6654m -280.9028m -280.8699m -280.8505m -214.9193m -214.9218m
+  vod      254.6483m -334.1179m -334.0720m -334.0450m -230.6481m -230.6517m
+  beta      10.6332m    6.2662m  417.7459u    2.0887m    1.8401m    1.8401m
+  gam eff  761.1515m  664.3075m  664.3075m  664.3075m  664.3074m  664.3074m
+  gm         2.0676m    1.6400m  108.5590u  538.3512u  357.7866u  357.7874u
+  gds        3.4781u    2.8644u  313.3118n    2.6799u    2.5075u    2.5077u
+  gmb      676.0525u  726.0305u   48.0610u  238.3548u  159.2040u  159.2044u
+  cdtot     62.4117f  181.4748f   13.1382f   70.2530f   23.9402f   23.9417f
+  cgtot    289.5238f  681.0536f   45.4120f  227.1928f   50.8303f   50.8303f
+  cstot    344.6057f  928.4282f   61.8895f  309.3777f   74.9596f   74.9597f
+  cbtot    187.9873f  560.0375f   38.3655f  196.1549f   56.6237f   56.6251f
+  cgs      237.9811f  591.8159f   39.4617f  197.3882f   41.0326f   41.0326f
+  cgd       24.5019f   59.4722f    3.9699f   19.9574f    7.8916f    7.8916f
+
+
+
+ subckt   xopb       xopb       xopb       xopb      
+ element  2:m3       2:m4       2:m6       2:m7      
+ model    0:n_33.1   0:n_33.1   0:n_33.1   0:p_33.1  
+ region   Saturation Saturation Saturation Saturation
+  id        49.7414u   49.7419u  302.7180u -302.7180u
+  ibs     -8.284e-21 -8.284e-21 -5.042e-20  4.892e-20
+  ibd     -591.1528a -591.5009a   -6.4405f   15.6239f
+  vgs      908.6958m  908.6958m  909.2308m   -1.0557 
+  vds      908.6958m  909.2308m    1.6500    -1.6500 
+  vbs        0.         0.         0.         0.     
+  vth      654.8546m  654.8544m  654.5825m -721.5912m
+  vdsat    215.1244m  215.1245m  215.6654m -280.9028m
+  vod      253.8411m  253.8413m  254.6483m -334.1179m
+  beta       1.7722m    1.7722m   10.6332m    6.2662m
+  gam eff  761.1515m  761.1515m  761.1515m  664.3075m
+  gm       341.0054u  341.0088u    2.0676m    1.6400m
+  gds      964.2379n  963.5462n    3.4781u    2.8644u
+  gmb      111.5498u  111.5509u  676.0525u  726.0305u
+  cdtot     11.1371f   11.1364f   62.4117f  181.4748f
+  cgtot     48.2662f   48.2662f  289.5238f  681.0536f
+  cstot     57.4252f   57.4252f  344.6057f  928.4282f
+  cbtot     32.0528f   32.0521f  187.9873f  560.0375f
+  cgs       39.6730f   39.6730f  237.9811f  591.8159f
+  cgd        4.0902f    4.0901f   24.5019f   59.4722f
+
+
+
+ ******
+ * tb3: loop gain of the sampler in the sampling phase and in the hold phase
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ t0s_db=  90.4784 
+ fu_s=  31.8080x
+ pm_s=  63.5559 
+ t0h_db=  90.0260 
+ fu_h=  33.4278x
+ pm_h=  83.6009 
+
+          ***** job concluded
+ ******  
+ * tb3: loop gain of the sampler in the sampling phase and in the hold phase
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      81 # elements   =      51
+  # resistors   =       4 # capacitors =      10 # inductors   =       3
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       6
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      28 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.01           1         244
+  ac analysis        0.01         375         375
+  readin             0.02
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         88.45 megabytes
+           total cpu time            0.04 seconds
+           total elapsed time        7.39 seconds
+           job started at     09:56:20 12/13/2026
+           job ended   at     09:56:28 12/13/2026
+           job total runtime         7.39 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.35(s)

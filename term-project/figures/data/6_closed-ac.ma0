@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 6_closed-ac.sp : closed-loop (gain = 1) frequency response'
+ dcgain_in_db     dcgain           peak_in_db       bw_3db          
+ temper           alter#          
+ -1.15528e-03      9.99867e-01     -1.15528e-03      2.67948e+06    
+  2.50000e+01     1               

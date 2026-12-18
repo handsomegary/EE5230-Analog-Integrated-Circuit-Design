@@ -1,0 +1,7 @@
+.exe -i 5_psrn_TT.sp -o 5_psrn_TT
+.com -i 5_psrn_TT.sp -o 5_psrn_TT
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 5_psrn_TT.sp -o 5_psrn_TT
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

@@ -1,0 +1,229 @@
+****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+Input File: tb7_sampler_corner.sp
+lic:
+lic: FLEXlm: SDK_12.9.6
+lic: USER:   <USER>                 HOSTNAME: <HOST>
+lic: HOSTID: <HOSTID>         PID:      11024
+lic: Using FLEXlm license file:
+lic: <LICENSE_FILE>
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12
+lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+lic:
+
+ init: begin read circuit files, cpu clock= 7.63E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+       option measdgt =     8.00
+       option runlvl =     6.00
+       option accurate
+ init: end read circuit files, cpu clock= 7.63E+00 peak memory=      87 mb
+ init: begin check errors, cpu clock= 7.63E+00
+ init: end check errors, cpu clock= 7.64E+00 peak memory=      88 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.64E+00
+       establish matrix -- done, cpu clock= 7.64E+00 peak memory=      88 mb
+       re-order matrix -- done, cpu clock= 7.64E+00 peak memory=      88 mb
+ init: end setup matrix, cpu clock= 7.64E+00 peak memory=      88 mb
+ dcop: begin dcop, cpu clock= 7.64E+00
+ dcop: end dcop, cpu clock= 7.64E+00 peak memory=      88 mb tot_iter=      10
+ output: r_tb7_sampler_corner.mt0
+ sweep: tran tran0    begin, stop_t=  3.00E-05 #sweeps=**** cpu clock= 7.64E+00
+ tran: time= 3.0000E-06 tot_iter=    2689 conv_iter=     963 cpu clock= 7.70E+00
+ tran: time= 6.0005E-06 tot_iter=    5491 conv_iter=    1965 cpu clock= 7.79E+00
+ tran: time= 9.0000E-06 tot_iter=    8215 conv_iter=    2937 cpu clock= 7.89E+00
+ tran: time= 1.2000E-05 tot_iter=   10868 conv_iter=    3890 cpu clock= 7.96E+00
+ tran: time= 1.5000E-05 tot_iter=   13683 conv_iter=    4899 cpu clock= 8.03E+00
+ tran: time= 1.8000E-05 tot_iter=   16380 conv_iter=    5862 cpu clock= 8.08E+00
+ tran: time= 2.1000E-05 tot_iter=   19048 conv_iter=    6814 cpu clock= 8.14E+00
+ tran: time= 2.4000E-05 tot_iter=   21849 conv_iter=    7821 cpu clock= 8.20E+00
+ tran: time= 2.7000E-05 tot_iter=   24516 conv_iter=    8771 cpu clock= 8.26E+00
+ tran: time= 3.0000E-05 tot_iter=   27264 conv_iter=    9752 cpu clock= 8.32E+00
+ sweep: tran tran0    end, cpu clock= 8.32E+00 peak memory=      88 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 8.33E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+       option measdgt =     8.00
+       option runlvl =     6.00
+       option accurate
+ init: end read circuit files, cpu clock= 8.33E+00 peak memory=      89 mb
+ init: begin check errors, cpu clock= 8.33E+00
+ init: end check errors, cpu clock= 8.33E+00 peak memory=      90 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 8.33E+00
+       establish matrix -- done, cpu clock= 8.33E+00 peak memory=      90 mb
+       re-order matrix -- done, cpu clock= 8.33E+00 peak memory=      90 mb
+ init: end setup matrix, cpu clock= 8.33E+00 peak memory=      90 mb
+ dcop: begin dcop, cpu clock= 8.33E+00
+ dcop: end dcop, cpu clock= 8.33E+00 peak memory=      90 mb tot_iter=      10
+ output: r_tb7_sampler_corner.mt1
+ sweep: tran tran0    begin, stop_t=  3.00E-05 #sweeps=**** cpu clock= 8.33E+00
+ tran: time= 3.0000E-06 tot_iter=    2674 conv_iter=     967 cpu clock= 8.39E+00
+ tran: time= 6.0005E-06 tot_iter=    5480 conv_iter=    1975 cpu clock= 8.46E+00
+ tran: time= 9.0000E-06 tot_iter=    8217 conv_iter=    2953 cpu clock= 8.52E+00
+ tran: time= 1.2000E-05 tot_iter=   10876 conv_iter=    3909 cpu clock= 8.57E+00
+ tran: time= 1.5000E-05 tot_iter=   13818 conv_iter=    4962 cpu clock= 8.64E+00
+ tran: time= 1.8000E-05 tot_iter=   16483 conv_iter=    5917 cpu clock= 8.70E+00
+ tran: time= 2.1000E-05 tot_iter=   19187 conv_iter=    6889 cpu clock= 8.76E+00
+ tran: time= 2.4000E-05 tot_iter=   22056 conv_iter=    7924 cpu clock= 8.83E+00
+ tran: time= 2.7000E-05 tot_iter=   24839 conv_iter=    8919 cpu clock= 8.89E+00
+ tran: time= 3.0000E-05 tot_iter=   27585 conv_iter=    9902 cpu clock= 8.95E+00
+ sweep: tran tran0    end, cpu clock= 8.95E+00 peak memory=      90 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 8.96E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+       option measdgt =     8.00
+       option runlvl =     6.00
+       option accurate
+ init: end read circuit files, cpu clock= 8.96E+00 peak memory=      89 mb
+ init: begin check errors, cpu clock= 8.96E+00
+ init: end check errors, cpu clock= 8.96E+00 peak memory=      89 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 8.96E+00
+       establish matrix -- done, cpu clock= 8.96E+00 peak memory=      89 mb
+       re-order matrix -- done, cpu clock= 8.96E+00 peak memory=      89 mb
+ init: end setup matrix, cpu clock= 8.96E+00 peak memory=      89 mb
+ dcop: begin dcop, cpu clock= 8.96E+00
+ dcop: end dcop, cpu clock= 8.96E+00 peak memory=      89 mb tot_iter=       9
+ output: r_tb7_sampler_corner.mt2
+ sweep: tran tran0    begin, stop_t=  3.00E-05 #sweeps=**** cpu clock= 8.96E+00
+ tran: time= 3.0000E-06 tot_iter=    2613 conv_iter=     936 cpu clock= 9.00E+00
+ tran: time= 6.0005E-06 tot_iter=    5341 conv_iter=    1915 cpu clock= 9.06E+00
+ tran: time= 9.0000E-06 tot_iter=    8044 conv_iter=    2878 cpu clock= 9.12E+00
+ tran: time= 1.2000E-05 tot_iter=   10685 conv_iter=    3826 cpu clock= 9.19E+00
+ tran: time= 1.5000E-05 tot_iter=   13428 conv_iter=    4813 cpu clock= 9.25E+00
+ tran: time= 1.8000E-05 tot_iter=   16123 conv_iter=    5777 cpu clock= 9.30E+00
+ tran: time= 2.1000E-05 tot_iter=   18835 conv_iter=    6751 cpu clock= 9.36E+00
+ tran: time= 2.4000E-05 tot_iter=   21562 conv_iter=    7731 cpu clock= 9.42E+00
+ tran: time= 2.7000E-05 tot_iter=   24207 conv_iter=    8675 cpu clock= 9.48E+00
+ tran: time= 3.0000E-05 tot_iter=   26984 conv_iter=    9665 cpu clock= 9.54E+00
+ sweep: tran tran0    end, cpu clock= 9.54E+00 peak memory=      88 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 9.55E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+       option measdgt =     8.00
+       option runlvl =     6.00
+       option accurate
+ init: end read circuit files, cpu clock= 9.55E+00 peak memory=      89 mb
+ init: begin check errors, cpu clock= 9.55E+00
+ init: end check errors, cpu clock= 9.55E+00 peak memory=      89 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 9.55E+00
+       establish matrix -- done, cpu clock= 9.55E+00 peak memory=      89 mb
+       re-order matrix -- done, cpu clock= 9.55E+00 peak memory=      89 mb
+ init: end setup matrix, cpu clock= 9.55E+00 peak memory=      89 mb
+ dcop: begin dcop, cpu clock= 9.55E+00
+ dcop: end dcop, cpu clock= 9.55E+00 peak memory=      89 mb tot_iter=      10
+ output: r_tb7_sampler_corner.mt3
+ sweep: tran tran0    begin, stop_t=  3.00E-05 #sweeps=**** cpu clock= 9.55E+00
+ tran: time= 3.0000E-06 tot_iter=    2688 conv_iter=     969 cpu clock= 9.60E+00
+ tran: time= 6.0005E-06 tot_iter=    5462 conv_iter=    1957 cpu clock= 9.64E+00
+ tran: time= 9.0000E-06 tot_iter=    8200 conv_iter=    2933 cpu clock= 9.68E+00
+ tran: time= 1.2000E-05 tot_iter=   10790 conv_iter=    3863 cpu clock= 9.72E+00
+ tran: time= 1.5000E-05 tot_iter=   13634 conv_iter=    4878 cpu clock= 9.76E+00
+ tran: time= 1.8000E-05 tot_iter=   16348 conv_iter=    5847 cpu clock= 9.80E+00
+ tran: time= 2.1000E-05 tot_iter=   19003 conv_iter=    6795 cpu clock= 9.84E+00
+ tran: time= 2.4000E-05 tot_iter=   21850 conv_iter=    7820 cpu clock= 9.88E+00
+ tran: time= 2.7000E-05 tot_iter=   24518 conv_iter=    8773 cpu clock= 9.92E+00
+ tran: time= 3.0000E-05 tot_iter=   27290 conv_iter=    9767 cpu clock= 9.97E+00
+ sweep: tran tran0    end, cpu clock= 9.97E+00 peak memory=      89 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 9.98E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+       option measdgt =     8.00
+       option runlvl =     6.00
+       option accurate
+ init: end read circuit files, cpu clock= 9.98E+00 peak memory=      88 mb
+ init: begin check errors, cpu clock= 9.98E+00
+ init: end check errors, cpu clock= 9.98E+00 peak memory=      88 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 9.98E+00
+       establish matrix -- done, cpu clock= 9.98E+00 peak memory=      88 mb
+       re-order matrix -- done, cpu clock= 9.98E+00 peak memory=      88 mb
+ init: end setup matrix, cpu clock= 9.98E+00 peak memory=      88 mb
+ dcop: begin dcop, cpu clock= 9.98E+00
+ dcop: end dcop, cpu clock= 9.98E+00 peak memory=      88 mb tot_iter=      10
+ output: r_tb7_sampler_corner.mt4
+ sweep: tran tran0    begin, stop_t=  3.00E-05 #sweeps=**** cpu clock= 9.98E+00
+ tran: time= 3.0000E-06 tot_iter=    2712 conv_iter=     978 cpu clock= 1.00E+01
+ tran: time= 6.0005E-06 tot_iter=    5496 conv_iter=    1977 cpu clock= 1.01E+01
+ tran: time= 9.0000E-06 tot_iter=    8306 conv_iter=    2988 cpu clock= 1.01E+01
+ tran: time= 1.2000E-05 tot_iter=   10963 conv_iter=    3942 cpu clock= 1.02E+01
+ tran: time= 1.5000E-05 tot_iter=   13760 conv_iter=    4943 cpu clock= 1.02E+01
+ tran: time= 1.8000E-05 tot_iter=   16473 conv_iter=    5917 cpu clock= 1.02E+01
+ tran: time= 2.1000E-05 tot_iter=   19191 conv_iter=    6892 cpu clock= 1.03E+01
+ tran: time= 2.4000E-05 tot_iter=   21945 conv_iter=    7885 cpu clock= 1.03E+01
+ tran: time= 2.7000E-05 tot_iter=   24650 conv_iter=    8854 cpu clock= 1.04E+01
+ tran: time= 3.0000E-05 tot_iter=   27378 conv_iter=    9832 cpu clock= 1.04E+01
+ sweep: tran tran0    end, cpu clock= 1.04E+01 peak memory=      88 mb
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

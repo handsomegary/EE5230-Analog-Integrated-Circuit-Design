@@ -1,0 +1,8 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 7_closed-swing.sp : closed-loop dc transfer / output swing'
+ vomax            vomin            vodmax           vodmin          
+ vop_hi           vop_lo           vod_hi           vod_lo          
+ temper           alter#          
+  4.97008e-01      1.00851e-02      4.86923e-01     -4.86923e-01    
+  4.00029e-01      1.00075e-01      2.99954e-01     -2.99954e-01    
+  2.50000e+01     1               

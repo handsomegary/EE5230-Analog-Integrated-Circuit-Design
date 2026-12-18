@@ -1,0 +1,209 @@
+****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+Input File: tb8_opamp_corner.sp
+lic:
+lic: FLEXlm: SDK_12.9.6
+lic: USER:   <USER>                 HOSTNAME: <HOST>
+lic: HOSTID: <HOSTID>         PID:      11784
+lic: Using FLEXlm license file:
+lic: <LICENSE_FILE>
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12
+lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+lic:
+
+ init: begin read circuit files, cpu clock= 7.33E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+ init: end read circuit files, cpu clock= 7.34E+00 peak memory=      87 mb
+ init: begin check errors, cpu clock= 7.34E+00
+ init: end check errors, cpu clock= 7.34E+00 peak memory=      87 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.34E+00
+       establish matrix -- done, cpu clock= 7.34E+00 peak memory=      87 mb
+       re-order matrix -- done, cpu clock= 7.34E+00 peak memory=      87 mb
+ init: end setup matrix, cpu clock= 7.34E+00 peak memory=      88 mb
+ dcop: begin dcop, cpu clock= 7.34E+00
+ dcop: end dcop, cpu clock= 7.35E+00 peak memory=      88 mb tot_iter=     149
+ sweep: ac ac0    begin, #sweeps= 451 cpu clock= 7.35E+00
+ ac: frequency=1.00e+00
+ ac: frequency=7.94e+00
+ ac: frequency=6.31e+01
+ ac: frequency=5.01e+02
+ ac: frequency=3.98e+03
+ ac: frequency=3.16e+04
+ ac: frequency=2.51e+05
+ ac: frequency=2.00e+06
+ ac: frequency=1.58e+07
+ ac: frequency=1.26e+08
+ ac: frequency=1.00e+09
+ sweep: ac ac0    end, cpu clock= 7.35E+00 peak memory=      88 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 7.35E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+ init: end read circuit files, cpu clock= 7.35E+00 peak memory=      88 mb
+ init: begin check errors, cpu clock= 7.35E+00
+ init: end check errors, cpu clock= 7.36E+00 peak memory=      90 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.36E+00
+       establish matrix -- done, cpu clock= 7.36E+00 peak memory=      90 mb
+       re-order matrix -- done, cpu clock= 7.36E+00 peak memory=      90 mb
+ init: end setup matrix, cpu clock= 7.36E+00 peak memory=      90 mb
+ dcop: begin dcop, cpu clock= 7.36E+00
+ dcop: end dcop, cpu clock= 7.36E+00 peak memory=      90 mb tot_iter=      19
+ sweep: ac ac0    begin, #sweeps= 451 cpu clock= 7.36E+00
+ ac: frequency=1.00e+00
+ ac: frequency=7.94e+00
+ ac: frequency=6.31e+01
+ ac: frequency=5.01e+02
+ ac: frequency=3.98e+03
+ ac: frequency=3.16e+04
+ ac: frequency=2.51e+05
+ ac: frequency=2.00e+06
+ ac: frequency=1.58e+07
+ ac: frequency=1.26e+08
+ ac: frequency=1.00e+09
+ sweep: ac ac0    end, cpu clock= 7.36E+00 peak memory=      90 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 7.36E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+ init: end read circuit files, cpu clock= 7.36E+00 peak memory=      89 mb
+ init: begin check errors, cpu clock= 7.36E+00
+ init: end check errors, cpu clock= 7.36E+00 peak memory=      90 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.36E+00
+       establish matrix -- done, cpu clock= 7.36E+00 peak memory=      90 mb
+       re-order matrix -- done, cpu clock= 7.36E+00 peak memory=      90 mb
+ init: end setup matrix, cpu clock= 7.36E+00 peak memory=      90 mb
+ dcop: begin dcop, cpu clock= 7.36E+00
+ dcop: end dcop, cpu clock= 7.37E+00 peak memory=      90 mb tot_iter=      93
+ sweep: ac ac0    begin, #sweeps= 451 cpu clock= 7.37E+00
+ ac: frequency=1.00e+00
+ ac: frequency=7.94e+00
+ ac: frequency=6.31e+01
+ ac: frequency=5.01e+02
+ ac: frequency=3.98e+03
+ ac: frequency=3.16e+04
+ ac: frequency=2.51e+05
+ ac: frequency=2.00e+06
+ ac: frequency=1.58e+07
+ ac: frequency=1.26e+08
+ ac: frequency=1.00e+09
+ sweep: ac ac0    end, cpu clock= 7.37E+00 peak memory=      90 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 7.37E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+ init: end read circuit files, cpu clock= 7.38E+00 peak memory=      90 mb
+ init: begin check errors, cpu clock= 7.38E+00
+ init: end check errors, cpu clock= 7.38E+00 peak memory=      91 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.38E+00
+       establish matrix -- done, cpu clock= 7.38E+00 peak memory=      91 mb
+       re-order matrix -- done, cpu clock= 7.38E+00 peak memory=      91 mb
+ init: end setup matrix, cpu clock= 7.38E+00 peak memory=      91 mb
+ dcop: begin dcop, cpu clock= 7.38E+00
+ dcop: end dcop, cpu clock= 7.38E+00 peak memory=      91 mb tot_iter=      32
+ sweep: ac ac0    begin, #sweeps= 451 cpu clock= 7.38E+00
+ ac: frequency=1.00e+00
+ ac: frequency=7.94e+00
+ ac: frequency=6.31e+01
+ ac: frequency=5.01e+02
+ ac: frequency=3.98e+03
+ ac: frequency=3.16e+04
+ ac: frequency=2.51e+05
+ ac: frequency=2.00e+06
+ ac: frequency=1.58e+07
+ ac: frequency=1.26e+08
+ ac: frequency=1.00e+09
+ sweep: ac ac0    end, cpu clock= 7.38E+00 peak memory=      91 mb
+>info:         ***** hspice job concluded
+ init: begin read circuit files, cpu clock= 7.38E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+ init: end read circuit files, cpu clock= 7.38E+00 peak memory=      89 mb
+ init: begin check errors, cpu clock= 7.38E+00
+ init: end check errors, cpu clock= 7.39E+00 peak memory=      89 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.39E+00
+       establish matrix -- done, cpu clock= 7.39E+00 peak memory=      89 mb
+       re-order matrix -- done, cpu clock= 7.39E+00 peak memory=      89 mb
+ init: end setup matrix, cpu clock= 7.39E+00 peak memory=      89 mb
+ dcop: begin dcop, cpu clock= 7.39E+00
+ dcop: end dcop, cpu clock= 7.39E+00 peak memory=      89 mb tot_iter=     244
+ sweep: ac ac0    begin, #sweeps= 451 cpu clock= 7.39E+00
+ ac: frequency=1.00e+00
+ ac: frequency=7.94e+00
+ ac: frequency=6.31e+01
+ ac: frequency=5.01e+02
+ ac: frequency=3.98e+03
+ ac: frequency=3.16e+04
+ ac: frequency=2.51e+05
+ ac: frequency=2.00e+06
+ ac: frequency=1.58e+07
+ ac: frequency=1.26e+08
+ ac: frequency=1.00e+09
+ sweep: ac ac0    end, cpu clock= 7.39E+00 peak memory=      90 mb
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

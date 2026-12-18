@@ -1,0 +1,7 @@
+.exe -i 9_closed-stepp_SF.sp -o 9_closed-stepp_SF
+.com -i 9_closed-stepp_SF.sp -o 9_closed-stepp_SF
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 9_closed-stepp_SF.sp -o 9_closed-stepp_SF
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

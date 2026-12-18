@@ -1,0 +1,170 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb4_sampler_tran.sp                                               
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb4_sampler_tran.sp -o r_tb4_sampler_tran
+  Start time: Sun Dec 13 09:56:29 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      27584 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb4: unity-gain sampler/buffer, required transient test
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb4_sampler_tran.sp:12) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb4_sampler_tran.pa0
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * tb4: unity-gain sampler/buffer, required transient test
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck      =   7.6424n  0:ckb     =   3.3000   0:ckd     =   7.6424n
+ + 0:ckdb    =   3.3000   0:ckin    =   0.       0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:vout    =   1.6500 
+ + 0:x       =   1.6500   0:y       =   1.6500   2:c1      =   3.3000 
+ + 2:d1      =   3.3000  10:n1      = 908.6965m 10:n2      = 908.6965m
+ +10:nb      =   2.2443  10:nz      = 908.6965m 10:tail    =   2.5949 
+
+ ******
+ * tb4: unity-gain sampler/buffer, required transient test
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ ts0=  20.50081520u
+ vin_s0=   1.95950409 
+ vo_h0=   1.95920478 
+ err0=-299.31158209u
+ ts1=  21.50081513u
+ vin_s1=   2.45931793 
+ vo_h1=   2.45906168 
+ err1=-256.25322876u
+ ts2=  22.50081512u
+ vin_s2=   2.64999987 
+ vo_h2=   2.64985400 
+ err2=-145.86532681u
+ ts3=  23.50081499u
+ vin_s3=   2.45871590 
+ vo_h3=   2.45869186 
+ err3= -24.04291759u
+ ts4=  24.50081513u
+ vin_s4=   1.95852986 
+ vo_h4=   1.95858800 
+ err4=  58.14180586u
+ ts5=  25.50081520u
+ vin_s5=   1.34049591 
+ vo_h5=   1.34058225 
+ err5=  86.33954689u
+ ts6=  26.50081508u
+ vin_s6= 840.68209105m
+ vo_h6= 840.69607313m
+ err6=  13.98208237u
+ ts7=  27.50081504u
+ vin_s7= 650.00013113m
+ vo_h7= 649.91998237m
+ err7= -80.14875915u
+ ts8=  28.50081514u
+ vin_s8= 841.28415706m
+ vo_h8= 841.09082477m
+ err8=-193.33228625u
+ ts9=  29.50081514u
+ vin_s9=   1.34147015 
+ vo_h9=   1.34116254 
+ err9=-307.60455112u
+ vo_m2=   2.64985315 
+ dset2= 849.00814112n
+ vo_m7= 649.91857528m
+ dset7=   1.40709478u
+ t_rise=  11.67113517n  targ=  22.51619383u   trig=  22.50452270u
+ sr_rise=  51.40888107x
+ t_fall=   9.25810112n  targ=  27.51449979u   trig=  27.50524169u
+ sr_fall=  64.80810613x
+ td_s2_s1= 707.23764131p  targ=  20.50152244u   trig=  20.50081520u
+ td_s1_s3= 141.23339470p  targ=  20.50166368u   trig=  20.50152244u
+ idd_avg=-423.00548267u  from=  20.00000000u     to=  30.00000000u
+ p_avg=   1.39591809m
+
+          ***** job concluded
+ ******  
+ * tb4: unity-gain sampler/buffer, required transient test
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          10
+  transient          0.50      300001       27266        9753 rev=      1054
+  readin             0.02
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         88.60 megabytes
+           total cpu time            0.52 seconds
+           total elapsed time        7.86 seconds
+           job started at     09:56:29 12/13/2026
+           job ended   at     09:56:37 12/13/2026
+           job total runtime         7.86 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.33(s)

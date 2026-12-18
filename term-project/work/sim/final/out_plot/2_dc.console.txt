@@ -1,0 +1,7 @@
+.exe -i 2_dc.sp -o ../out_plot/2_dc
+.com -i 2_dc.sp -o ../out_plot/2_dc
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 2_dc.sp -o ../out_plot/2_dc
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

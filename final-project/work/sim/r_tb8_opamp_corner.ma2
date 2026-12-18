@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE 'corner ff'
+ a0_db            gbw              ph_gbw           pm              
+ f3db             temper           alter#          
+   91.0097         3.776e+07       -101.3737          78.6263       
+  1.126e+03         27.0000        3               

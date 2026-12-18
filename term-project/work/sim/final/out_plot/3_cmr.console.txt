@@ -1,0 +1,7 @@
+.exe -i 3_cmr.sp -o ../out_plot/3_cmr
+.com -i 3_cmr.sp -o ../out_plot/3_cmr
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 3_cmr.sp -o ../out_plot/3_cmr
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

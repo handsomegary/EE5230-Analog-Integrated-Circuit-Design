@@ -1,0 +1,8 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* tb2: op amp open-loop dc transfer curve -> output swing and gain versus vout'
+ voh              vol              vos              g_065           
+ g_165            g_265            idd              temper          
+ alter#          
+    3.29475153     6.0252833e-02    5.1911255e-06   -1.7300365e+04  
+ -3.3577371e+04   -1.7677589e+04   -4.2223963e-04     27.00000000   
+1               

@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 3_cmr.sp : common-mode gain and cmrr @ 1 khz'
+ acm_in_db        adm_1k_in_db     adm_dc_in_db     cmrr_1k         
+ cmrr_dcgain      temper           alter#          
+ -1.40030e+01      7.51743e+01      9.70462e+01      8.91773e+01    
+  1.11049e+02      2.50000e+01     1               

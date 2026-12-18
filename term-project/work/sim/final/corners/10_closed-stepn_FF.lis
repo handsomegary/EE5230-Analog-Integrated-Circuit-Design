@@ -1,0 +1,342 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: 10_closed-stepn_FF.sp                                             
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 10_closed-stepn_FF.sp -o 10_closed-stepn_FF
+  Start time: Sun Dec 13 09:14:34 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      7288 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * 10_closed-stepn.sp : closed-loop negative step (sr-, settling-)
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            my_op              1.00 
+  **info** (10_closed-stepn_FF.sp:33) DC voltage reset to initial transient source value in source 0:vt1. new dc=0.5000D+00
+ ***************************************************************************
+ ***        model parameters  model name:   0:n_18.1           model type:nmos   ***
+ ***************************************************************************
+
+   *** general parameters ***
+    deriv=   0.           
+
+   ***  level 49  model parameters  ***
+
+       hspver=    2006.03               level=         49         
+      version=        3.2            paramchk=          0         
+       apwarn=          1                lite=          0         
+       vgslim=          0             binUnit=          1         
+       capMod=          2               xpart=          1         
+       mobMod=          1              nqsMod=          0         
+       stiMod=          0                 elm=          5         
+     sfvtflag=          0                 tox=   4.08e-09 meter   
+           xj=    1.6e-07 meter       binflag=          0         
+         lmin=    1.8e-07 meter          lmax=      5e-05 meter   
+         wmin=    2.5e-07 meter          wmax=     0.0001 meter   
+         lref=          0 meter          wref=          0 meter   
+         lint=  1.587e-08 meter          wint=  1.022e-08 meter   
+        lmult=          1               wmult=          1         
+           ll= -1.062e-15                 lln=          1         
+           lw=  2.996e-15                 lwn=          1         
+          lwl=          0                  wl=          0         
+          wln=          1                  ww=  7.262e-16         
+          wwn=          1                 wwl=          0         
+          dwg= -3.396e-09 m/V             dwb=  1.346e-09 m/V^1/2 
+           xl=  -2.31e-08                  xw=    2.2e-08         
+           a0=       1.93                 ags=     0.5072 V^-1    
+           b0=  1.486e-06 meter            b1=  9.064e-06 meter   
+         keta=    0.01752 V^-1           voff=    -0.1088 V       
+        ngate=      1e+23 cm^-3           vbx=          0 V       
+          vbm=         -3 V                xt=   1.55e-07 meter   
+         vth0=      0.295 V               nch= 3.7446e+17 cm^-3   
+         nsub=      6e+16 cm^-3           nlx=  4.279e-07 meter   
+       gamma1=          0 V^-1/2       gamma2=          0 V^-1/2  
+           k1=     0.4578 V^1/2            k2=   -0.02638         
+           k3=     -10.88                 k3b=     0.2379 V^-1    
+           w0= -8.813e-08 meter          dvt0=     0.4042         
+         dvt1=     0.3237                dvt2=    -0.8602 V^-1    
+        dvt0w=      0.383 meter^-1      dvt1w=     600000 meter^-1
+        dvt2w=     -0.025 V^-1           dsub=   0.001592         
+         eta0=   0.001004                etab=  -0.001459 V^-1    
+           u0=      336.1 cm^2/V/sec         ua= -9.201e-10 m/V     
+           ub=  1.907e-18 (m/V)^2          uc=  4.355e-11 V^-1    
+         vsat=      72580 m/sec            a1=          0 v^-1    
+           a2=          1               delta=       0.01 V       
+         rdsw=      4.905 ohm-um         prwg=          0 V^-1    
+         prwb=          0 V^-1/2           wr=          1         
+         pclm=      1.091             pdiblc1=   0.003061         
+      pdiblc2=      1e-06             pdiblcb=          0 V^-1    
+       pscbe1=  4.866e+08 V/m          pscbe2=    2.8e-07 V/m     
+        drout=   0.001592                pvag=    -0.2958         
+      nfactor=      1.038                cdsc=   0.002275 f/m^2   
+        cdscb=  0.0008241 f/V/m^2       cdscd=    -0.0005 f/V/m^2 
+          cit=  -0.001511 f/m^2        alpha0=          0 m/V     
+        beta0=         30 V               dlc=      4e-08 meter   
+          dwc=          0 meter           clc=      1e-07 meter   
+          cle=        0.6                cgso=  2.575e-10 f/m     
+         cgdo=  2.575e-10 f/m            cgbo=          0 f/m     
+         cgsl=          0 f/m            cgdl=          0 f/m     
+       ckappa=        0.6                  cf=  1.533e-10 f/m     
+         acde=          1 m/V            moin=         15 V^1/2   
+         toxm=    4.2e-09 m            dtoxcv=          0 m       
+          vfb (not used)                alpha1=          0 1/V     
+         ijth=          0 A              noff=          1         
+       voffcv=          0                 tcj=          0 1/K     
+        tcjsw=          0 1/K          tcjswg=          0 1/K     
+          tpb=          0 V/K           tpbsw=          0 V/K     
+       tpbswg=          0 V/K             llc=  -6.64e-15         
+          lwc=          0                lwlc=          0         
+          wlc=          0                 wwc=          0         
+         wwlc=          0                tnom=     298.15 K       
+          kt1=    -0.2255 V              kt1l= -4.275e-09         
+          kt2=   -0.02527                 ute=     -1.186         
+          ua1=  2.253e-09 m/V             ub1= -2.673e-18 (m/V)^2 
+          uc1= -3.832e-11 m/V^2            at=      14490 m/s     
+          prt=     -10.18         
+          using Berkeley noise model       noiMod=          1         
+         noia=      1e+20                noib=      50000         
+         noic=   -1.4e-12                  em=    4.2e+07         
+           ef=          1                  af=          1         
+           kf=          0              gdsnoi=-1.23457e-29         
+          using Hspice diodes            using ACM 
+          acm=         3                 hdif=   2.6e-07 meter    
+         ldif=     8e-08 meter             js=     1e-06 amp/m^2  
+          jsw=     7e-11 amp/m            xti=         3          
+            n=         1                   cj=  0.000907 f/m^2    
+           mj=     0.443                   pb=     0.823 V        
+         cjsw= 1.216e-10 f/m             mjsw=      0.33          
+          php=      0.88 V               pbsw (not used)           
+       cjgate=  4.48e-10 f/m            cjswg (not used)           
+        mjswg (not used)                 pbswg (not used)           
+          la0=    -0.4667                lags=     0.3028         
+        lketa=   -0.01942               lvoff=  -0.004208         
+        lvth0=   -0.00172                lnlx= -2.854e-08         
+        leta0=   0.001574            lpdiblc2=  -0.004752         
+          wa0=   -0.04731                wags=   0.004242         
+        wvoff= -0.0004078               wvth0=    0.04817         
+          wu0=       2.74                 wua=  -1.88e-11         
+        wvsat=       5066                wute=    0.06373         
+          wat=       7067                 pa0=   -0.02649         
+        pvoff= -0.0003788               pvth0=    0.00062         
+          pw0=    1.3e-09                 pub=    3.8e-20         
+        pvsat=        -82         
+ ***************************************************************************
+ ***        model parameters  model name:   0:p_18.1           model type:pmos   ***
+ ***************************************************************************
+
+   *** general parameters ***
+    deriv=   0.           
+
+   ***  level 49  model parameters  ***
+
+       hspver=    2006.03               level=         49         
+      version=        3.2            paramchk=          0         
+       apwarn=          1                lite=          0         
+       vgslim=          0             binUnit=          1         
+       capMod=          2               xpart=          1         
+       mobMod=          3              nqsMod=          0         
+       stiMod=          0                 elm=          5         
+     sfvtflag=          0                 tox=   4.05e-09 meter   
+           xj=      1e-07 meter       binflag=          0         
+         lmin=    1.8e-07 meter          lmax=      5e-05 meter   
+         wmin=    2.5e-07 meter          wmax=     0.0001 meter   
+         lref=          0 meter          wref=          0 meter   
+         lint= -1.041e-08 meter          wint= -1.525e-07 meter   
+        lmult=          1               wmult=          1         
+           ll=  6.635e-15                 lln=          1         
+           lw= -2.873e-16                 lwn=          1         
+          lwl=          0                  wl=          0         
+          wln=          1                  ww=  1.236e-14         
+          wwn=          1                 wwl=          0         
+          dwg= -1.251e-07 m/V             dwb= -1.039e-07 m/V^1/2 
+           xl=  -1.05e-08                  xw=    1.5e-08         
+           a0=       1.35                 ags=     0.3818 V^-1    
+           b0= -3.088e-07 meter            b1=          0 meter   
+         keta=    0.01044 V^-1           voff=    -0.1073 V       
+        ngate=      1e+23 cm^-3           vbx=          0 V       
+          vbm=         -3 V                xt=   1.55e-07 meter   
+         vth0=    -0.4405 V               nch=  6.231e+17 cm^-3   
+         nsub=      6e+16 cm^-3           nlx=   2.53e-07 meter   
+       gamma1=          0 V^-1/2       gamma2=          0 V^-1/2  
+           k1=     0.5704 V^1/2            k2=   0.006973         
+           k3=     -2.833                 k3b=      1.326 V^-1    
+           w0= -1.943e-07 meter          dvt0=     0.4885         
+         dvt1=    0.07578                dvt2=     0.1187 V^-1    
+        dvt0w=    -0.1261 meter^-1      dvt1w=      24790 meter^-1
+        dvt2w=     0.6915 V^-1           dsub=     1.9191         
+         eta0=      1.071                etab=    -0.9291 V^-1    
+           u0=        128 cm^2/V/sec         ua=   1.54e-09 m/V     
+           ub=  2.646e-19 (m/V)^2          uc=   -0.09587 V^-1    
+         vsat=      53400 m/sec            a1=          0 v^-1    
+           a2=          1               delta=       0.01 V       
+         rdsw=      792.1 ohm-um         prwg=          0 V^-1    
+         prwb=          0 V^-1/2           wr=          1         
+         pclm=      2.653             pdiblc1=          0         
+      pdiblc2=      5e-06             pdiblcb=          0 V^-1    
+       pscbe1=  4.866e+08 V/m          pscbe2=    2.8e-07 V/m     
+        drout=      1.457                pvag=      1.262         
+      nfactor=      1.535                cdsc=  0.0007578 f/m^2   
+        cdscb=     0.0001 f/V/m^2       cdscd= -2.883e-05 f/V/m^2 
+          cit=  -0.001067 f/m^2        alpha0=          0 m/V     
+        beta0=         30 V               dlc=   7.01e-08 meter   
+          dwc=          0 meter           clc=      1e-07 meter   
+          cle=        0.6                cgso= 2.3094e-10 f/m     
+         cgdo= 2.3094e-10 f/m            cgbo=          0 f/m     
+         cgsl=          0 f/m            cgdl=          0 f/m     
+       ckappa=        0.6                  cf=  1.533e-10 f/m     
+         acde=          1 m/V            moin=         15 V^1/2   
+         toxm=    4.2e-09 m            dtoxcv=          0 m       
+          vfb (not used)                alpha1=          0 1/V     
+         ijth=          0 A              noff=          1         
+       voffcv=          0                 tcj=          0 1/K     
+        tcjsw=          0 1/K          tcjswg=          0 1/K     
+          tpb=          0 V/K           tpbsw=          0 V/K     
+       tpbswg=          0 V/K             llc=  -1.31e-14         
+          lwc=          0                lwlc=          0         
+          wlc=          0                 wwc=          0         
+         wwlc=          0                tnom=     298.15 K       
+          kt1=    -0.2294 V              kt1l= -8.204e-09         
+          kt2=  -0.009487                 ute=    -0.4484         
+          ua1=  4.571e-09 m/V             ub1= -6.026e-18 (m/V)^2 
+          uc1=    -0.0985 m/V^2            at=      12030 m/s     
+          prt=          0         
+          using Berkeley noise model       noiMod=          1         
+         noia=      1e+20                noib=      50000         
+         noic=   -1.4e-12                  em=    4.2e+07         
+           ef=          1                  af=          1         
+           kf=          0              gdsnoi=-1.23457e-29         
+          using Hspice diodes            using ACM 
+          acm=         3                 hdif=   2.6e-07 meter    
+         ldif=     8e-08 meter             js=     3e-06 amp/m^2  
+          jsw=  4.22e-11 amp/m            xti=         3          
+            n=         1                   cj=  0.001086 f/m^2    
+           mj=     0.395                   pb=     0.762 V        
+         cjsw= 1.586e-10 f/m             mjsw=     0.324          
+          php=     0.665 V               pbsw (not used)           
+       cjgate= 1.586e-10 f/m            cjswg (not used)           
+        mjswg (not used)                 pbswg (not used)           
+          la0=     -0.281                lags=    0.04454         
+        lketa=     -0.012               lvoff= -0.0009871         
+        lvth0=     0.0029                lnlx= -1.584e-08         
+          lua= -8.253e-11            lpdiblc2=   0.003012         
+          wa0=   -0.04807                wags=   -0.04277         
+        wvoff=  -0.009816               wvth0=    -0.0063         
+          wua=   2.63e-09               wvsat=     -14200         
+        wrdsw=      10.07                wute=    -0.2682         
+          wat=      -6405                wprt=      226.6         
+          pa0=    0.08661                pags=   -0.04076         
+        pvoff= -9.833e-05               pvth0=   0.003215         
+          pua=  5.855e-11               pvsat=       -459         
+ 
+
+  
+      
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000000  
+ **info** dc convergence successful at GMINDC ramping method 
+ ******  
+ * 10_closed-stepn.sp : closed-loop negative step (sr-, settling-)
+
+ ****** operating point information tnom=  25.000 temp=  25.000 ******
+ ****** operating point status is voltage   simulation time is   0.000000e+00
+    node    =voltage         node    =voltage         node    =voltage
+
+ +0:test1   = 5.000000e-01 0:test2   = 2.000000e-01 0:vdd     = 5.000000e-01
+ +0:vinn    = 3.586441e-01 0:vinp    = 3.586513e-01 0:vocm    = 2.500000e-01
+ +0:von     = 9.597323e-02 0:vop     = 3.959528e-01 0:vss     = 0.000000e+00
+ +1:c2n     = 2.715545e-01 1:c2p     = 2.038564e-01 1:cmfb    = 2.316482e-01
+ +1:d2n     = 1.655111e-01 1:d2p     = 1.666289e-01 1:e2      = 2.306152e-01
+ +1:ea      = 1.337455e-01 1:eb      = 1.359658e-01 1:nb      = 2.775667e-01
+ +1:nw      = 9.857090e-02 1:o1n     = 3.316023e-01 1:o1p     = 3.305637e-01
+ +1:o2n     = 2.715545e-01 1:o2p     = 2.038564e-01 1:pb      = 2.108351e-01
+ +1:r       = 4.046276e-01 1:s       = 4.010660e-01 1:ta      = 9.835969e-02
+ +1:tb      = 9.835898e-02
+
+ ******
+ * 10_closed-stepn.sp : closed-loop negative step (sr-, settling-)
+
+ ****** transient analysis tnom=  25.000 temp=  25.000 ******
+ init= 3.959528e-01
+ final= 9.597319e-02
+ hlimit= 9.627317e-02
+ llimit= 9.567321e-02
+ htime= 2.496551e-06
+ ltime= 2.762677e-06
+ neg_settling_h= 4.965511e-07
+ neg_settling_l= 7.626765e-07
+ neg_settling= 7.626765e-07
+ v10= 3.659548e-01
+ v90= 1.259712e-01
+ srn_time= 1.610147e-07  targ= 2.196071e-06   trig= 2.035056e-06
+ srn= 1.490446e+06
+ initd= 2.999795e-01
+ finald=-2.999796e-01
+ srnd_time= 1.543400e-07  targ= 2.191778e-06   trig= 2.037438e-06
+ srn_diff= 3.109804e+06
+ overshoot= 9.513404e-02    at= 2.623658e-06
+             from= 2.000000e-06    to= 2.000000e-05
+
+          ***** job concluded
+ ******  
+ * 10_closed-stepn.sp : closed-loop negative step (sr-, settling-)
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      91 # elements   =      60
+  # resistors   =      18 # capacitors =       6 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       5
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      31 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.01           1         239
+  transient          1.71       40801      200055      100022 rev=         6
+  readin             0.02
+  errchk             0.00
+  setup              0.00
+  output             0.01
+
+
+           peak memory used         94.16 megabytes
+           total cpu time            1.75 seconds
+           total elapsed time        9.73 seconds
+           job started at     09:14:34 12/13/2026
+           job ended   at     09:14:44 12/13/2026
+           job total runtime         9.73 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.97(s)

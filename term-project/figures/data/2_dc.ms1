@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 2_dc.sp : open-loop dc transfer curve / output range'
+ vomax            vomin            vodmax           vodmin          
+ temper           alter#          
+  4.91272e-01      8.46106e-03      4.82811e-01     -4.82811e-01    
+  2.50000e+01     1               

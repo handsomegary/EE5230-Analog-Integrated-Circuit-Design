@@ -1,0 +1,7 @@
+.exe -i 10_closed-stepn.sp -o ../out_plot/10_closed-stepn
+.com -i 10_closed-stepn.sp -o ../out_plot/10_closed-stepn
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 10_closed-stepn.sp -o ../out_plot/10_closed-stepn
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

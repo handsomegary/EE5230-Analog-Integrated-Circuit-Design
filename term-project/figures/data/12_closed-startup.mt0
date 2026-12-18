@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 12_closed-startup.sp : power-on start-up of the closed-loop amplifier (extra check)'
+ vop_end          von_end          vx_end           idd_end         
+ temper           alter#          
+  2.50031e-01      2.50031e-01      3.60071e-01     -1.23576e-04    
+  2.50000e+01     1               

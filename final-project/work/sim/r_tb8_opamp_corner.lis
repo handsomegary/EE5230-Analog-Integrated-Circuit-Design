@@ -1,0 +1,861 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb8_opamp_corner.sp                                               
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb8_opamp_corner.sp -o r_tb8_opamp_corner
+  Start time: Sun Dec 13 09:56:58 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      11784 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb8: op amp open-loop ac response at the five process corners
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            opamp              1.00 
+  **warning** (tb8_opamp_corner.sp:14) Capacitance of 1.0000E+09 for cfb is too high. Please verify capacitance value.
+  **warning** (tb8_opamp_corner.sp:13) Inductance for the inductor lfb >= 0.1 henry, please verify it.
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * tb8: op amp open-loop ac response at the five process corners
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:inn     =   1.6500  0:inp     =   1.6500  0:out     =   1.6500 
+ +0:vcm     =   1.6500  0:vdd     =   3.3000  1:n1      = 908.6958m
+ +1:n2      = 909.2308m 1:nb      =   2.2443  1:nz      = 909.2308m
+ +1:tail    =   2.5949 
+
+
+ **** voltage sources
+
+ subckt                                   
+ element  0:vcm      0:vdd      0:vin     
+  volts      1.6500     3.3000     0.     
+  current    0.      -422.2398u    0.     
+  power      0.         1.3934m    0.     
+
+     total voltage source power dissipation=    1.3934m       watts
+
+
+
+ **** resistors
+
+ subckt   xop        xop       
+ element  1:rb       1:rz      
+  r value  112.0000k    1.0000k
+  v drop     2.2443     0.     
+  current   20.0383u    0.     
+  power     44.9718u    0.     
+
+
+ **** inductors
+
+ subckt             
+ element  0:lfb     
+  l value    1.0000g
+  v drop     0.     
+  current    0.     
+  power      0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xop        xop        xop        xop        xop        xop       
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -20.0383u  -99.4834u  -49.7414u  -49.7419u   49.7414u   49.7419u
+  ibs      3.238e-21  1.608e-20  7.999e-21  7.999e-21 -8.284e-21 -8.284e-21
+  ibd      666.4364a    2.2257f    2.1183f    2.1176f -591.1528a -591.5009a
+  vgs       -1.0557    -1.0557  -944.8553m -944.8605m  908.6958m  908.6958m
+  vds       -1.0557  -705.1395m   -1.6862    -1.6856   908.6958m  909.2308m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -721.6371m -721.6641m -714.2073m -714.2089m  654.8546m  654.8544m
+  vdsat   -280.8699m -280.8505m -214.9193m -214.9218m  215.1244m  215.1245m
+  vod     -334.0720m -334.0450m -230.6481m -230.6517m  253.8411m  253.8413m
+  beta     417.7459u    2.0887m    1.8401m    1.8401m    1.7722m    1.7722m
+  gam eff  664.3075m  664.3075m  664.3074m  664.3074m  761.1515m  761.1515m
+  gm       108.5590u  538.3512u  357.7866u  357.7874u  341.0054u  341.0088u
+  gds      313.3118n    2.6799u    2.5075u    2.5077u  964.2379n  963.5462n
+  gmb       48.0610u  238.3548u  159.2040u  159.2044u  111.5498u  111.5509u
+  cdtot     13.1382f   70.2530f   23.9402f   23.9417f   11.1371f   11.1364f
+  cgtot     45.4120f  227.1928f   50.8303f   50.8303f   48.2662f   48.2662f
+  cstot     61.8895f  309.3777f   74.9596f   74.9597f   57.4252f   57.4252f
+  cbtot     38.3655f  196.1549f   56.6237f   56.6251f   32.0528f   32.0521f
+  cgs       39.4617f  197.3882f   41.0326f   41.0326f   39.6730f   39.6730f
+  cgd        3.9699f   19.9574f    7.8916f    7.8916f    4.0902f    4.0901f
+
+
+
+ subckt   xop        xop       
+ element  1:m6       1:m7      
+ model    0:n_33.1   0:p_33.1  
+ region   Saturation Saturation
+  id       302.7181u -302.7180u
+  ibs     -5.042e-20  4.892e-20
+  ibd       -6.4405f   15.6239f
+  vgs      909.2308m   -1.0557 
+  vds        1.6500    -1.6500 
+  vbs        0.         0.     
+  vth      654.5825m -721.5912m
+  vdsat    215.6654m -280.9028m
+  vod      254.6483m -334.1179m
+  beta      10.6332m    6.2662m
+  gam eff  761.1515m  664.3075m
+  gm         2.0676m    1.6400m
+  gds        3.4781u    2.8644u
+  gmb      676.0525u  726.0305u
+  cdtot     62.4117f  181.4748f
+  cgtot    289.5238f  681.0536f
+  cstot    344.6057f  928.4282f
+  cbtot    187.9873f  560.0375f
+  cgs      237.9811f  591.8159f
+  cgd       24.5019f   59.4722f
+
+
+
+ ******
+ * tb8: op amp open-loop ac response at the five process corners
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ a0_db=  90.5145 
+ gbw=  34.6748x
+ ph_gbw=-101.9533 
+ pm=  78.0467 
+ f3db=   1.0964k
+
+          ***** job concluded
+ ******  
+ * tb8: op amp open-loop ac response at the five process corners
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      27 # elements   =      17
+  # resistors   =       2 # capacitors =       3 # inductors   =       1
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       8 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1         149
+  ac analysis        0.00         451         451
+  readin             0.05
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         89.56 megabytes
+           total cpu time            0.05 seconds
+           total elapsed time        7.35 seconds
+           job started at     09:56:58 12/13/2026
+           job ended   at     09:57:06 12/13/2026
+ ******  
+ corner ss
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            opamp              1.00 
+  **warning** (tb8_opamp_corner.sp:14) Capacitance of 1.0000E+09 for cfb is too high. Please verify capacitance value.
+  **warning** (tb8_opamp_corner.sp:13) Inductance for the inductor lfb >= 0.1 henry, please verify it.
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner ss
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:inn     =   1.6500  0:inp     =   1.6500  0:out     =   1.6500 
+ +0:vcm     =   1.6500  0:vdd     =   3.3000  1:n1      = 977.6958m
+ +1:n2      = 978.7806m 1:nb      =   2.1713  1:nz      = 978.7806m
+ +1:tail    =   2.6696 
+
+
+ **** voltage sources
+
+ subckt                                   
+ element  0:vcm      0:vdd      0:vin     
+  volts      1.6500     3.3000     0.     
+  current    0.      -407.8819u    0.     
+  power      0.         1.3460m    0.     
+
+     total voltage source power dissipation=    1.3460m       watts
+
+
+
+ **** resistors
+
+ subckt   xop        xop       
+ element  1:rb       1:rz      
+  r value  112.0000k    1.0000k
+  v drop     2.1713     0.     
+  current   19.3867u    0.     
+  power     42.0945u    0.     
+
+
+ **** inductors
+
+ subckt             
+ element  0:lfb     
+  l value    1.0000g
+  v drop     0.     
+  current    0.     
+  power      0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xop        xop        xop        xop        xop        xop       
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -19.3867u  -95.9193u  -47.9592u  -47.9601u   47.9592u   47.9601u
+  ibs      3.133e-21  1.550e-20  7.712e-21  7.712e-21 -7.987e-21 -7.987e-21
+  ibd      712.5084a    1.9896f    2.1255f    2.1242f -636.0418a -636.7475a
+  vgs       -1.1287    -1.1287    -1.0196    -1.0196   977.6958m  977.6958m
+  vds       -1.1287  -630.3658m   -1.6919    -1.6909   977.6958m  978.7806m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -781.7273m -781.7674m -774.9370m -774.9399m  715.5395m  715.5391m
+  vdsat   -290.0048m -289.9760m -224.4969m -224.5020m  220.6839m  220.6842m
+  vod     -346.9645m -346.9244m -244.6870m -244.6942m  262.1563m  262.1567m
+  beta     376.6828u    1.8834m    1.6107m    1.6107m    1.6107m    1.6107m
+  gam eff  664.3075m  664.3075m  664.3075m  664.3075m  761.1515m  761.1515m
+  gm       101.5569u  501.4944u  329.5454u  329.5465u  319.8925u  319.8984u
+  gds      283.0925n    3.1212u    2.2093u    2.2098u  870.6429n  869.5368n
+  gmb       44.8240u  221.3670u  146.4133u  146.4138u  104.0995u  104.1013u
+  cdtot     12.7045f   70.1647f   23.3838f   23.3868f   10.7715f   10.7702f
+  cgtot     43.1078f  215.7651f   49.2975f   49.2975f   45.8720f   45.8719f
+  cstot     59.5530f  297.6580f   73.9692f   73.9693f   55.1121f   55.1121f
+  cbtot     37.4620f  193.5174f   56.4327f   56.4357f   31.2223f   31.2210f
+  cgs       37.5421f  187.8314f   40.0811f   40.0812f   37.7510f   37.7509f
+  cgd        3.6880f   18.6375f    7.3573f    7.3573f    3.8115f    3.8114f
+
+
+
+ subckt   xop        xop       
+ element  1:m6       1:m7      
+ model    0:n_33.1   0:p_33.1  
+ region   Saturation Saturation
+  id       292.5758u -292.5758u
+  ibs     -4.873e-20  4.728e-20
+  ibd       -6.4405f   15.6238f
+  vgs      978.7806m   -1.1287 
+  vds        1.6500    -1.6500 
+  vbs        0.         0.     
+  vth      715.2764m -781.6853m
+  vdsat    221.5884m -290.0349m
+  vod      263.5043m -347.0065m
+  beta       9.6643m    5.6503m
+  gam eff  761.1515m  664.3075m
+  gm         1.9412m    1.5327m
+  gds        3.3865u    2.7997u
+  gmb      631.3489u  676.4389u
+  cdtot     60.7503f  177.2655f
+  cgtot    275.1762f  646.5213f
+  cstot    330.7158f  893.3587f
+  cbtot    183.5099f  548.7437f
+  cgs      226.4684f  563.0472f
+  cgd       22.8395f   55.2628f
+
+
+
+ ******
+ corner ss
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ a0_db=  90.5102 
+ gbw=  31.9971x
+ ph_gbw=-102.5080 
+ pm=  77.4920 
+ f3db=   1.0119k
+
+          ***** job concluded
+ ******  
+ corner ss
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      27 # elements   =      17
+  # resistors   =       2 # capacitors =       3 # inductors   =       1
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       8 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          19
+  ac analysis        0.00         451         451
+  readin             0.00
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.11 megabytes
+           total cpu time            0.01 seconds
+           total elapsed time        0.01 seconds
+           job started at     09:56:58 12/13/2026
+           job ended   at     09:57:06 12/13/2026
+ ******  
+ corner ff
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            opamp              1.00 
+  **warning** (tb8_opamp_corner.sp:14) Capacitance of 1.0000E+09 for cfb is too high. Please verify capacitance value.
+  **warning** (tb8_opamp_corner.sp:13) Inductance for the inductor lfb >= 0.1 henry, please verify it.
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner ff
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:inn     =   1.6500  0:inp     =   1.6500  0:out     =   1.6500 
+ +0:vcm     =   1.6500  0:vdd     =   3.3000  1:n1      = 847.0653m
+ +1:n2      = 847.1790m 1:nb      =   2.3096  1:nz      = 847.1790m
+ +1:tail    =   2.5288 
+
+
+ **** voltage sources
+
+ subckt                                   
+ element  0:vcm      0:vdd      0:vin     
+  volts      1.6500     3.3000     0.     
+  current    0.      -435.0650u    0.     
+  power      0.         1.4357m    0.     
+
+     total voltage source power dissipation=    1.4357m       watts
+
+
+
+ **** resistors
+
+ subckt   xop        xop       
+ element  1:rb       1:rz      
+  r value  112.0000k    1.0000k
+  v drop     2.3096     0.     
+  current   20.6211u    0.     
+  power     47.6256u    0.     
+
+
+ **** inductors
+
+ subckt             
+ element  0:lfb     
+  l value    1.0000g
+  v drop     0.     
+  current    0.     
+  power      0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xop        xop        xop        xop        xop        xop       
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -20.6211u -102.6689u  -51.3344u  -51.3345u   51.3344u   51.3345u
+  ibs      3.332e-21  1.659e-20  8.255e-21  8.255e-21 -8.549e-21 -8.549e-21
+  ibd      625.2338a    2.4341f    2.1127f    2.1126f -551.0583a -551.1322a
+  vgs     -990.4402m -990.4402m -878.8182m -878.8193m  847.0653m  847.0653m
+  vds     -990.4402m -771.1807m   -1.6818    -1.6816   847.0653m  847.1790m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -671.5392m -671.5542m -663.7886m -663.7890m  603.7178m  603.7177m
+  vdsat   -270.0712m -270.0605m -204.1717m -204.1722m  208.0905m  208.0906m
+  vod     -318.9010m -318.8860m -215.0296m -215.0303m  243.3475m  243.3476m
+  beta     468.6264u    2.3431m    2.1308m    2.1308m    1.9752m    1.9752m
+  gam eff  664.3075m  664.3075m  664.3074m  664.3074m  761.1515m  761.1515m
+  gm       116.3485u  578.9325u  389.5171u  389.5173u  364.6527u  364.6536u
+  gds      338.9138n    2.3627u    2.7743u    2.7744u    1.0387u    1.0385u
+  gmb       51.7680u  257.6016u  173.9112u  173.9113u  120.1630u  120.1633u
+  cdtot     13.5502f   70.5687f   24.4791f   24.4794f   11.4949f   11.4948f
+  cgtot     48.5179f  242.6653f   53.1088f   53.1088f   51.7451f   51.7451f
+  cstot     65.2023f  325.9684f   76.8443f   76.8443f   60.9626f   60.9626f
+  cbtot     39.6170f  200.7784f   57.1325f   57.1328f   33.3430f   33.3429f
+  cgs       42.1496f  210.7972f   42.7044f   42.7044f   42.5611f   42.5610f
+  cgd        4.2383f   21.2494f    8.4131f    8.4131f    4.3657f    4.3657f
+
+
+
+ subckt   xop        xop       
+ element  1:m6       1:m7      
+ model    0:n_33.1   0:p_33.1  
+ region   Saturation Saturation
+  id       311.7750u -311.7749u
+  ibs     -5.192e-20  5.038e-20
+  ibd       -6.4405f   15.6239f
+  vgs      847.1790m -990.4402m
+  vds        1.6500    -1.6500 
+  vbs        0.         0.     
+  vth      603.4686m -671.4943m
+  vdsat    208.3336m -270.1034m
+  vod      243.7105m -318.9459m
+  beta      11.8515m    7.0294m
+  gam eff  761.1515m  664.3075m
+  gm         2.2094m    1.7592m
+  gds        3.4828u    2.8622u
+  gmb      727.7825u  782.6680u
+  cdtot     64.0477f  185.4761f
+  cgtot    310.3745f  727.6041f
+  cstot    365.8450f  978.1480f
+  cbtot    195.2486f  576.6786f
+  cgs      255.2867f  632.1029f
+  cgd       26.1430f   63.4752f
+
+
+
+ ******
+ corner ff
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ a0_db=  91.0097 
+ gbw=  37.7593x
+ ph_gbw=-101.3737 
+ pm=  78.6263 
+ f3db=   1.1262k
+
+          ***** job concluded
+ ******  
+ corner ff
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      27 # elements   =      17
+  # resistors   =       2 # capacitors =       3 # inductors   =       1
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       8 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          93
+  ac analysis        0.00         451         451
+  readin             0.00
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.11 megabytes
+           total cpu time            0.01 seconds
+           total elapsed time        0.01 seconds
+           job started at     09:56:58 12/13/2026
+           job ended   at     09:57:06 12/13/2026
+ ******  
+ corner sf
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            opamp              1.00 
+  **warning** (tb8_opamp_corner.sp:14) Capacitance of 1.0000E+09 for cfb is too high. Please verify capacitance value.
+  **warning** (tb8_opamp_corner.sp:13) Inductance for the inductor lfb >= 0.1 henry, please verify it.
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner sf
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:inn     =   1.6500  0:inp     =   1.6500  0:out     =   1.6500 
+ +0:vcm     =   1.6500  0:vdd     =   3.3000  1:n1      = 958.7866m
+ +1:n2      = 959.4191m 1:nb      =   2.2756  1:nz      = 959.4191m
+ +1:tail    =   2.5605 
+
+
+ **** voltage sources
+
+ subckt                                   
+ element  0:vcm      0:vdd      0:vin     
+  volts      1.6500     3.3000     0.     
+  current    0.      -428.4673u    0.     
+  power      0.         1.4139m    0.     
+
+     total voltage source power dissipation=    1.4139m       watts
+
+
+
+ **** resistors
+
+ subckt   xop        xop       
+ element  1:rb       1:rz      
+  r value  112.0000k    1.0000k
+  v drop     2.2756     0.     
+  current   20.3180u    0.     
+  power     46.2359u    0.     
+
+
+ **** inductors
+
+ subckt             
+ element  0:lfb     
+  l value    1.0000g
+  v drop     0.     
+  current    0.     
+  power      0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xop        xop        xop        xop        xop        xop       
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -20.3180u -101.0022u  -50.5008u  -50.5014u   50.5008u   50.5014u
+  ibs      3.284e-21  1.632e-20  8.121e-21  8.121e-21 -8.411e-21 -8.411e-21
+  ibd      646.6619a    2.3341f    2.0122f    2.0114f -623.7398a -624.1513a
+  vgs       -1.0244    -1.0244  -910.5106m -910.5170m  958.7866m  958.7866m
+  vds       -1.0244  -739.4830m   -1.6017    -1.6011   958.7866m  959.4191m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -691.6293m -691.6537m -683.4206m -683.4227m  699.8844m  699.8842m
+  vdsat   -280.0261m -280.0086m -212.7272m -212.7302m  218.4925m  218.4926m
+  vod     -332.7551m -332.7307m -227.0900m -227.0943m  258.9022m  258.9024m
+  beta     426.5586u    2.1328m    1.9139m    1.9139m    1.7375m    1.7375m
+  gam eff  664.3075m  664.3075m  664.3074m  664.3074m  761.1515m  761.1515m
+  gm       110.5010u  548.8310u  367.3271u  367.3277u  340.3478u  340.3513u
+  gds      336.1751n    2.5786u    2.8068u    2.8072u  896.7241n  896.0297n
+  gmb       48.8530u  242.6547u  163.0631u  163.0634u  111.4084u  111.4096u
+  cdtot     13.2106f   69.7268f   24.1828f   24.1846f   11.0671f   11.0663f
+  cgtot     44.8800f  224.4994f   49.6761f   49.6761f   48.8199f   48.8199f
+  cstot     61.2268f  306.0806f   73.5409f   73.5410f   58.0735f   58.0735f
+  cbtot     38.1947f  194.4757f   56.3545f   56.3563f   32.2105f   32.2098f
+  cgs       38.9536f  194.8293f   39.9258f   39.9259f   40.1848f   40.1848f
+  cgd        3.9743f   19.9507f    7.8902f    7.8902f    4.0843f    4.0843f
+
+
+
+ subckt   xop        xop       
+ element  1:m6       1:m7      
+ model    0:n_33.1   0:p_33.1  
+ region   Saturation Saturation
+  id       307.1470u -307.1470u
+  ibs     -5.115e-20  4.964e-20
+  ibd       -6.4405f   15.6239f
+  vgs      959.4191m   -1.0244 
+  vds        1.6500    -1.6500 
+  vbs        0.         0.     
+  vth      699.6553m -691.5757m
+  vdsat    219.0709m -280.0646m
+  vod      259.7638m -332.8087m
+  beta      10.4247m    6.3984m
+  gam eff  761.1515m  664.3075m
+  gm         2.0621m    1.6705m
+  gds        3.4076u    2.9773u
+  gmb      674.7012u  738.4869u
+  cdtot     62.3780f  181.5335f
+  cgtot    292.8566f  673.0608f
+  cstot    348.4882f  918.4950f
+  cbtot    189.3051f  556.4681f
+  cgs      241.0611f  584.1836f
+  cgd       24.4726f   59.5290f
+
+
+
+ ******
+ corner sf
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ a0_db=  90.1009 
+ gbw=  35.4890x
+ ph_gbw=-102.3570 
+ pm=  77.6430 
+ f3db=   1.1797k
+
+          ***** job concluded
+ ******  
+ corner sf
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      27 # elements   =      17
+  # resistors   =       2 # capacitors =       3 # inductors   =       1
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       8 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          32
+  ac analysis        0.00         451         451
+  readin             0.00
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         91.09 megabytes
+           total cpu time            0.01 seconds
+           total elapsed time        0.01 seconds
+           job started at     09:56:58 12/13/2026
+           job ended   at     09:57:06 12/13/2026
+ ******  
+ corner fs
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            opamp              1.00 
+  **warning** (tb8_opamp_corner.sp:14) Capacitance of 1.0000E+09 for cfb is too high. Please verify capacitance value.
+  **warning** (tb8_opamp_corner.sp:13) Inductance for the inductor lfb >= 0.1 henry, please verify it.
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+ **info** dc convergence successful at GMINDC ramping method 
+ ******  
+ corner fs
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is all       simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:inn     =   1.6500  0:inp     =   1.6500  0:out     =   1.6500 
+ +0:vcm     =   1.6500  0:vdd     =   3.3000  1:n1      = 874.8307m
+ +1:n2      = 875.2632m 1:nb      =   2.2219  1:nz      = 875.2632m
+ +1:tail    =   2.6205 
+
+
+ **** voltage sources
+
+ subckt                                   
+ element  0:vcm      0:vdd      0:vin     
+  volts      1.6500     3.3000     0.     
+  current    0.      -417.7842u    0.     
+  power      0.         1.3787m    0.     
+
+     total voltage source power dissipation=    1.3787m       watts
+
+
+
+ **** resistors
+
+ subckt   xop        xop       
+ element  1:rb       1:rz      
+  r value  112.0000k    1.0000k
+  v drop     2.2219     0.     
+  current   19.8383u    0.     
+  power     44.0785u    0.     
+
+
+ **** inductors
+
+ subckt             
+ element  0:lfb     
+  l value    1.0000g
+  v drop     0.     
+  current    0.     
+  power      0.     
+
+
+
+ **** mosfets
+
+
+ subckt   xop        xop        xop        xop        xop        xop       
+ element  1:mb1      1:m5       1:m1       1:m2       1:m3       1:m4      
+ model    0:p_33.1   0:p_33.1   0:p_33.1   0:p_33.1   0:n_33.1   0:n_33.1  
+ region   Saturation Saturation Saturation Saturation Saturation Saturation
+  id       -19.8383u  -98.4009u  -49.2002u  -49.2007u   49.2002u   49.2007u
+  ibs      3.206e-21  1.590e-20  7.912e-21  7.912e-21 -8.194e-21 -8.194e-21
+  ibd      680.5782a    2.1448f    2.1930f    2.1925f -569.1216a -569.4030a
+  vgs       -1.0781    -1.0781  -970.4717m -970.4757m  874.8307m  874.8307m
+  vds       -1.0781  -679.5243m   -1.7456    -1.7452   874.8307m  875.2632m
+  vbs        0.         0.         0.         0.         0.         0.     
+  vth     -741.6474m -741.6747m -735.0683m -735.0694m  625.4937m  625.4935m
+  vdsat   -282.4679m -282.4482m -217.9268m -217.9288m  212.1536m  212.1537m
+  vod     -336.4638m -336.4365m -235.4034m -235.4064m  249.3370m  249.3371m
+  beta     408.3955u    2.0420m    1.7642m    1.7642m    1.8086m    1.8086m
+  gam eff  664.3075m  664.3075m  664.3074m  664.3074m  761.1515m  761.1515m
+  gm       106.7827u  528.9410u  348.8059u  348.8067u  342.3961u  342.3991u
+  gds      295.9552n    2.7612u    2.2360u    2.2362u    1.0270u    1.0263u
+  gmb       47.3107u  234.3694u  155.4860u  155.4864u  111.9645u  111.9655u
+  cdtot     13.0826f   70.6492f   23.7711f   23.7722f   11.1837f   11.1831f
+  cgtot     45.9757f  230.0426f   52.1160f   52.1160f   47.5637f   47.5637f
+  cstot     62.5952f  312.8915f   76.5438f   76.5439f   56.6200f   56.6200f
+  cbtot     38.5730f  197.8052f   57.0298f   57.0310f   31.8172f   31.8166f
+  cgs       40.0036f  200.1136f   42.2690f   42.2690f   39.0354f   39.0354f
+  cgd        3.9618f   19.9449f    7.8894f    7.8894f    4.0914f    4.0914f
+
+
+
+ subckt   xop        xop       
+ element  1:m6       1:m7      
+ model    0:n_33.1   0:p_33.1  
+ region   Saturation Saturation
+  id       299.5450u -299.5450u
+  ibs     -4.989e-20  4.841e-20
+  ibd       -6.4405f   15.6239f
+  vgs      875.2632m   -1.0781 
+  vds        1.6500    -1.6500 
+  vbs        0.         0.     
+  vth      625.1738m -741.6082m
+  vdsat    212.6573m -282.4960m
+  vod      250.0895m -336.5031m
+  beta      10.8515m    6.1259m
+  gam eff  761.1515m  664.3075m
+  gm         2.0772m    1.6124m
+  gds        3.5837u    2.7590u
+  gmb      678.9301u  714.3434u
+  cdtot     62.4208f  181.3564f
+  cgtot    285.3019f  689.5166f
+  cstot    339.7791f  939.0085f
+  cbtot    186.3142f  563.8559f
+  cgs      234.1479f  599.9515f
+  cgd       24.5054f   59.3558f
+
+
+
+ ******
+ corner fs
+
+ ****** ac analysis tnom=  25.000 temp=  27.000 ******
+ a0_db=  90.8713 
+ gbw=  33.9307x
+ ph_gbw=-101.5035 
+ pm=  78.4965 
+ f3db=   1.0265k
+
+          ***** job concluded
+ ******  
+ corner fs
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      27 # elements   =      17
+  # resistors   =       2 # capacitors =       3 # inductors   =       1
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       8 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1         244
+  ac analysis        0.00         451         451
+  readin             0.00
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         91.09 megabytes
+           total cpu time            0.01 seconds
+           total elapsed time        0.01 seconds
+           job started at     09:56:58 12/13/2026
+           job ended   at     09:57:06 12/13/2026
+           job total runtime         7.39 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.29(s)

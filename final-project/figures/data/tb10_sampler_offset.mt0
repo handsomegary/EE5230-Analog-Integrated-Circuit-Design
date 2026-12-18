@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* tb10: op amp offset cancellation (auto-zero) check'
+ vo_samp_m        vo_samp_0        vo_samp_p        err_m           
+ err_0            err_p            temper           alter#          
+    1.64000515       1.65000520       1.66000528    -1.2868349e-04  
+ -1.2639252e-04   -1.2415793e-04     27.00000000    1               

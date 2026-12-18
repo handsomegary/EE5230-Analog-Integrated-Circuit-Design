@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>EE5230 Final Project - Unity-Gain Sampler/Buffer</title><style>
+@page { size: A4; margin: 17mm 17mm 18mm 17mm; @bottom-center { content: counter(page); font-family: "Times New Roman"; font-size: 10pt; } }
+html { background: #fff; }
+body { font-family: "Times New Roman", "DFKai-SB", "標楷體", serif; font-size: 11.5pt; line-height: 1.55; color: #000; background: #fff; margin: 0; }
+h1 { font-size: 19pt; margin: 4pt 0 8pt; line-height: 1.25; text-align: center; }
+h1 .sub { font-size: 12.5pt; font-weight: normal; }
+.course { text-align: center; font-size: 13pt; }
+.who { text-align: center; font-size: 12.5pt; margin: 10pt 0 6pt; }
+.blank { display: inline-block; width: 42mm; border-bottom: 1px solid #000; height: 1em; vertical-align: baseline; }
+.title { border-bottom: 1.5px solid #000; padding-bottom: 6pt; margin-bottom: 8pt; }
+h2 { font-size: 14.5pt; margin: 16pt 0 6pt; border-bottom: 1px solid #666; padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 4pt 0 6pt; text-align: justify; }
+ul, ol { margin: 4pt 0 6pt; padding-left: 20pt; } li { margin-bottom: 3pt; text-align: justify; }
+figure { margin: 8pt auto 10pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; height: auto; }
+figcaption { font-size: 10.5pt; margin-top: 3pt; text-align: center; line-height: 1.35; }
+table { border-collapse: collapse; margin: 8pt auto 10pt; font-size: 10.3pt; break-inside: avoid; width: 100%; line-height: 1.35; }
+table.narrow { width: 74%; }
+caption { font-size: 10.5pt; margin-bottom: 3pt; caption-side: top; font-weight: bold; }
+th { border-top: 1.5px solid #000; border-bottom: 1px solid #000; padding: 3pt 5pt; text-align: left; background: #f0f0f0; }
+td { border-bottom: 0.5px solid #999; padding: 2.5pt 5pt; vertical-align: top; }
+tbody tr:last-child td { border-bottom: 1.5px solid #000; }
+.eq { display: flex; align-items: center; justify-content: center; margin: 6pt 0; position: relative; break-inside: avoid; }
+.eq img { max-width: 88%; } .eqn { position: absolute; right: 0; }
+.mono, pre { font-family: Consolas, "Courier New", monospace; }
+.mono { font-size: 10pt; }
+pre { font-size: 7.6pt; line-height: 1.22; border: 0.5px solid #888; padding: 4pt 6pt; margin: 0 0 8pt; white-space: pre-wrap; word-break: break-all; background: #fff; }
+.codehead { font-family: Consolas, monospace; font-size: 10pt; font-weight: bold; margin: 8pt 0 2pt; break-after: avoid; }
+.pb { break-before: page; }
+</style></head><body><div class="title"><div class="course">NTHU EE5230 Analog Circuit Design — Final Project</div>
+<h1>Project 1: Unity-Gain Sampler/Buffer<br><span class="sub">Design and Simulation of a Switched-Capacitor Circuit (V<sub>DD</sub> = 3.3 V, CIC 0.18 µm 3.3 V devices)</span></h1>
+<div class="who">學號：<span class="blank"></span>　　姓名：<span class="blank"></span></div></div>
+<h2>1. Overview and Result Summary</h2>
+<p>本報告選做題目的 <b>Project 1：Unity-Gain Sampler/Buffer（題目 Fig. 1）</b>。電路由一顆保持電容 C<sub>H</sub>、三個 MOS 開關 S<sub>1</sub>–S<sub>3</sub>、一顆兩級運算放大器與一組反相器鏈時脈產生器組成，全部使用 CIC 0.18 µm 製程的 3.3 V 元件（<span class="mono">N_33</span>、<span class="mono">P_33</span>），單一電源 V<sub>DD</sub> = 3.3 V，訊號參考電位 V<sub>CM</sub> = 1.65 V。所有結果皆為 HSPICE 電晶體層級模擬（TT、27 °C，另加四個製程角落）。</p>
+<p>題目只給定測試條件（取樣率、輸入波形），沒有給精度規格。Table 2 的「Design target」是本設計自訂的目標，用來決定運算放大器與開關的尺寸。</p>
+<table class=""><caption>Table 1&nbsp; Test conditions given by the assignment and how they are met</caption><thead><tr><th>Item</th><th>Requirement</th><th>This design</th></tr></thead><tbody><tr><td>Supply</td><td>single V<sub>DD</sub> = 3.3 V</td><td>3.3 V（偏壓由電阻 RB 自 V<sub>DD</sub> 產生）</td></tr><tr><td>Op amp input pair</td><td>PMOS or NMOS differential pair</td><td>PMOS 輸入對，兩級 Miller 補償</td></tr><tr><td>Signal reference</td><td>V<sub>CM</sub> = 1.65 V at the noninverting input</td><td>1.65 V，接運算放大器正輸入端</td></tr><tr><td>Switches</td><td>MOS transistors</td><td>S<sub>1</sub>、S<sub>3</sub>：CMOS 傳輸閘；S<sub>2</sub>：NMOS 加半尺寸 dummy</td></tr><tr><td>Sampling rate</td><td>1 MHz</td><td>1 MHz（外部時脈經晶片內反相器鏈）</td></tr><tr><td>Input</td><td>sine, 100 kHz, 1 V peak, 1.65 V offset</td><td><span class="mono">sin(1.65 1 100k)</span></td></tr></tbody></table>
+<table class="num"><caption>Table 2&nbsp; Self-defined design targets and simulated results (TT, 27 °C unless noted)</caption><thead><tr><th>Parameter</th><th>Design target</th><th>Simulated</th><th>Testbench</th></tr></thead><tbody><tr><td>Op amp DC gain</td><td>≥ 80 dB</td><td>90.51 dB</td><td>tb1</td></tr><tr><td>Op amp unity-gain bandwidth (C<sub>L</sub> = 2 pF)</td><td>≥ 20 MHz</td><td>34.67 MHz</td><td>tb1</td></tr><tr><td>Loop phase margin, sampling / hold phase</td><td>≥ 60°</td><td>63.56° / 83.60°</td><td>tb3</td></tr><tr><td>Output range with gain ≥ 80 dB</td><td>covers 0.65 V – 2.65 V</td><td>0.49 V – 2.83 V</td><td>tb2</td></tr><tr><td>Hold-phase settling to 0.1 mV (1 V step)</td><td>&lt; 250 ns</td><td>73.42 ns</td><td>tb4</td></tr><tr><td>Held output error |V<sub>out</sub> − V<sub>in</sub>(t<sub>s</sub>)|, 100 kHz sine</td><td>≤ 1 mV</td><td>0.31 mV (max of 10 samples)</td><td>tb4</td></tr><tr><td>Same, worst of 5 process corners</td><td>≤ 1 mV</td><td>0.32 mV</td><td>tb7</td></tr><tr><td>Static error, DC input 0.65 V – 2.65 V</td><td>≤ 1 mV</td><td>−0.08 mV to −0.15 mV</td><td>tb5</td></tr><tr><td>Power consumption (average, 3.3 V)</td><td>—</td><td>1.40 mW (423.01 µA)</td><td>tb4</td></tr></tbody></table>
+<h2>2. Circuit Design</h2><h3>2.1 Complete Schematic</h3>
+<p>Fig. 1 是取樣電路本體，Fig. 2 是時脈產生電路，Fig. 3 是運算放大器。三張圖合起來就是完整電路，與附錄的 <span class="mono">sampler.sp</span>、<span class="mono">opamp.sp</span> 一一對應；圖上標示的尺寸單位為 µm。</p>
+<figure><img src="fig/sch_top.svg" style="width:100%"><figcaption>Fig. 1&nbsp; Unity-gain sampler/buffer: switches S<sub>1</sub>–S<sub>3</sub> implemented with MOS transistors, hold capacitor C<sub>H</sub>, op amp and load C<sub>L</sub>.</figcaption></figure>
+<figure><img src="fig/sch_clk.svg" style="width:100%"><figcaption>Fig. 2&nbsp; Clock generator (inverter chain of the assignment figure). ck drives S<sub>2</sub>, the delayed ckd drives S<sub>1</sub>, ckdb drives S<sub>3</sub>; ckb drives the dummy of S<sub>2</sub>.</figcaption></figure>
+<figure><img src="fig/sch_opamp.svg" style="width:92%"><figcaption>Fig. 3&nbsp; Two-stage Miller-compensated op amp with PMOS input pair (bias currents from the .op result).</figcaption></figure>
+<h3>2.2 Device Dimensions and Capacitor Values</h3>
+<table class=""><caption>Table 3&nbsp; Op amp devices</caption><thead><tr><th>Device</th><th>Model</th><th>W / L (µm)</th><th>m</th><th>Function</th></tr></thead><tbody><tr><td>MB1</td><td>P_33</td><td>10 / 1</td><td>1</td><td>偏壓二極體接法，與 RB 決定參考電流</td></tr><tr><td>M5</td><td>P_33</td><td>10 / 1</td><td>5</td><td>第一級尾電流源</td></tr><tr><td>M1, M2</td><td>P_33</td><td>20 / 0.5</td><td>1</td><td>輸入差動對（bulk 接 tail）</td></tr><tr><td>M3, M4</td><td>N_33</td><td>10 / 1</td><td>1</td><td>電流鏡負載</td></tr><tr><td>M6</td><td>N_33</td><td>10 / 1</td><td>6</td><td>第二級共源放大</td></tr><tr><td>M7</td><td>P_33</td><td>10 / 1</td><td>15</td><td>第二級電流源負載</td></tr></tbody></table>
+<table class=""><caption>Table 4&nbsp; Switches and clock-generator inverters</caption><thead><tr><th>Device</th><th>Model</th><th>W / L (µm)</th><th>Gate signal</th><th>Function</th></tr></thead><tbody><tr><td>MS1N / MS1P</td><td>N_33 / P_33</td><td>10 / 0.35, 30 / 0.35</td><td>ckd / ckdb</td><td>S<sub>1</sub>：V<sub>in</sub> → Y（取樣開關）</td></tr><tr><td>MS2</td><td>N_33</td><td>2 / 0.35</td><td>ck</td><td>S<sub>2</sub>：X ↔ V<sub>out</sub>（最先關閉，決定取樣瞬間）</td></tr><tr><td>MS2D</td><td>N_33</td><td>1 / 0.35</td><td>ckb</td><td>S<sub>2</sub> 的 dummy（源極與汲極都接 X）</td></tr><tr><td>MS3N / MS3P</td><td>N_33 / P_33</td><td>4 / 0.35, 12 / 0.35</td><td>ckdb / ckd</td><td>S<sub>3</sub>：Y ↔ V<sub>out</sub>（保持開關）</td></tr><tr><td>I1, I6</td><td>N_33 / P_33</td><td>1 / 0.35, 3 / 0.35</td><td>—</td><td>輸入緩衝；產生 ckb</td></tr><tr><td>I2, I4, I5</td><td>N_33 / P_33</td><td>2 / 0.35, 6 / 0.35</td><td>—</td><td>驅動 ck、ckd、ckdb</td></tr><tr><td>I3</td><td>N_33 / P_33</td><td>1 / 2, 3 / 2</td><td>—</td><td>長通道延遲級（讓 S<sub>1</sub> 晚於 S<sub>2</sub> 關閉）</td></tr></tbody></table>
+<table class="narrow"><caption>Table 5&nbsp; Capacitors and resistors (ideal elements)</caption><thead><tr><th>Element</th><th>Value</th><th>Function</th></tr></thead><tbody><tr><td>C<sub>H</sub></td><td>1 pF</td><td>保持電容</td></tr><tr><td>C<sub>L</sub></td><td>1 pF</td><td>輸出負載（代表下一級的輸入電容）</td></tr><tr><td>CC</td><td>1.5 pF</td><td>Miller 補償電容</td></tr><tr><td>RZ</td><td>1 kΩ</td><td>消零電阻（把右半平面零點移到左半平面）</td></tr><tr><td>RB</td><td>112 kΩ</td><td>偏壓電阻，I<sub>ref</sub> = (V<sub>DD</sub> − V<sub>SG,MB1</sub>) / RB</td></tr></tbody></table>
+<h3>2.3 Bias Conditions</h3>
+<p>下表取自 <span class="mono">tb1_opamp_ac.sp</span> 的 <span class="mono">.op</span> 結果（輸入共模 1.65 V、輸出 1.65 V）。所有電晶體都在飽和區。節點電壓：nb = 2.24 V、tail = 2.59 V、n1 = n2 = 0.91 V、out = 1.65 V；運算放大器總電流 422.24 µA。</p>
+<table class="num"><caption>Table 6&nbsp; Op amp operating point (TT, 27 °C)</caption><thead><tr><th>Device</th><th>I<sub>D</sub> (µA)</th><th>|V<sub>GS</sub>| (V)</th><th>|V<sub>DS</sub>| (V)</th><th>|V<sub>TH</sub>| (V)</th><th>|V<sub>DS,sat</sub>| (V)</th><th>g<sub>m</sub> (µS)</th><th>g<sub>ds</sub> (µS)</th></tr></thead><tbody><tr><td>MB1</td><td>20.04</td><td>1.06</td><td>1.06</td><td>0.72</td><td>0.28</td><td>108.56</td><td>0.31</td></tr><tr><td>M5</td><td>99.48</td><td>1.06</td><td>0.71</td><td>0.72</td><td>0.28</td><td>538.35</td><td>2.68</td></tr><tr><td>M1 / M2</td><td>49.74</td><td>0.94</td><td>1.69</td><td>0.71</td><td>0.21</td><td>357.79</td><td>2.51</td></tr><tr><td>M3 / M4</td><td>49.74</td><td>0.91</td><td>0.91</td><td>0.65</td><td>0.22</td><td>341.01</td><td>0.96</td></tr><tr><td>M6</td><td>302.72</td><td>0.91</td><td>1.65</td><td>0.65</td><td>0.22</td><td>2067.60</td><td>3.48</td></tr><tr><td>M7</td><td>302.72</td><td>1.06</td><td>1.65</td><td>0.72</td><td>0.28</td><td>1640.00</td><td>2.86</td></tr></tbody></table>
+<h3>2.4 Design Flow</h3>
+<ol>
+<li><b>保持電容。</b>C<sub>H</sub> = 1 pF：kT/C 雜訊為 √(kT/C<sub>H</sub>) = 0.06 mV（rms，手算），遠小於 1 mV 的目標；S<sub>2</sub> 的注入電荷約數 fC，換算成電壓落在 mV 等級，可以再用 dummy 抵銷。</li>
+<li><b>運算放大器需求。</b>保持相位的增益誤差約為 1/(A<sub>0</sub>β)，要小於 0.01%（1 V 訊號對應 0.10 mV）需要 A<sub>0</sub> ≥ 80 dB。保持相位只有 0.5 µs，1 V 的大訊號步階要先迴轉再線性安定；取 GBW ≥ 20 MHz、迴轉率數十 V/µs，安定時間可壓在半週期的一半以內。</li>
+<li><b>架構。</b>輸出要擺到 0.65 V – 2.65 V，單級疊接架構的擺幅不夠，所以用兩級 Miller 架構。運算放大器的兩個輸入端在兩個相位都停在 V<sub>CM</sub> = 1.65 V 附近，輸入共模範圍沒有壓力；選 PMOS 輸入對，第二級用 NMOS 共源（g<sub>m</sub> 較大，容易把非主極點推遠）。</li>
+<li><b>手算尺寸。</b>取 I<sub>5</sub> ≈ 100 µA、CC = 1.5 pF：迴轉率 I<sub>5</sub>/CC = 66.32 V/µs；輸入對過驅動電壓約 0.23 V，g<sub>m1</sub> = 357.79 µS，GBW = g<sub>m1</sub>/(2π·CC) = 37.96 MHz。第二級電流取 300 µA，g<sub>m6</sub> = 2.07 mS，在 2 pF 負載下非主極點約 112.00 MHz。M6 與 M3/M4 用相同的 L 與電流密度（6 倍寬、6 倍電流），讓系統性偏移趨近零。增益手算：A<sub>1</sub> = g<sub>m1</sub>/(g<sub>ds2</sub>+g<sub>ds4</sub>) = 103.07，A<sub>2</sub> = g<sub>m6</sub>/(g<sub>ds6</sub>+g<sub>ds7</sub>) = 325.99，合計 90.53 dB（模擬 90.51 dB）。</li>
+<li><b>開關。</b>S<sub>1</sub>、S<sub>3</sub> 要通過 0.65 V – 2.65 V 的訊號，單一 NMOS 在 2.2 V 以上幾乎關閉（Fig. 7），所以用 CMOS 傳輸閘。S<sub>2</sub> 兩端永遠在 V<sub>CM</sub> 附近，用一顆小 NMOS 即可；它關閉時注入 X 的電荷與輸入訊號無關，再加上半尺寸 dummy 抵銷。</li>
+<li><b>時脈。</b>沿用題目圖的反相器鏈：ck 直接控制 S<sub>2</sub>，經兩級反相器延遲的 ckd 控制 S<sub>1</sub>，再反相的 ckdb 控制 S<sub>3</sub>。其中一級用長通道反相器（I3）把延遲拉到 0.71 ns，確保 S<sub>2</sub> 完全關閉後 S<sub>1</sub> 才關。</li>
+<li><b>模擬後的三次修正。</b>（a）取樣相位的迴路多了 S<sub>2</sub> 的導通電阻與 C<sub>H</sub> 形成的極點，相位裕度只有 57.35°；把 RZ 由 0.6 kΩ 加大到 1 kΩ 後為 63.56°。（b）S<sub>1</sub> 原本是 4/12 µm，取樣值落後輸入約 0.65 ns；加大到 10/30 µm 後為 0.31 ns。（c）S<sub>2</sub> 不加 dummy 時輸出有 3.87 mV 的固定偏移；加 dummy 後為 −0.11 mV。</li>
+</ol>
+<h2>3. Operating Principle</h2><h3>3.1 Switching Sequence and Function of Each Switch</h3>
+<table class=""><caption>Table 7&nbsp; Switch states in the two clock phases</caption><thead><tr><th>Phase</th><th>ck</th><th>S<sub>1</sub></th><th>S<sub>2</sub></th><th>S<sub>3</sub></th><th>Op amp configuration</th><th>V<sub>out</sub></th></tr></thead><tbody><tr><td>Sampling (track), 0 – 0.5 µs</td><td>high</td><td>on</td><td>on</td><td>off</td><td>單位增益回授（X 與 V<sub>out</sub> 短路）</td><td>≈ V<sub>CM</sub></td></tr><tr><td>Hold, 0.5 – 1 µs</td><td>low</td><td>off</td><td>off</td><td>on</td><td>C<sub>H</sub> 跨接在 X 與 V<sub>out</sub> 之間</td><td>V<sub>in</sub>(t<sub>s</sub>)（有效輸出）</td></tr></tbody></table>
+<ul>
+<li><b>S<sub>2</sub></b>：取樣相位時把運算放大器接成單位增益，X 成為虛接地（V<sub>X</sub> ≈ V<sub>CM</sub>）。它在 ck 下降緣最先關閉，X 從這一刻起浮接，C<sub>H</sub> 右極板上的電荷被凍結，所以<b>取樣瞬間 t<sub>s</sub> 由 S<sub>2</sub> 決定</b>。S<sub>2</sub> 兩端電壓固定在 V<sub>CM</sub>，它注入的電荷與 V<sub>in</sub> 無關，只造成固定偏移，不造成失真（bottom-plate sampling）。</li>
+<li><b>S<sub>1</sub></b>：取樣相位時把 V<sub>in</sub> 接到 C<sub>H</sub> 左極板 Y，讓 C<sub>H</sub> 追蹤輸入。它比 S<sub>2</sub> 晚 0.71 ns 關閉；此時 X 已浮接，S<sub>1</sub> 的注入電荷無法改變 X 上的總電荷，因此不影響結果。</li>
+<li><b>S<sub>3</sub></b>：S<sub>1</sub> 關閉後 0.14 ns 導通，把 Y 接到 V<sub>out</sub>，C<sub>H</sub> 成為回授電容。運算放大器把 X 拉回虛接地，V<sub>out</sub> 就等於取樣到的輸入電壓。</li>
+<li><b>順序</b>：ck↓ 時為 S<sub>2</sub> 關 → S<sub>1</sub> 關 → S<sub>3</sub> 開；ck↑ 時為 S<sub>2</sub> 開 → S<sub>1</sub> 開 → S<sub>3</sub> 關。S<sub>1</sub> 與 S<sub>3</sub> 之間只隔一級反相器，即使短暫重疊，因為 X 已浮接（ck↓）或 C<sub>H</sub> 即將重新取樣（ck↑），都不影響保持值。</li>
+</ul>
+<h3>3.2 Charge Conservation and Ideal Input–Output Relationship</h3>
+<p>令 C<sub>P</sub> 為 X 節點對地的寄生電容（運算放大器輸入電容與開關接面電容），Q<sub>X</sub> 為 X 節點上的總電荷。取樣相位結束（t = t<sub>s</sub>，S<sub>2</sub> 關閉瞬間）時，X 經 S<sub>2</sub> 與輸出短路，V<sub>X</sub> = V<sub>X0</sub>：</p>
+<div class="eq"><img src="fig/eq_01.svg" alt="equation"><span class="eqn">(1)</span></div>
+<p>S<sub>2</sub> 關閉後 X 沒有直流路徑，Q<sub>X</sub> 守恆。保持相位時 Y 接到 V<sub>out</sub>：</p>
+<div class="eq"><img src="fig/eq_02.svg" alt="equation"><span class="eqn">(2)</span></div>
+<p>理想運算放大器使 X 在兩個相位都等於 V<sub>CM</sub>（V<sub>X</sub> = V<sub>X0</sub>），代入後 C<sub>P</sub> 項消去，得到理想關係：</p>
+<div class="eq"><img src="fig/eq_03.svg" alt="equation"><span class="eqn">(3)</span></div>
+<p>也就是保持相位的輸出等於 ck 下降緣當下的輸入電壓，增益為 1，而且與 C<sub>H</sub>、C<sub>P</sub> 的數值無關。取樣相位時輸出停在 V<sub>CM</sub>，不是有效輸出。</p>
+<h3>3.3 Non-Ideal Terms</h3>
+<p>把有限增益 A、輸入偏移 V<sub>os</sub> 與 S<sub>2</sub> 注入 X 的電荷 Δq 放進同一組式子。運算放大器滿足 V<sub>out</sub> = A (V<sub>CM</sub> + V<sub>os</sub> − V<sub>X</sub>)；取樣相位時 V<sub>X0</sub> = V<sub>out</sub>，所以 V<sub>X0</sub> = (V<sub>CM</sub> + V<sub>os</sub>)·A/(1+A)。保持相位的電荷守恆變成：</p>
+<div class="eq"><img src="fig/eq_04.svg" alt="equation"><span class="eqn">(4)</span></div>
+<p>令回授因子 β = C<sub>H</sub>/(C<sub>H</sub>+C<sub>P</sub>)，整理得：</p>
+<div class="eq"><img src="fig/eq_05.svg" alt="equation"><span class="eqn">(5)</span></div>
+<ul>
+<li><b>有限增益</b>造成增益誤差 −1/(Aβ)。以 A<sub>0</sub> = 90.51 dB、β = 0.95 計算為 −31.40 ppm，1 V 的訊號對應 −0.03 mV。</li>
+<li><b>電荷注入與時脈饋通</b>（Δq）只在 S<sub>2</sub> 關閉時進入 X，造成與訊號無關的偏移 −Δq/C<sub>H</sub>。NMOS 注入的是電子（Δq &lt; 0），所以偏移為正。</li>
+<li><b>輸入偏移</b> V<sub>os</sub> 在兩個相位都包含在 V<sub>X0</sub> 裡，最後只剩 V<sub>os</sub>/(Aβ) 的殘餘，等於被自動歸零。</li>
+<li><b>S<sub>1</sub> 的追蹤落後</b>：C<sub>H</sub> 經 S<sub>1</sub> 的導通電阻充電，Y 落後 V<sub>in</sub> 約 τ = R<sub>on,S1</sub>·C<sub>H</sub>，等效於取樣時間提早 τ：V<sub>out</sub> ≈ V<sub>in</sub>(t<sub>s</sub> − τ)。這是固定的時間延遲，不是振幅誤差。</li>
+<li><b>安定不完全</b>：保持相位開始時輸出要從 V<sub>CM</sub> 走到 V<sub>in</sub>(t<sub>s</sub>)，先迴轉再以時間常數 1/(2π·f<sub>u</sub>) 指數安定；半週期結束時的殘餘就是安定誤差。</li>
+</ul>
+<h2>4. Simulation Setup</h2>
+<p>模擬器為 HSPICE S-2021.09，模型為 CIC 0.18 µm 1.8 V/3.3 V 虛擬製程 <span class="mono">cic018.l</span>（BSIM3，只用 3.3 V 元件 <span class="mono">N_33</span>、<span class="mono">P_33</span>）。除角落模擬外皆為 TT、27 °C。暫態模擬使用 <span class="mono">.option runlvl=6 accurate</span>，列印步距 0.1 ns；靜態精度測試（tb5、tb10）另加 <span class="mono">delmax=20p</span>，把數值雜訊壓到約 0.01 mV 以下。輸入訊號源與 V<sub>CM</sub> 為理想電壓源；外部時脈為 0 – 3.3 V、上升下降各 1 ns 的理想脈波，再經 Fig. 2 的反相器鏈產生實際的開關控制訊號。輸出負載 C<sub>L</sub> = 1 pF。</p>
+<table class=""><caption>Table 8&nbsp; Circuit and testbench files (all listed in the appendix)</caption><thead><tr><th>File</th><th>Analysis</th><th>Purpose</th></tr></thead><tbody><tr><td>opamp.sp</td><td>—</td><td>運算放大器子電路</td></tr><tr><td>sampler.sp</td><td>—</td><td>反相器、時脈產生器、開關與 C<sub>H</sub>、完整取樣電路子電路</td></tr><tr><td>tb1_opamp_ac.sp</td><td>.op, .ac</td><td>開迴路增益、GBW、相位裕度、偏壓點</td></tr><tr><td>tb2_opamp_dc.sp</td><td>.dc</td><td>開迴路直流轉移曲線：輸出擺幅、各輸出準位的增益</td></tr><tr><td>tb3_loop.sp</td><td>.ac</td><td>取樣相位與保持相位的迴路增益與相位裕度</td></tr><tr><td>tb4_sampler_tran.sp</td><td>.tran 30 µs</td><td>題目指定的暫態測試（100 kHz、1 V peak、1 MHz 取樣）</td></tr><tr><td>tb5_sampler_dc.sp</td><td>.tran × 33</td><td>直流輸入 0.05 V – 3.25 V 的靜態誤差</td></tr><tr><td>tb6_sampler_inj.sp</td><td>.tran</td><td>S<sub>2</sub> 寬度 1/2/4/8 µm、有無 dummy 的電荷注入</td></tr><tr><td>tb7_sampler_corner.sp</td><td>.tran × 5</td><td>TT/SS/FF/SF/FS 五個角落的暫態測試</td></tr><tr><td>tb8_opamp_corner.sp</td><td>.ac × 5</td><td>五個角落的運算放大器頻率響應</td></tr><tr><td>tb9_switch_ron.sp</td><td>.dc</td><td>各開關導通電阻對訊號電壓</td></tr><tr><td>tb10_sampler_offset.sp</td><td>.tran</td><td>運算放大器偏移 ±10 mV 的自動歸零驗證</td></tr></tbody></table>
+<p>每個測試檔跑完都檢查 <span class="mono">.lis</span>：全部沒有 error，<span class="mono">.meas</span> 沒有 failed。唯一的 warning 來自 tb1、tb3、tb8 中刻意使用的 1 GH 電感與 1 GF 電容（用來在直流閉迴路、交流開迴路的條件下量測增益），屬於預期訊息。</p>
+<h2>5. Simulation Results</h2><h3>5.1 Operational Amplifier</h3>
+<figure><img src="fig/f_op_ac.svg" style="width:86%"><figcaption>Fig. 4&nbsp; Open-loop gain and phase of the op amp with a 2 pF load (tb1): DC gain 90.51 dB, GBW 34.67 MHz, phase margin 78.05°.</figcaption></figure>
+<figure><img src="fig/f_op_dc.svg" style="width:88%"><figcaption>Fig. 5&nbsp; Open-loop DC transfer curve and small-signal gain versus output level (tb2). Output swing 0.06 V – 3.29 V; gain ≥ 80 dB from 0.49 V to 2.83 V.</figcaption></figure>
+<table class="num"><caption>Table 9&nbsp; Op amp performance (TT, 27 °C)</caption><thead><tr><th>Parameter</th><th>Hand calculation</th><th>Simulation</th></tr></thead><tbody><tr><td>DC gain</td><td>90.53 dB</td><td>90.51 dB</td></tr><tr><td>Unity-gain bandwidth (C<sub>L</sub> = 2 pF)</td><td>37.96 MHz</td><td>34.67 MHz</td></tr><tr><td>Phase margin (C<sub>L</sub> = 2 pF)</td><td>82.38°</td><td>78.05°</td></tr><tr><td>−3 dB frequency</td><td>—</td><td>1.10 kHz</td></tr><tr><td>Slew rate (in the sampler, rising / falling)</td><td>66.32 V/µs</td><td>51.41 / 64.81 V/µs</td></tr><tr><td>Output range with M6, M7 in saturation</td><td>0.22 V – 3.02 V (from V<sub>DS,sat</sub>)</td><td>0.25 V – 3.03 V (gain ≥ 60 dB)</td></tr><tr><td>Saturated output levels V<sub>OL</sub> / V<sub>OH</sub></td><td>—</td><td>0.06 V / 3.29 V</td></tr><tr><td>Gain at V<sub>out</sub> = 0.65 / 1.65 / 2.65 V</td><td>—</td><td>84.76 / 90.52 / 84.95 dB</td></tr><tr><td>Systematic input offset</td><td>0</td><td>0.01 mV</td></tr><tr><td>Supply current</td><td>—</td><td>422.24 µA</td></tr></tbody></table>
+<p>手算 GBW 比模擬高 9.50%，因為手算忽略了第二級極點與鏡極點在單位增益頻率附近多出來的衰減。相位裕度的手算值只計入非主極點（112.00 MHz）與消零電阻產生的左半平面零點（205.49 MHz）。迴轉率的手算值是尾電流對 CC 充放電的上限 I<sub>5</sub>/CC，下降方向的模擬值與它相符。上升方向較低，原因是輸出上升時經 M7 的閘汲電容把偏壓節點 nb 由 2.24 V 推高到 2.27 V，尾電流在迴轉期間降到約 85 µA（另以探針觀察運算放大器內部電流確認）。手算的輸出範圍以 M6、M7 仍在飽和區為界，與模擬中增益高於 60 dB 的範圍相符。</p>
+<h3>5.2 Loop Stability in Both Clock Phases</h3>
+<figure><img src="fig/f_loop.svg" style="width:86%"><figcaption>Fig. 6&nbsp; Loop gain of the complete sampler with the switches forced to their sampling-phase and hold-phase states (tb3).</figcaption></figure>
+<p>取樣相位的回授路徑經過 S<sub>2</sub>（導通電阻 1.43 kΩ），而 X 經 C<sub>H</sub> 與 S<sub>1</sub> 接到低阻抗的訊號源，等於在迴路中多了一個約 110 MHz 的極點，所以相位裕度（63.56°）低於保持相位（83.60°）。保持相位的低頻迴路增益 90.03 dB 比取樣相位低 0.45 dB，對應回授因子 β = 0.95，即 C<sub>P</sub> ≈ 53.46 fF。</p>
+<h3>5.3 Switch On-Resistance</h3>
+<figure><img src="fig/f_ron.svg" style="width:86%"><figcaption>Fig. 7&nbsp; On-resistance of the switches versus terminal voltage (tb9). The shaded band is the signal range 0.65 V – 2.65 V.</figcaption></figure>
+<p>單一 NMOS 在訊號高於約 2.2 V 後電阻急遽上升，單一 PMOS 在低於約 1.2 V 時相同，所以 S<sub>1</sub>、S<sub>3</sub> 必須用傳輸閘。在 0.65 V – 2.65 V 內 S<sub>1</sub> 最大 218.30 Ω、S<sub>3</sub> 最大 548.21 Ω。S<sub>2</sub> 只在 V<sub>CM</sub> 工作，電阻 1.43 kΩ。</p>
+<h3>5.4 Clock Signals and Switching Sequence</h3>
+<figure><img src="fig/f_edge_fall.svg" style="width:86%"><figcaption>Fig. 8&nbsp; Clock waveforms and node voltages at the sampling instant (ck falling, sample at the input peak). The order S<sub>2</sub> off → S<sub>1</sub> off → S<sub>3</sub> on is visible.</figcaption></figure>
+<table class="num narrow"><caption>Table 10&nbsp; Measured clock timing (tb4)</caption><thead><tr><th>Interval</th><th>Value</th></tr></thead><tbody><tr><td>External clock edge → ck (50%)</td><td>0.31 ns</td></tr><tr><td>Fall time of ck (90% → 10%)</td><td>0.20 ns</td></tr><tr><td>ck falling → ckb rising (dummy turns on)</td><td>0.05 ns</td></tr><tr><td>ck falling → ckd falling (S<sub>2</sub> off → S<sub>1</sub> off)</td><td>0.71 ns</td></tr><tr><td>ckd falling → ckdb rising (S<sub>1</sub> off → S<sub>3</sub> on)</td><td>0.14 ns</td></tr></tbody></table>
+<p>Fig. 8 中 ck 下降時 V<sub>X</sub> 只有很小的擾動（S<sub>2</sub> 與 dummy 的注入互相抵銷）。ckd 下降、ckdb 上升後，Y 由 V<sub>in</sub> 被拉到當時的 V<sub>out</sub>（≈ V<sub>CM</sub>），X 經 C<sub>H</sub> 被帶到 0.76 V，運算放大器看到很大的差動輸入，開始迴轉把輸出往上推。</p>
+<h3>5.5 Overall Transient Response</h3>
+<figure><img src="fig/f_tran_all.svg" style="width:90%"><figcaption>Fig. 9&nbsp; Overall transient response over three input periods (tb4): clock, V<sub>in</sub>, V<sub>Y</sub> (left terminal of C<sub>H</sub>), V<sub>X</sub> and V<sub>out</sub> on a common time axis.</figcaption></figure>
+<figure><img src="fig/f_tran_period.svg" style="width:86%"><figcaption>Fig. 10&nbsp; The third input period with the four voltages overlaid. Circles mark V<sub>in</sub> at each falling edge of ck; the following hold level of V<sub>out</sub> coincides with each circle.</figcaption></figure>
+<p>V<sub>Y</sub> 在取樣相位跟著 V<sub>in</sub>，在保持相位跟著 V<sub>out</sub>。V<sub>X</sub> 除了切換瞬間的突波外都停在 1.65 V。V<sub>out</sub> 在取樣相位回到 V<sub>CM</sub>，在保持相位停在取樣值，所以輸出是每週期回到 V<sub>CM</sub> 一次的階梯波，只有後半週期有效。</p>
+<h3>5.6 Enlarged Waveforms within Individual Clock Cycles</h3>
+<figure><img src="fig/f_zoom_cycles.svg" style="width:88%"><figcaption>Fig. 11&nbsp; Two clock cycles around the input peak. Blue: sampling (track) interval; orange: charge-transfer / settling interval; green: hold interval with valid output.</figcaption></figure>
+<figure><img src="fig/f_zoom_cycles_neg.svg" style="width:88%"><figcaption>Fig. 12&nbsp; Two clock cycles around the input valley (the output steps downward from V<sub>CM</sub>).</figcaption></figure>
+<figure><img src="fig/f_edge_fall_wide.svg" style="width:86%"><figcaption>Fig. 13&nbsp; Charge-transfer / settling interval after the sampling instant: slewing followed by linear settling; V<sub>X</sub> returns to V<sub>CM</sub>.</figcaption></figure>
+<figure><img src="fig/f_edge_rise.svg" style="width:86%"><figcaption>Fig. 14&nbsp; Start of the next sampling phase: S<sub>2</sub> closes first, the op amp returns to unity-gain feedback and V<sub>out</sub> goes back to V<sub>CM</sub> while V<sub>Y</sub> tracks V<sub>in</sub> again.</figcaption></figure>
+<figure><img src="fig/f_settle.svg" style="width:86%"><figcaption>Fig. 15&nbsp; Distance of V<sub>out</sub> from its final hold value for the two largest steps (+1 V and −1 V).</figcaption></figure>
+<p>三個區間的界定如下。</p>
+<ul>
+<li><b>Sampling（追蹤）</b>：ck 為高的 0.5 µs。S<sub>1</sub>、S<sub>2</sub> 導通，V<sub>Y</sub> = V<sub>in</sub>，V<sub>X</sub> = V<sub>out</sub> = V<sub>CM</sub>。區間開頭約 40 ns 內，運算放大器把上一個保持值放掉、回到 V<sub>CM</sub>（Fig. 14）。<b>取樣瞬間是這個區間結束的 ck 下降緣。</b></li>
+<li><b>Charge transfer / settling</b>：ck 下降後的前 73.42 ns。S<sub>3</sub> 導通後，Y 的電位改變，X 被 C<sub>H</sub> 帶離 V<sub>CM</sub>，部分電荷暫時移到 C<sub>P</sub>；運算放大器驅動輸出，直到 X 回到 V<sub>CM</sub>、這些電荷回到 C<sub>H</sub> 為止。輸出先以 51.41 V/µs（上升）或 64.81 V/µs（下降）迴轉，再指數安定。1 V 步階進入 1 mV 誤差帶需 54.50 ns，進入 0.1 mV 誤差帶需 73.42 ns。</li>
+<li><b>Hold（輸出有效）</b>：之後到下一個 ck 上升緣，約 425.58 ns。V<sub>out</sub> = V<sub>in</sub>(t<sub>s</sub>)，下一級應在這段時間取用輸出。</li>
+</ul>
+<h3>5.7 Quantitative Comparison between Theory and Simulation</h3>
+<p><b>(a) 100 kHz 弦波的逐點比較。</b>理論值是 ck 下降緣（ck 通過 1.65 V 的時間 t<sub>s</sub>）當下的輸入電壓；模擬值是保持相位結束前 10 ns 的 V<sub>out</sub>。表中為第三個輸入週期的 10 個取樣點。</p>
+<table class="num narrow"><caption>Table 11&nbsp; Held output versus sampled input (tb4, third input period)</caption><thead><tr><th>k</th><th>t<sub>s</sub> (µs)</th><th>Theory V<sub>in</sub>(t<sub>s</sub>) (V)</th><th>Simulated V<sub>out,hold</sub> (V)</th><th>Error (mV)</th></tr></thead><tbody><tr><td>0</td><td>20.50</td><td>1.9595</td><td>1.9592</td><td>−0.30</td></tr><tr><td>1</td><td>21.50</td><td>2.4593</td><td>2.4591</td><td>−0.26</td></tr><tr><td>2</td><td>22.50</td><td>2.6500</td><td>2.6499</td><td>−0.15</td></tr><tr><td>3</td><td>23.50</td><td>2.4587</td><td>2.4587</td><td>−0.02</td></tr><tr><td>4</td><td>24.50</td><td>1.9585</td><td>1.9586</td><td>0.06</td></tr><tr><td>5</td><td>25.50</td><td>1.3405</td><td>1.3406</td><td>0.09</td></tr><tr><td>6</td><td>26.50</td><td>0.8407</td><td>0.8407</td><td>0.01</td></tr><tr><td>7</td><td>27.50</td><td>0.6500</td><td>0.6499</td><td>−0.08</td></tr><tr><td>8</td><td>28.50</td><td>0.8413</td><td>0.8411</td><td>−0.19</td></tr><tr><td>9</td><td>29.50</td><td>1.3415</td><td>1.3412</td><td>−0.31</td></tr></tbody></table>
+<p>電壓欄保留四位小數，否則看不出不到 1 mV 的差異；誤差欄為兩位小數。10 個點的誤差在 −0.31 mV 到 0.09 mV 之間，絕對值最大 0.31 mV，是 2 V 峰對峰訊號的 0.02%。</p>
+<figure><img src="fig/f_samples.svg" style="width:86%"><figcaption>Fig. 16&nbsp; Top: sampled input (theory) and held output (simulation). Bottom: error of each sample and its three-term fit.</figcaption></figure>
+<p><b>(b) 誤差分解。</b>把 10 個誤差用最小平方法配到三項：固定偏移、正比於 (V<sub>in</sub> − V<sub>CM</sub>) 的增益誤差、正比於輸入斜率的時間延遲。</p>
+<table class="num"><caption>Table 12&nbsp; Error decomposition of the ten samples and comparison with theory</caption><thead><tr><th>Term</th><th>Fitted from simulation</th><th>Theory / independent check</th></tr></thead><tbody><tr><td>Offset (pedestal)</td><td>−0.11 mV</td><td>−0.11 mV（tb5，直流輸入 = V<sub>CM</sub>）</td></tr><tr><td>Gain error</td><td>−30.80 ppm</td><td>−1/(A<sub>0</sub>β) = −31.40 ppm</td></tr><tr><td>Aperture delay τ</td><td>0.31 ns</td><td>R<sub>on,S1</sub>·C<sub>H</sub> = 0.22 ns，另加 S<sub>2</sub> 在 ck 降到 1.65 V 之前就已關閉的時間差</td></tr><tr><td>Residual after the fit (rms)</td><td>0.01 mV</td><td>數值雜訊等級</td></tr></tbody></table>
+<p>誤差中隨取樣點變化的部分幾乎全是時間延遲造成：輸入最大斜率為 0.63 V/µs，0.31 ns 的延遲對應 ±0.19 mV。這不是振幅或線性度的誤差。把 10 個保持值做離散傅立葉轉換可以確認：基頻振幅 1.0000 V（輸入取樣值為 1.0000 V），相位落後 0.01°（即 0.31 ns），二到五次諧波分別為 −117.74、−104.46、−100.10、−116.27 dBc，都低於 −100 dBc。</p>
+<p><b>(c) 靜態精度。</b>用直流輸入重複同樣的取樣與保持動作，輸入斜率為零，誤差只剩偏移與有限增益。</p>
+<figure><img src="fig/f_static.svg" style="width:90%"><figcaption>Fig. 17&nbsp; Static error of the held output versus DC input (tb5). Dashed line: pedestal plus the finite-gain term computed from the op amp DC transfer curve of tb2 and β of tb3.</figcaption></figure>
+<p>在 0.65 V – 2.65 V 內，誤差由 −0.08 mV 單調變到 −0.15 mV，擬合斜率 −28.54 ppm；虛線的理論值是 −0.07 mV 到 −0.15 mV（斜率 −35.41 ppm）。兩者在整個範圍內相差不超過 0.01 mV。理論線的算法是：由 tb2 的直流轉移曲線查出輸出在各準位所需的差動輸入 ΔV<sub>X</sub>，乘上 1/β，再加上 V<sub>CM</sub> 處的偏移。</p>
+<h3>5.8 Process Corners</h3>
+<table class="num"><caption>Table 13&nbsp; Corner results at 27 °C (tb7, tb8)</caption><thead><tr><th>Corner</th><th>DC gain (dB)</th><th>GBW (MHz)</th><th>PM (°)</th><th>Error min (mV)</th><th>Error max (mV)</th><th>Settling residue (mV)</th><th>Power (mW)</th></tr></thead><tbody><tr><td>TT</td><td>90.51</td><td>34.67</td><td>78.05</td><td>−0.31</td><td>0.09</td><td>0.00</td><td>1.40</td></tr><tr><td>SS</td><td>90.51</td><td>32.00</td><td>77.49</td><td>−0.28</td><td>0.17</td><td>0.00</td><td>1.35</td></tr><tr><td>FF</td><td>91.01</td><td>37.76</td><td>78.63</td><td>−0.30</td><td>0.04</td><td>0.00</td><td>1.44</td></tr><tr><td>SF</td><td>90.10</td><td>35.49</td><td>77.64</td><td>−0.27</td><td>0.13</td><td>0.00</td><td>1.42</td></tr><tr><td>FS</td><td>90.87</td><td>33.93</td><td>78.50</td><td>−0.32</td><td>0.05</td><td>0.00</td><td>1.38</td></tr></tbody></table>
+<p>誤差欄是 100 kHz 測試中 10 個取樣點的最小與最大誤差；五個角落的絕對值最大為 0.32 mV。「Settling residue」是保持相位中點與終點的輸出差，五個角落都小於 0.01 mV，表示安定有充分餘裕。表中的 PM 是運算放大器本身在 2 pF 負載下的值；取樣電路兩個相位的迴路相位裕度（5.2 節）只在 TT 模擬。</p>
+<h2>6. Discussion of Observed Errors</h2>
+<h3>6.1 Finite Op Amp Gain</h3>
+<p>有限增益使 X 在保持相位不能完全回到取樣時的電位，造成 −1/(A<sub>0</sub>β) 的增益誤差。理論 −31.40 ppm，弦波測試擬合 −30.80 ppm，直流測試 −28.54 ppm，三者一致。對 ±1 V 的訊號只有 0.03 mV，是所有誤差中最小的。增益在輸出靠近兩端時下降（0.65 V 處 84.76 dB、2.65 V 處 84.95 dB），所以 Fig. 17 的誤差曲線在兩端略為彎曲。</p>
+<h3>6.2 Incomplete Settling</h3>
+<p>保持相位長 499 ns，1 V 步階在 73.42 ns 內進入 0.1 mV 誤差帶，餘裕約 6.80 倍。以迴路單位增益頻率 33.43 MHz 估計，線性安定的時間常數為 4.76 ns；迴轉約佔前 20 ns，其餘是指數安定。保持相位中點到終點的輸出變化在 TT 小於 0.01 mV，安定誤差可以忽略。如果提高取樣率，最先出問題的會是這一項：保持相位短於 73.42 ns 時，1 V 步階就無法安定到 0.1 mV。</p>
+<h3>6.3 Charge Injection and Clock Feedthrough</h3>
+<figure><img src="fig/f_inj.svg" style="width:86%"><figcaption>Fig. 18&nbsp; Output pedestal versus the width of S<sub>2</sub>, without and with the half-size dummy (tb6).</figcaption></figure>
+<p>S<sub>2</sub> 關閉時，通道電荷約一半流向 X，閘極對 X 的重疊電容也把時脈下降緣耦合進來；兩者都使 X 上多了負電荷，保持值因此偏高。不加 dummy 時偏移與 S<sub>2</sub> 寬度成正比（1.83 mV/µm）。W = 2 µm 的手算估計：通道電荷 W·L·C<sub>ox</sub>·(V<sub>GS</sub> − V<sub>TH</sub>) = 2.79 fC 的一半，加上重疊電容的饋通 W·C<sub>ov</sub>·V<sub>DD</sub> = 2.71 fC（C<sub>ov</sub> 取 .op 關閉狀態的 0.41 fF/µm），除以 C<sub>H</sub> 得 4.10 mV；模擬為 3.87 mV，手算高估 6.06%。</p>
+<p>dummy 的寬度是 S<sub>2</sub> 的一半、源極與汲極都接 X，在 S<sub>2</sub> 關閉後 0.05 ns 導通，吸走大約等量的電荷。加上之後偏移降到 −0.11 mV（W = 2 µm），大小為原來的 2.93%。抵銷不完全的原因是通道電荷並非恰好各半分流；S<sub>2</sub> 越寬，殘餘越大（8 µm 時 −0.96 mV）。</p>
+<p>S<sub>1</sub>、S<sub>3</sub> 的注入電荷沒有造成誤差：它們動作時 X 已經浮接，X 上的電荷不會變。靜態測試可以佐證：輸入從 0.65 V 變到 2.65 V 時 S<sub>1</sub> 的通道電荷變化很大，但誤差只變了 0.07 mV，而且這個變化已由有限增益解釋。</p>
+<h3>6.4 Aperture Delay of the Sampling Switch</h3>
+<p>弦波測試中隨取樣點變化的誤差（±0.19 mV）來自 0.31 ns 的等效取樣延遲，主要是 S<sub>1</sub> 導通電阻與 C<sub>H</sub> 的時間常數（0.22 ns）。S<sub>1</sub> 由 4/12 µm 加大到 10/30 µm 時延遲由 0.65 ns 降到 0.31 ns。S<sub>1</sub> 的電阻隨訊號變化不大（Fig. 7，在訊號範圍內不超過 218.30 Ω），所以延遲近似固定，諧波失真仍低於 −100 dBc。</p>
+<h3>6.5 Output-Swing Limitation</h3>
+<p>題目的輸入範圍 0.65 V – 2.65 V 完全落在運算放大器增益高於 80 dB 的輸出範圍（0.49 V – 2.83 V）內，所以沒有截波。把直流輸入延伸到接近電源軌（Fig. 17 左圖）可以看到限制：輸入在 0.35 V – 2.95 V 內，誤差與中點相差不到 0.1 mV；到 3.25 V 時誤差為 −1.48 mV（M7 進入線性區），到 0.05 V 時為 3.59 mV（M6 進入線性區）。另外，保持相位開始時 X 會被 C<sub>H</sub> 帶到約 V<sub>CM</sub> − β(V<sub>in</sub> − V<sub>CM</sub>)，在 1 V 峰值下最低到 0.76 V（Fig. 8），仍在 0 – V<sub>DD</sub> 之內，開關的接面不會順偏，X 的電荷不會漏失。</p>
+<h3>6.6 Op Amp Offset</h3>
+<p>tb10 把運算放大器正輸入端分別偏移 −10 mV、0、+10 mV。取樣相位的輸出跟著變成 1.64 V、1.65 V、1.66 V，但保持值的誤差分別為 −0.13、−0.13、−0.12 mV，三者相差不到 0.01 mV。偏移在取樣相位被 C<sub>H</sub> 記住、在保持相位被扣掉，與 3.3 節的推導一致。</p>
+<h3>6.7 Items Not Verified</h3>
+<ul>
+<li>雜訊沒有模擬。kT/C 取樣雜訊的手算值為 0.06 mV（rms），與確定性誤差同一量級，實際電路的精度會受它限制。</li>
+<li>溫度與電源電壓變化沒有模擬（只做了 27 °C 的五個製程角落）。偏壓電流由電阻決定，會隨 V<sub>DD</sub> 變化。</li>
+<li>兩個相位的迴路相位裕度（tb3）只在 TT 模擬。</li>
+<li>元件不匹配（Monte Carlo）沒有模擬。運算放大器的隨機偏移會被自動歸零（6.6 節），但 S<sub>2</sub> 與 dummy 的不匹配會改變殘餘偏移。</li>
+<li>C<sub>H</sub>、CC、RZ、RB 用理想元件，沒有用製程的 MIM 電容與 poly 電阻模型，也沒有佈局寄生。</li>
+<li>訊號源、V<sub>CM</sub> 與外部時脈都是理想源，沒有考慮訊號源阻抗與時脈抖動。</li>
+</ul>
+<h2>7. Specification Summary</h2>
+<table class="num"><caption>Table 14&nbsp; Summary of all checked items</caption><thead><tr><th>Item</th><th>Target / theory</th><th>Result</th><th>Status</th></tr></thead><tbody><tr><td>V<sub>DD</sub>, V<sub>CM</sub></td><td>3.3 V, 1.65 V</td><td>3.3 V, 1.65 V</td><td>met</td></tr><tr><td>Sampling rate / input</td><td>1 MHz / 100 kHz, 1 V peak, 1.65 V offset</td><td>as specified</td><td>met</td></tr><tr><td>V<sub>out,hold</sub> = V<sub>in</sub>(t<sub>s</sub>)</td><td>error ≤ 1 mV</td><td>|error| ≤ 0.31 mV (TT), ≤ 0.32 mV (5 corners)</td><td>met</td></tr><tr><td>Op amp DC gain</td><td>≥ 80 dB</td><td>90.51 dB (corners 90.10 – 91.01 dB)</td><td>met</td></tr><tr><td>Op amp GBW (2 pF)</td><td>≥ 20 MHz</td><td>34.67 MHz (corners 32.00 – 37.76 MHz)</td><td>met</td></tr><tr><td>Phase margin, sampling / hold loop</td><td>≥ 60°</td><td>63.56° / 83.60° (TT only)</td><td>met</td></tr><tr><td>Output range with gain ≥ 80 dB</td><td>0.65 V – 2.65 V</td><td>0.49 V – 2.83 V</td><td>met</td></tr><tr><td>Settling to 0.1 mV</td><td>&lt; 250 ns</td><td>73.42 ns</td><td>met</td></tr><tr><td>Gain error</td><td>−31.40 ppm (theory)</td><td>−30.80 ppm (sine), −28.54 ppm (DC)</td><td>agrees</td></tr><tr><td>Pedestal (charge injection)</td><td>≤ 1 mV</td><td>−0.11 mV with dummy (3.87 mV without)</td><td>met</td></tr><tr><td>Aperture delay</td><td>≈ 0.22 ns (R<sub>on</sub>C<sub>H</sub>)</td><td>0.31 ns</td><td>same order</td></tr><tr><td>Harmonics of the held samples</td><td>—</td><td>≤ −100.10 dBc</td><td>—</td></tr><tr><td>Power</td><td>—</td><td>1.40 mW</td><td>—</td></tr><tr><td>Noise, temperature, supply variation, mismatch, layout parasitics</td><td>—</td><td>not simulated</td><td>not verified</td></tr></tbody></table>
+<h2 class="pb">Appendix: SPICE Netlists and Testbenches</h2>
+<p>以下檔案與隨報告繳交的 <span class="mono">.sp</span> 檔相同。執行時把模型檔 <span class="mono">cic018.l</span> 放在同一資料夾，例如 <span class="mono">hspice -i tb4_sampler_tran.sp -o tb4</span>。</p>
+<div class="codehead">opamp.sp</div><pre>* Two-stage Miller op amp, PMOS input pair, 3.3 V devices (CIC 0.18um N_33 / P_33)
+* pins: inp inn out vdd vss
+.subckt opamp inp inn out vdd vss
+* bias: resistor-referenced PMOS mirror (Iref ~ 20 uA)
+RB   nb   vss  112k
+MB1  nb   nb   vdd  vdd  P_33 w=10u l=1u m=1
+* first stage
+M5   tail nb   vdd  vdd  P_33 w=10u l=1u m=5
+M1   n1   inn  tail tail P_33 w=20u l=0.5u m=1
+M2   n2   inp  tail tail P_33 w=20u l=0.5u m=1
+M3   n1   n1   vss  vss  N_33 w=10u l=1u m=1
+M4   n2   n1   vss  vss  N_33 w=10u l=1u m=1
+* second stage
+M6   out  n2   vss  vss  N_33 w=10u l=1u m=6
+M7   out  nb   vdd  vdd  P_33 w=10u l=1u m=15
+* Miller compensation with nulling resistor
+RZ   n2   nz   1k
+CC   nz   out  1.5p
+.ends opamp</pre>
+<div class="codehead">sampler.sp</div><pre>* Unity-gain sampler/buffer core (Fig. 1): switches S1-S3, CH, clock generator
+* requires opamp.sp
+.subckt inv in out vdd vss wn=1u wp=3u ln=0.35u lp=0.35u
+MN out in vss vss N_33 w=wn l=ln
+MP out in vdd vdd P_33 w=wp l=lp
+.ends inv
+
+* clock generator (Fig. 1 inverter chain):
+* ckin -&gt; I1 -&gt; I2 -&gt; ck  (S2) -&gt; I3(slow) -&gt; I4 -&gt; ckd (S1) -&gt; I5 -&gt; ckdb (S3)
+*                      ck -&gt; I6 -&gt; ckb (dummy of S2)
+.subckt clkgen ckin ck ckb ckd ckdb vdd vss
+XI1 ckin c1   vdd vss inv wn=1u wp=3u
+XI2 c1   ck   vdd vss inv wn=2u wp=6u
+XI3 ck   d1   vdd vss inv wn=1u wp=3u ln=2u lp=2u
+XI4 d1   ckd  vdd vss inv wn=2u wp=6u
+XI5 ckd  ckdb vdd vss inv wn=2u wp=6u
+XI6 ck   ckb  vdd vss inv wn=1u wp=3u
+.ends clkgen
+
+* switches + CH + op amp; clocks supplied from outside (so static tests can force them)
+.subckt sc_core vin vout x y vcm ck ckb ckd ckdb vdd vss ws2=2u dum=1 ws1n=10u ws1p=30u
+* S1: transmission gate, Vin -&gt; Y (on when ckd = high)
+MS1N y  ckd  vin  vss N_33 w=ws1n l=0.35u
+MS1P y  ckdb vin  vdd P_33 w=ws1p l=0.35u
+* S2: NMOS, X &lt;-&gt; Vout (on when ck = high); turns off first (bottom-plate sampling)
+MS2  x  ck   vout vss N_33 w=ws2 l=0.35u
+* half-size dummy on node X (source = drain = X), driven by ckb
+.if (dum == 1)
+MS2D x  ckb  x    vss N_33 w=&#x27;ws2/2&#x27; l=0.35u
+.endif
+* S3: transmission gate, Y &lt;-&gt; Vout (on when ckdb = high)
+MS3N y  ckdb vout vss N_33 w=4u  l=0.35u
+MS3P y  ckd  vout vdd P_33 w=12u l=0.35u
+CH   y  x    1p
+XOP  vcm x vout vdd vss opamp
+.ends sc_core
+
+.subckt sampler vin vout x y vcm ckin ck ckb ckd ckdb vdd vss ws2=2u dum=1 ws1n=10u ws1p=30u
+XCK  ckin ck ckb ckd ckdb vdd vss clkgen
+XSC  vin vout x y vcm ck ckb ckd ckdb vdd vss sc_core ws2=ws2 dum=dum ws1n=ws1n ws1p=ws1p
+.ends sampler</pre>
+<div class="codehead">tb1_opamp_ac.sp</div><pre>* TB1: op amp open-loop AC response (DC gain, GBW, phase margin) and operating point
+* load = 2 pF (CL 1 pF + CH 1 pF seen in the sampling phase)
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.option post=2 probe nomod
+.temp 27
+.param cl=2p
+vdd vdd 0 3.3
+vcm vcm 0 1.65
+xop inp inn out vdd 0 opamp
+vin inp vcm dc 0 ac 1
+* dc unity feedback through 1 GH, ac open loop
+lfb out inn 1g
+cfb inn 0 1g
+cl  out 0 cl
+.op
+.ac dec 50 1 1g
+.probe ac vdb(out) vp(out)
+.meas ac a0_db   find vdb(out) at=1
+.meas ac gbw     when vdb(out)=0
+.meas ac ph_gbw  find vp(out) when vdb(out)=0
+.meas ac pm      param=&#x27;180+ph_gbw&#x27;
+.meas ac f3db    when vdb(out)=&#x27;a0_db-3&#x27;
+.end</pre>
+<div class="codehead">tb2_opamp_dc.sp</div><pre>* TB2: op amp open-loop DC transfer curve -&gt; output swing and gain versus Vout
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.option post=2 probe nomod measdgt=8
+.temp 27
+vdd vdd 0 3.3
+vcm vcm 0 1.65
+vid inn vcm dc 0
+xop vcm inn out vdd 0 opamp
+cl  out 0 1p
+.dc vid -3m 3m 1u
+.probe dc v(out)
+.meas dc voh max v(out)
+.meas dc vol min v(out)
+.meas dc vos find v(inn,vcm) when v(out)=1.65
+* small-signal gain |dVout/dVid| at the output levels used by the sampler
+.meas dc g_065 deriv v(out) when v(out)=0.65
+.meas dc g_165 deriv v(out) when v(out)=1.65
+.meas dc g_265 deriv v(out) when v(out)=2.65
+.meas dc idd  find i(vdd) when v(out)=1.65
+.end</pre>
+<div class="codehead">tb3_loop.sp</div><pre>* TB3: loop gain of the sampler in the sampling phase and in the hold phase
+* switches are forced on/off statically; the loop is opened at the op amp inverting gate
+* (1 GH in series, ac injected through 1 GF), T(jw) = -v(x)/v(g) with v(g) = 1
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.option post=2 probe nomod
+.temp 27
+.param ws2=2u ws1n=10u ws1p=30u
+vdd  vdd 0 3.3
+vcm  vcm 0 1.65
+vin  vin 0 1.65
+vh   hi  0 3.3
+* ---- sampling phase: ck = ckd = 3.3 V, ckb = ckdb = 0 ----
+MS1N ya hi  vin 0   N_33 w=ws1n l=0.35u
+MS1P ya 0   vin vdd P_33 w=ws1p l=0.35u
+MS2  xa hi  oa  0   N_33 w=ws2 l=0.35u
+MS2D xa 0   xa  0   N_33 w=&#x27;ws2/2&#x27; l=0.35u
+MS3N ya 0   oa  0   N_33 w=4u  l=0.35u
+MS3P ya hi  oa  vdd P_33 w=12u l=0.35u
+CHa  ya xa  1p
+XOPa vcm ga oa vdd 0 opamp
+La   xa ga  1g
+Ca   ga ina 1g
+* replica of the op amp input capacitance removed from node X by the break
+Crepa xa 0 50f
+via  ina 0 dc 0 ac 1
+cla  oa 0 1p
+* ---- hold phase: ck = ckd = 0, ckb = ckdb = 3.3 V ----
+MS1Nb yb 0   vin 0   N_33 w=ws1n l=0.35u
+MS1Pb yb hi  vin vdd P_33 w=ws1p l=0.35u
+MS2b  xb 0   ob  0   N_33 w=ws2 l=0.35u
+MS2Db xb hi  xb  0   N_33 w=&#x27;ws2/2&#x27; l=0.35u
+MS3Nb yb hi  ob  0   N_33 w=4u  l=0.35u
+MS3Pb yb 0   ob  vdd P_33 w=12u l=0.35u
+CHb  yb xb  1p
+XOPb vcm gb ob vdd 0 opamp
+Lb   xb gb  1g
+Cb   gb inb 1g
+Crepb xb 0 50f
+* dc bias path for the floating node X in the hold phase (open for ac)
+Ldc  xb ob 1e12
+vib  inb 0 dc 0 ac 1
+clb  ob 0 1p
+.op
+.ac dec 50 100 3g
+.probe ac vdb(xa) vp(xa) vdb(xb) vp(xb)
+.meas ac t0s_db find vdb(xa) at=100
+.meas ac fu_s   when vdb(xa)=0
+.meas ac pm_s   find vp(xa) when vdb(xa)=0
+.meas ac t0h_db find vdb(xb) at=100
+.meas ac fu_h   when vdb(xb)=0
+.meas ac pm_h   find vp(xb) when vdb(xb)=0
+.end</pre>
+<div class="codehead">tb4_sampler_tran.sp</div><pre>* TB4: unity-gain sampler/buffer, required transient test
+* fs = 1 MHz, Vin = 1.65 V + 1 V * sin(2*pi*100 kHz*t), CH = 1 pF, CL = 1 pF
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.include &#x27;sampler.sp&#x27;
+.option post=2 probe nomod measdgt=8 runlvl=6 accurate
+.temp 27
+vdd  vdd 0 3.3
+vcm  vcm 0 1.65
+vin  vin 0 sin(1.65 1 100k)
+* external 1 MHz clock: high (0 - 0.5 us) = sampling phase, low = hold phase
+vck  ckin 0 pulse(0 3.3 0 1n 1n 499n 1u)
+xs   vin vout x y vcm ckin ck ckb ckd ckdb vdd 0 sampler
+cl   vout 0 1p
+.ic v(vout)=1.65 v(x)=1.65
+.tran 0.1n 30u
+.probe tran v(vin) v(y) v(x) v(vout) v(ckin) v(ck) v(ckb) v(ckd) v(ckdb) i(vdd)
+* --- sampled input (at the falling edge of ck) and held output (10 ns before the hold phase ends), 3rd input period
+.meas tran ts0    when v(ck)=1.65 fall=21
+.meas tran vin_s0 find v(vin) when v(ck)=1.65 fall=21
+.meas tran vo_h0  find v(vout) at=20.99u
+.meas tran err0   param=&#x27;vo_h0-vin_s0&#x27;
+.meas tran ts1    when v(ck)=1.65 fall=22
+.meas tran vin_s1 find v(vin) when v(ck)=1.65 fall=22
+.meas tran vo_h1  find v(vout) at=21.99u
+.meas tran err1   param=&#x27;vo_h1-vin_s1&#x27;
+.meas tran ts2    when v(ck)=1.65 fall=23
+.meas tran vin_s2 find v(vin) when v(ck)=1.65 fall=23
+.meas tran vo_h2  find v(vout) at=22.99u
+.meas tran err2   param=&#x27;vo_h2-vin_s2&#x27;
+.meas tran ts3    when v(ck)=1.65 fall=24
+.meas tran vin_s3 find v(vin) when v(ck)=1.65 fall=24
+.meas tran vo_h3  find v(vout) at=23.99u
+.meas tran err3   param=&#x27;vo_h3-vin_s3&#x27;
+.meas tran ts4    when v(ck)=1.65 fall=25
+.meas tran vin_s4 find v(vin) when v(ck)=1.65 fall=25
+.meas tran vo_h4  find v(vout) at=24.99u
+.meas tran err4   param=&#x27;vo_h4-vin_s4&#x27;
+.meas tran ts5    when v(ck)=1.65 fall=26
+.meas tran vin_s5 find v(vin) when v(ck)=1.65 fall=26
+.meas tran vo_h5  find v(vout) at=25.99u
+.meas tran err5   param=&#x27;vo_h5-vin_s5&#x27;
+.meas tran ts6    when v(ck)=1.65 fall=27
+.meas tran vin_s6 find v(vin) when v(ck)=1.65 fall=27
+.meas tran vo_h6  find v(vout) at=26.99u
+.meas tran err6   param=&#x27;vo_h6-vin_s6&#x27;
+.meas tran ts7    when v(ck)=1.65 fall=28
+.meas tran vin_s7 find v(vin) when v(ck)=1.65 fall=28
+.meas tran vo_h7  find v(vout) at=27.99u
+.meas tran err7   param=&#x27;vo_h7-vin_s7&#x27;
+.meas tran ts8    when v(ck)=1.65 fall=29
+.meas tran vin_s8 find v(vin) when v(ck)=1.65 fall=29
+.meas tran vo_h8  find v(vout) at=28.99u
+.meas tran err8   param=&#x27;vo_h8-vin_s8&#x27;
+.meas tran ts9    when v(ck)=1.65 fall=30
+.meas tran vin_s9 find v(vin) when v(ck)=1.65 fall=30
+.meas tran vo_h9  find v(vout) at=29.99u
+.meas tran err9   param=&#x27;vo_h9-vin_s9&#x27;
+* --- hold-phase settling for the largest steps (sample 2: +1 V, sample 7: -1 V)
+.meas tran vo_m2  find v(vout) at=22.75u
+.meas tran dset2  param=&#x27;vo_h2-vo_m2&#x27;
+.meas tran vo_m7  find v(vout) at=27.75u
+.meas tran dset7  param=&#x27;vo_h7-vo_m7&#x27;
+.meas tran t_rise trig v(vout) val=1.85 td=22.5u rise=1 targ v(vout) val=2.45 td=22.5u rise=1
+.meas tran sr_rise param=&#x27;0.6/t_rise&#x27;
+.meas tran t_fall trig v(vout) val=1.45 td=27.5u fall=1 targ v(vout) val=0.85 td=27.5u fall=1
+.meas tran sr_fall param=&#x27;0.6/t_fall&#x27;
+* --- clock non-overlap: S2 off (ck) -&gt; S1 off (ckd) -&gt; S3 on (ckdb)
+.meas tran td_s2_s1 trig v(ck) val=1.65 fall=21 targ v(ckd)  val=1.65 fall=21
+.meas tran td_s1_s3 trig v(ckd) val=1.65 fall=21 targ v(ckdb) val=1.65 rise=21
+.meas tran idd_avg avg i(vdd) from=20u to=30u
+.meas tran p_avg param=&#x27;-3.3*idd_avg&#x27;
+.end</pre>
+<div class="codehead">tb5_sampler_dc.sp</div><pre>* TB5: static accuracy, DC input swept 0.05 V - 3.25 V (33 points, 0.1 V step)
+* held output compared with the DC input: gain error and offset (pedestal)
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.include &#x27;sampler.sp&#x27;
+.option post=0 nomod runlvl=6 accurate delmax=20p measdgt=8
+.temp 27
+vdd  vdd 0 3.3
+vcm  vcm 0 1.65
+.param vdc=1.65
+vin  vin 0 dc vdc
+vck  ckin 0 pulse(0 3.3 0 1n 1n 499n 1u)
+xs   vin vout x y vcm ckin ck ckb ckd ckdb vdd 0 sampler
+cl   vout 0 1p
+.ic v(vout)=1.65 v(x)=1.65
+.data dcin vdc
++ 0.05
++ 0.15
++ 0.25
++ 0.35
++ 0.45
++ 0.55
++ 0.65
++ 0.75
++ 0.85
++ 0.95
++ 1.05
++ 1.15
++ 1.25
++ 1.35
++ 1.45
++ 1.55
++ 1.65
++ 1.75
++ 1.85
++ 1.95
++ 2.05
++ 2.15
++ 2.25
++ 2.35
++ 2.45
++ 2.55
++ 2.65
++ 2.75
++ 2.85
++ 2.95
++ 3.05
++ 3.15
++ 3.25
+.enddata
+.tran 0.1n 5u sweep data=dcin
+.meas tran vo_hold find v(vout) at=4.99u
+.meas tran vx_hold find v(x) at=4.99u
+.meas tran vx_samp find v(x) at=4.49u
+.meas tran err     param=&#x27;vo_hold-vdc&#x27;
+.end</pre>
+<div class="codehead">tb6_sampler_inj.sp</div><pre>* TB6: charge injection / clock feedthrough of S2
+* eight samplers side by side: S2 width = 1/2/4/8 um, without (dum=0) and with (dum=1) the half-size dummy
+* DC input = VCM, so the held output error is the pedestal only
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.include &#x27;sampler.sp&#x27;
+.option post=2 probe nomod measdgt=8 runlvl=6 accurate
+.temp 27
+vdd  vdd 0 3.3
+vcm  vcm 0 1.65
+vin  vin 0 dc 1.65
+vck  ckin 0 pulse(0 3.3 0 1n 1n 499n 1u)
+xw1d0 vin o_w1d0 x_w1d0 y_w1d0 vcm ckin ck_w1d0 ckb_w1d0 ckd_w1d0 ckdb_w1d0 vdd 0 sampler ws2=1u dum=0
+cl_w1d0 o_w1d0 0 1p
+xw1d1 vin o_w1d1 x_w1d1 y_w1d1 vcm ckin ck_w1d1 ckb_w1d1 ckd_w1d1 ckdb_w1d1 vdd 0 sampler ws2=1u dum=1
+cl_w1d1 o_w1d1 0 1p
+xw2d0 vin o_w2d0 x_w2d0 y_w2d0 vcm ckin ck_w2d0 ckb_w2d0 ckd_w2d0 ckdb_w2d0 vdd 0 sampler ws2=2u dum=0
+cl_w2d0 o_w2d0 0 1p
+xw2d1 vin o_w2d1 x_w2d1 y_w2d1 vcm ckin ck_w2d1 ckb_w2d1 ckd_w2d1 ckdb_w2d1 vdd 0 sampler ws2=2u dum=1
+cl_w2d1 o_w2d1 0 1p
+xw4d0 vin o_w4d0 x_w4d0 y_w4d0 vcm ckin ck_w4d0 ckb_w4d0 ckd_w4d0 ckdb_w4d0 vdd 0 sampler ws2=4u dum=0
+cl_w4d0 o_w4d0 0 1p
+xw4d1 vin o_w4d1 x_w4d1 y_w4d1 vcm ckin ck_w4d1 ckb_w4d1 ckd_w4d1 ckdb_w4d1 vdd 0 sampler ws2=4u dum=1
+cl_w4d1 o_w4d1 0 1p
+xw8d0 vin o_w8d0 x_w8d0 y_w8d0 vcm ckin ck_w8d0 ckb_w8d0 ckd_w8d0 ckdb_w8d0 vdd 0 sampler ws2=8u dum=0
+cl_w8d0 o_w8d0 0 1p
+xw8d1 vin o_w8d1 x_w8d1 y_w8d1 vcm ckin ck_w8d1 ckb_w8d1 ckd_w8d1 ckdb_w8d1 vdd 0 sampler ws2=8u dum=1
+cl_w8d1 o_w8d1 0 1p
+.ic v(o_w1d0)=1.65 v(x_w1d0)=1.65 v(o_w1d1)=1.65 v(x_w1d1)=1.65 v(o_w2d0)=1.65 v(x_w2d0)=1.65 v(o_w2d1)=1.65 v(x_w2d1)=1.65 v(o_w4d0)=1.65 v(x_w4d0)=1.65 v(o_w4d1)=1.65 v(x_w4d1)=1.65 v(o_w8d0)=1.65 v(x_w8d0)=1.65 v(o_w8d1)=1.65 v(x_w8d1)=1.65
+.tran 0.1n 5u
+.meas tran ped_w1d0 find v(o_w1d0,vin) at=4.99u
+.meas tran ped_w1d1 find v(o_w1d1,vin) at=4.99u
+.meas tran ped_w2d0 find v(o_w2d0,vin) at=4.99u
+.meas tran ped_w2d1 find v(o_w2d1,vin) at=4.99u
+.meas tran ped_w4d0 find v(o_w4d0,vin) at=4.99u
+.meas tran ped_w4d1 find v(o_w4d1,vin) at=4.99u
+.meas tran ped_w8d0 find v(o_w8d0,vin) at=4.99u
+.meas tran ped_w8d1 find v(o_w8d1,vin) at=4.99u
+.end</pre>
+<div class="codehead">tb7_sampler_corner.sp</div><pre>* TB7: process corners (TT, SS, FF, SF, FS) of the required transient test
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.include &#x27;sampler.sp&#x27;
+.option post=2 probe nomod measdgt=8 runlvl=6 accurate
+.temp 27
+vdd  vdd 0 3.3
+vcm  vcm 0 1.65
+vin  vin 0 sin(1.65 1 100k)
+vck  ckin 0 pulse(0 3.3 0 1n 1n 499n 1u)
+xs   vin vout x y vcm ckin ck ckb ckd ckdb vdd 0 sampler
+cl   vout 0 1p
+.ic v(vout)=1.65 v(x)=1.65
+.tran 0.1n 30u
+.meas tran vin_s0 find v(vin) when v(ck)=1.65 fall=21
+.meas tran vo_h0  find v(vout) at=20.99u
+.meas tran err0   param=&#x27;vo_h0-vin_s0&#x27;
+.meas tran vin_s1 find v(vin) when v(ck)=1.65 fall=22
+.meas tran vo_h1  find v(vout) at=21.99u
+.meas tran err1   param=&#x27;vo_h1-vin_s1&#x27;
+.meas tran vin_s2 find v(vin) when v(ck)=1.65 fall=23
+.meas tran vo_h2  find v(vout) at=22.99u
+.meas tran err2   param=&#x27;vo_h2-vin_s2&#x27;
+.meas tran vin_s3 find v(vin) when v(ck)=1.65 fall=24
+.meas tran vo_h3  find v(vout) at=23.99u
+.meas tran err3   param=&#x27;vo_h3-vin_s3&#x27;
+.meas tran vin_s4 find v(vin) when v(ck)=1.65 fall=25
+.meas tran vo_h4  find v(vout) at=24.99u
+.meas tran err4   param=&#x27;vo_h4-vin_s4&#x27;
+.meas tran vin_s5 find v(vin) when v(ck)=1.65 fall=26
+.meas tran vo_h5  find v(vout) at=25.99u
+.meas tran err5   param=&#x27;vo_h5-vin_s5&#x27;
+.meas tran vin_s6 find v(vin) when v(ck)=1.65 fall=27
+.meas tran vo_h6  find v(vout) at=26.99u
+.meas tran err6   param=&#x27;vo_h6-vin_s6&#x27;
+.meas tran vin_s7 find v(vin) when v(ck)=1.65 fall=28
+.meas tran vo_h7  find v(vout) at=27.99u
+.meas tran err7   param=&#x27;vo_h7-vin_s7&#x27;
+.meas tran vin_s8 find v(vin) when v(ck)=1.65 fall=29
+.meas tran vo_h8  find v(vout) at=28.99u
+.meas tran err8   param=&#x27;vo_h8-vin_s8&#x27;
+.meas tran vin_s9 find v(vin) when v(ck)=1.65 fall=30
+.meas tran vo_h9  find v(vout) at=29.99u
+.meas tran err9   param=&#x27;vo_h9-vin_s9&#x27;
+.meas tran vo_m2  find v(vout) at=22.75u
+.meas tran dset2  param=&#x27;vo_h2-vo_m2&#x27;
+.meas tran vo_m7  find v(vout) at=27.75u
+.meas tran dset7  param=&#x27;vo_h7-vo_m7&#x27;
+.meas tran idd_avg avg i(vdd) from=20u to=30u
+
+.alter corner SS
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; SS
+
+.alter corner FF
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; FF
+
+.alter corner SF
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; SF
+
+.alter corner FS
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; FS
+.end</pre>
+<div class="codehead">tb8_opamp_corner.sp</div><pre>* TB8: op amp open-loop AC response at the five process corners
+* load = 2 pF (CL 1 pF + CH 1 pF seen in the sampling phase)
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.option post=0 nomod
+.temp 27
+.param cl=2p
+vdd vdd 0 3.3
+vcm vcm 0 1.65
+xop inp inn out vdd 0 opamp
+vin inp vcm dc 0 ac 1
+* dc unity feedback through 1 GH, ac open loop
+lfb out inn 1g
+cfb inn 0 1g
+cl  out 0 cl
+.op
+.ac dec 50 1 1g
+.meas ac a0_db   find vdb(out) at=1
+.meas ac gbw     when vdb(out)=0
+.meas ac ph_gbw  find vp(out) when vdb(out)=0
+.meas ac pm      param=&#x27;180+ph_gbw&#x27;
+.meas ac f3db    when vdb(out)=&#x27;a0_db-3&#x27;
+
+.alter corner SS
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; SS
+
+.alter corner FF
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; FF
+
+.alter corner SF
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; SF
+
+.alter corner FS
+.del lib &#x27;cic018.l&#x27; TT
+.lib &#x27;cic018.l&#x27; FS
+.end</pre>
+<div class="codehead">tb9_switch_ron.sp</div><pre>* TB9: on-resistance of the MOS switches versus the signal voltage
+* a 1 uA test current is forced through each switch (gate at 3.3 V / 0 V = on)
+.lib &#x27;cic018.l&#x27; TT
+.option post=2 probe nomod measdgt=8
+.temp 27
+.param vs=1.65
+vdd vdd 0 3.3
+vh  hi  0 3.3
+vs  s   0 vs
+* S1 transmission gate (N 10u/0.35u, P 30u/0.35u)
+MS1N d1 hi s 0   N_33 w=10u l=0.35u
+MS1P d1 0  s vdd P_33 w=30u l=0.35u
+i1   d1 0 1u
+* S3 transmission gate (N 4u/0.35u, P 12u/0.35u)
+MS3N d3 hi s 0   N_33 w=4u  l=0.35u
+MS3P d3 0  s vdd P_33 w=12u l=0.35u
+i3   d3 0 1u
+* S2 NMOS (2u/0.35u)
+MS2  d2 hi s 0   N_33 w=2u  l=0.35u
+i2   d2 0 1u
+* reference: NMOS-only and PMOS-only halves of S1
+MN   dn hi s 0   N_33 w=10u l=0.35u
+in   dn 0 1u
+MP   dp 0  s vdd P_33 w=30u l=0.35u
+ip   dp 0 1u
+.dc vs 0.05 3.25 0.01
+.probe dc ron_s1=par(&#x27;v(s,d1)/1u&#x27;) ron_s3=par(&#x27;v(s,d3)/1u&#x27;) ron_s2=par(&#x27;v(s,d2)/1u&#x27;) ron_n=par(&#x27;v(s,dn)/1u&#x27;) ron_p=par(&#x27;v(s,dp)/1u&#x27;)
+.meas dc ron_s1_max max par(&#x27;v(s,d1)/1u&#x27;) from=0.65 to=2.65
+.meas dc ron_s3_max max par(&#x27;v(s,d3)/1u&#x27;) from=0.65 to=2.65
+.meas dc ron_s2_vcm find par(&#x27;v(s,d2)/1u&#x27;) at=1.65
+.meas dc ron_s1_vcm find par(&#x27;v(s,d1)/1u&#x27;) at=1.65
+.meas dc ron_s3_vcm find par(&#x27;v(s,d3)/1u&#x27;) at=1.65
+.end</pre>
+<div class="codehead">tb10_sampler_offset.sp</div><pre>* TB10: op amp offset cancellation (auto-zero) check
+* three samplers; the op amp noninverting input is shifted by -10 mV / 0 / +10 mV to emulate an input offset
+* DC input 2.15 V: the held output must stay at Vin in all three cases
+.lib &#x27;cic018.l&#x27; TT
+.include &#x27;opamp.sp&#x27;
+.include &#x27;sampler.sp&#x27;
+.option post=0 nomod runlvl=6 accurate delmax=20p measdgt=8
+.temp 27
+vdd  vdd 0 3.3
+vin  vin 0 dc 2.15
+vck  ckin 0 pulse(0 3.3 0 1n 1n 499n 1u)
+vcm_m vcm_m 0 1.64
+vcm_0 vcm_0 0 1.65
+vcm_p vcm_p 0 1.66
+xm vin o_m x_m y_m vcm_m ckin ck_m ckb_m ckd_m ckdb_m vdd 0 sampler
+x0 vin o_0 x_0 y_0 vcm_0 ckin ck_0 ckb_0 ckd_0 ckdb_0 vdd 0 sampler
+xp vin o_p x_p y_p vcm_p ckin ck_p ckb_p ckd_p ckdb_p vdd 0 sampler
+cl_m o_m 0 1p
+cl_0 o_0 0 1p
+cl_p o_p 0 1p
+.ic v(o_m)=1.64 v(x_m)=1.64 v(o_0)=1.65 v(x_0)=1.65 v(o_p)=1.66 v(x_p)=1.66
+.tran 0.1n 5u
+* output during the sampling phase (= VCM + offset) and held output error
+.meas tran vo_samp_m find v(o_m) at=4.49u
+.meas tran vo_samp_0 find v(o_0) at=4.49u
+.meas tran vo_samp_p find v(o_p) at=4.49u
+.meas tran err_m find v(o_m,vin) at=4.99u
+.meas tran err_0 find v(o_0,vin) at=4.99u
+.meas tran err_p find v(o_p,vin) at=4.99u
+.end</pre></body></html>

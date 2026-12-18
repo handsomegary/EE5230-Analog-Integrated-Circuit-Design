@@ -1,0 +1,7 @@
+.exe -i thd_sweep.sp -o thd_sweep
+.com -i thd_sweep.sp -o thd_sweep
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i thd_sweep.sp -o thd_sweep
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

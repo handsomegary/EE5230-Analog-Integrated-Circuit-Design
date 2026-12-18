@@ -1,0 +1,7 @@
+.exe -i t_rej.sp -o out/t_rej
+.com -i t_rej.sp -o out/t_rej
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i t_rej.sp -o out/t_rej
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

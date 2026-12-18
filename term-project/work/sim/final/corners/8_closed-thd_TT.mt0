@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 8_closed-thd.sp : closed-loop total harmonic distortion @ 10 khz'
+ vopmax           vopmin           vop_pp           vod_pp          
+ temper           alter#          
+  4.00028e-01      1.00075e-01      2.99953e-01      5.99906e-01    
+  2.50000e+01     1               

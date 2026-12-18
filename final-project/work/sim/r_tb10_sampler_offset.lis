@@ -1,0 +1,151 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb10_sampler_offset.sp                                            
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb10_sampler_offset.sp -o r_tb10_sampler_offset
+  Start time: Sun Dec 13 09:58:54 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      22216 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb10: op amp offset cancellation (auto-zero) check
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xm.                             sampler            1.00 
+        2 x0.                             sampler            1.00 
+        3 xp.                             sampler            1.00 
+        4 xm.xck.                         clkgen             1.00 
+        5 xm.xsc.                         sc_core            1.00 
+        6 x0.xck.                         clkgen             1.00 
+        7 x0.xsc.                         sc_core            1.00 
+        8 xp.xck.                         clkgen             1.00 
+        9 xp.xsc.                         sc_core            1.00 
+       10 xm.xck.xi1.                     inv                1.00 
+       11 xm.xck.xi2.                     inv                1.00 
+       12 xm.xck.xi3.                     inv                1.00 
+       13 xm.xck.xi4.                     inv                1.00 
+       14 xm.xck.xi5.                     inv                1.00 
+       15 xm.xck.xi6.                     inv                1.00 
+       16 xm.xsc.xop.                     opamp              1.00 
+       17 x0.xck.xi1.                     inv                1.00 
+       18 x0.xck.xi2.                     inv                1.00 
+       19 x0.xck.xi3.                     inv                1.00 
+       20 x0.xck.xi4.                     inv                1.00 
+       21 x0.xck.xi5.                     inv                1.00 
+       22 x0.xck.xi6.                     inv                1.00 
+       23 x0.xsc.xop.                     opamp              1.00 
+       24 xp.xck.xi1.                     inv                1.00 
+       25 xp.xck.xi2.                     inv                1.00 
+       26 xp.xck.xi3.                     inv                1.00 
+       27 xp.xck.xi4.                     inv                1.00 
+       28 xp.xck.xi5.                     inv                1.00 
+       29 xp.xck.xi6.                     inv                1.00 
+       30 xp.xsc.xop.                     opamp              1.00 
+  **info** (tb10_sampler_offset.sp:11) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * tb10: op amp offset cancellation (auto-zero) check
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck_0    =   7.6424n  0:ck_m    =   7.6424n  0:ck_p    =   7.6424n
+ + 0:ckb_0   =   3.3000   0:ckb_m   =   3.3000   0:ckb_p   =   3.3000 
+ + 0:ckd_0   =   7.6424n  0:ckd_m   =   7.6424n  0:ckd_p   =   7.6424n
+ + 0:ckdb_0  =   3.3000   0:ckdb_m  =   3.3000   0:ckdb_p  =   3.3000 
+ + 0:ckin    =   0.       0:o_0     =   1.6500   0:o_m     =   1.6400 
+ + 0:o_p     =   1.6600   0:vcm_0   =   1.6500   0:vcm_m   =   1.6400 
+ + 0:vcm_p   =   1.6600   0:vdd     =   3.3000   0:vin     =   2.1500 
+ + 0:x_0     =   1.6500   0:x_m     =   1.6400   0:x_p     =   1.6600 
+ + 0:y_0     =   1.6500   0:y_m     =   1.6400   0:y_p     =   1.6600 
+ + 4:c1      =   3.3000   4:d1      =   3.3000   6:c1      =   3.3000 
+ + 6:d1      =   3.3000   8:c1      =   3.3000   8:d1      =   3.3000 
+ +16:n1      = 908.7349m 16:n2      = 908.7349m 16:nb      =   2.2443 
+ +16:nz      = 908.7349m 16:tail    =   2.5850  23:n1      = 908.6965m
+ +23:n2      = 908.6965m 23:nb      =   2.2443  23:nz      = 908.6965m
+ +23:tail    =   2.5949  30:n1      = 908.6574m 30:n2      = 908.6574m
+ +30:nb      =   2.2443  30:nz      = 908.6574m 30:tail    =   2.6047 
+
+ ******
+ * tb10: op amp offset cancellation (auto-zero) check
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_samp_m=   1.64000515 
+ vo_samp_0=   1.65000520 
+ vo_samp_p=   1.66000528 
+ err_m=-128.68348567u
+ err_0=-126.39252270u
+ err_p=-124.15792590u
+
+          ***** job concluded
+ ******  
+ * tb10: op amp offset cancellation (auto-zero) check
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =     205 # elements   =      99
+  # resistors   =       6 # capacitors =       9 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       6
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      78 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          11
+  transient         10.16       50001      502083      250596 rev=        84
+  readin             0.03
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         88.81 megabytes
+           total cpu time           10.20 seconds
+           total elapsed time       18.33 seconds
+           job started at     09:58:54 12/13/2026
+           job ended   at     09:59:13 12/13/2026
+           job total runtime        18.33 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        8.13(s)

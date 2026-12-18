@@ -1,0 +1,8 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 1_ac.sp : open-loop differential gain, unity-gain frequency, phase margin'
+ dcgain_in_db     dcgain           unity_frequency  phase           
+ phase_margin     gain_1k_in_db    gain_at_m175deg  temper          
+ alter#          
+  9.70463e+01      7.11725e+04      5.20553e+06     -1.20391e+02    
+  5.96087e+01      7.51743e+01     -9.74064e+00      2.50000e+01    
+1               

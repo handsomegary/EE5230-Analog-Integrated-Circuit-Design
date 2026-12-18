@@ -1,0 +1,22 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* tb7: process corners (tt, ss, ff, sf, fs) of the required transient test'
+ vin_s0           vo_h0            err0             vin_s1          
+ vo_h1            err1             vin_s2           vo_h2           
+ err2             vin_s3           vo_h3            err3            
+ vin_s4           vo_h4            err4             vin_s5          
+ vo_h5            err5             vin_s6           vo_h6           
+ err6             vin_s7           vo_h7            err7            
+ vin_s8           vo_h8            err8             vin_s9          
+ vo_h9            err9             vo_m2            dset2           
+ vo_m7            dset7            idd_avg          temper          
+ alter#          
+    1.95950409       1.95920478    -2.9931158e-04      2.45931793   
+    2.45906168    -2.5625169e-04      2.64999987       2.64985400   
+ -1.4586533e-04      2.45871590       2.45869186    -2.4042918e-05  
+    1.95852989       1.95858800     5.8111237e-05      1.34049591   
+    1.34058225     8.6339547e-05      0.84068209       0.84069607   
+  1.3982082e-05      0.65000013       0.64991998    -8.0148759e-05  
+    0.84128416       0.84109082    -1.9333229e-04      1.34147014   
+    1.34116254    -3.0759898e-04      2.64985315     8.4900814e-07  
+    0.64991858     1.4070948e-06   -4.2300592e-04     27.00000000   
+1               

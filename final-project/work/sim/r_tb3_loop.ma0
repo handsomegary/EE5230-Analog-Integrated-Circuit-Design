@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* tb3: loop gain of the sampler in the sampling phase and in the hold phase'
+ t0s_db           fu_s             pm_s             t0h_db          
+ fu_h             pm_h             temper           alter#          
+   90.4784         3.181e+07         63.5559          90.0260       
+  3.343e+07         83.6009          27.0000        1               

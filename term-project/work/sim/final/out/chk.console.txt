@@ -1,0 +1,7 @@
+.exe -i chk.sp -o out/chk
+.com -i chk.sp -o out/chk
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i chk.sp -o out/chk
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

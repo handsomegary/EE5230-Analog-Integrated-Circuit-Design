@@ -1,0 +1,7 @@
+.exe -i 10_closed-stepn_dm2.sp -o 10_closed-stepn_dm2
+.com -i 10_closed-stepn_dm2.sp -o 10_closed-stepn_dm2
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 10_closed-stepn_dm2.sp -o 10_closed-stepn_dm2
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

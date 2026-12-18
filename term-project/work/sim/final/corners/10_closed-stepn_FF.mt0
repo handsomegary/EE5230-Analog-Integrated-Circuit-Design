@@ -1,0 +1,12 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* 10_closed-stepn.sp : closed-loop negative step (sr-, settling-)'
+ init             final            hlimit           llimit          
+ htime            ltime            neg_settling_h   neg_settling_l  
+ neg_settling     v10              v90              srn_time        
+ srn              initd            finald           srnd_time       
+ srn_diff         overshoot        temper           alter#          
+  3.95953e-01      9.59732e-02      9.62732e-02      9.56732e-02    
+  2.49655e-06      2.76268e-06      4.96551e-07      7.62677e-07    
+  7.62677e-07      3.65955e-01      1.25971e-01      1.61015e-07    
+  1.49045e+06      2.99980e-01     -2.99980e-01      1.54340e-07    
+  3.10980e+06      9.51340e-02      2.50000e+01     1               

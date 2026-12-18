@@ -1,0 +1,229 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb6_sampler_inj.sp                                                
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb6_sampler_inj.sp -o r_tb6_sampler_inj
+  Start time: Sun Dec 13 09:56:38 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      14680 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb6: charge injection / clock feedthrough of s2
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xw1d0.                          sampler            1.00 
+        2 xw1d1.                          sampler            1.00 
+        3 xw2d0.                          sampler            1.00 
+        4 xw2d1.                          sampler            1.00 
+        5 xw4d0.                          sampler            1.00 
+        6 xw4d1.                          sampler            1.00 
+        7 xw8d0.                          sampler            1.00 
+        8 xw8d1.                          sampler            1.00 
+        9 xw1d0.xck.                      clkgen             1.00 
+       10 xw1d0.xsc.                      sc_core            1.00 
+       11 xw1d1.xck.                      clkgen             1.00 
+       12 xw1d1.xsc.                      sc_core            1.00 
+       13 xw2d0.xck.                      clkgen             1.00 
+       14 xw2d0.xsc.                      sc_core            1.00 
+       15 xw2d1.xck.                      clkgen             1.00 
+       16 xw2d1.xsc.                      sc_core            1.00 
+       17 xw4d0.xck.                      clkgen             1.00 
+       18 xw4d0.xsc.                      sc_core            1.00 
+       19 xw4d1.xck.                      clkgen             1.00 
+       20 xw4d1.xsc.                      sc_core            1.00 
+       21 xw8d0.xck.                      clkgen             1.00 
+       22 xw8d0.xsc.                      sc_core            1.00 
+       23 xw8d1.xck.                      clkgen             1.00 
+       24 xw8d1.xsc.                      sc_core            1.00 
+       25 xw1d0.xck.xi1.                  inv                1.00 
+       26 xw1d0.xck.xi2.                  inv                1.00 
+       27 xw1d0.xck.xi3.                  inv                1.00 
+       28 xw1d0.xck.xi4.                  inv                1.00 
+       29 xw1d0.xck.xi5.                  inv                1.00 
+       30 xw1d0.xck.xi6.                  inv                1.00 
+       31 xw1d0.xsc.xop.                  opamp              1.00 
+       32 xw1d1.xck.xi1.                  inv                1.00 
+       33 xw1d1.xck.xi2.                  inv                1.00 
+       34 xw1d1.xck.xi3.                  inv                1.00 
+       35 xw1d1.xck.xi4.                  inv                1.00 
+       36 xw1d1.xck.xi5.                  inv                1.00 
+       37 xw1d1.xck.xi6.                  inv                1.00 
+       38 xw1d1.xsc.xop.                  opamp              1.00 
+       39 xw2d0.xck.xi1.                  inv                1.00 
+       40 xw2d0.xck.xi2.                  inv                1.00 
+       41 xw2d0.xck.xi3.                  inv                1.00 
+       42 xw2d0.xck.xi4.                  inv                1.00 
+       43 xw2d0.xck.xi5.                  inv                1.00 
+       44 xw2d0.xck.xi6.                  inv                1.00 
+       45 xw2d0.xsc.xop.                  opamp              1.00 
+       46 xw2d1.xck.xi1.                  inv                1.00 
+       47 xw2d1.xck.xi2.                  inv                1.00 
+       48 xw2d1.xck.xi3.                  inv                1.00 
+       49 xw2d1.xck.xi4.                  inv                1.00 
+       50 xw2d1.xck.xi5.                  inv                1.00 
+       51 xw2d1.xck.xi6.                  inv                1.00 
+       52 xw2d1.xsc.xop.                  opamp              1.00 
+       53 xw4d0.xck.xi1.                  inv                1.00 
+       54 xw4d0.xck.xi2.                  inv                1.00 
+       55 xw4d0.xck.xi3.                  inv                1.00 
+       56 xw4d0.xck.xi4.                  inv                1.00 
+       57 xw4d0.xck.xi5.                  inv                1.00 
+       58 xw4d0.xck.xi6.                  inv                1.00 
+       59 xw4d0.xsc.xop.                  opamp              1.00 
+       60 xw4d1.xck.xi1.                  inv                1.00 
+       61 xw4d1.xck.xi2.                  inv                1.00 
+       62 xw4d1.xck.xi3.                  inv                1.00 
+       63 xw4d1.xck.xi4.                  inv                1.00 
+       64 xw4d1.xck.xi5.                  inv                1.00 
+       65 xw4d1.xck.xi6.                  inv                1.00 
+       66 xw4d1.xsc.xop.                  opamp              1.00 
+       67 xw8d0.xck.xi1.                  inv                1.00 
+       68 xw8d0.xck.xi2.                  inv                1.00 
+       69 xw8d0.xck.xi3.                  inv                1.00 
+       70 xw8d0.xck.xi4.                  inv                1.00 
+       71 xw8d0.xck.xi5.                  inv                1.00 
+       72 xw8d0.xck.xi6.                  inv                1.00 
+       73 xw8d0.xsc.xop.                  opamp              1.00 
+       74 xw8d1.xck.xi1.                  inv                1.00 
+       75 xw8d1.xck.xi2.                  inv                1.00 
+       76 xw8d1.xck.xi3.                  inv                1.00 
+       77 xw8d1.xck.xi4.                  inv                1.00 
+       78 xw8d1.xck.xi5.                  inv                1.00 
+       79 xw8d1.xck.xi6.                  inv                1.00 
+       80 xw8d1.xsc.xop.                  opamp              1.00 
+  **info** (tb6_sampler_inj.sp:12) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb6_sampler_inj.pa0
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * tb6: charge injection / clock feedthrough of s2
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck_w1d0 =   7.6424n  0:ck_w1d1 =   7.6424n  0:ck_w2d0 =   7.6424n
+ + 0:ck_w2d1 =   7.6424n  0:ck_w4d0 =   7.6424n  0:ck_w4d1 =   7.6424n
+ + 0:ck_w8d0 =   7.6424n  0:ck_w8d1 =   7.6424n  0:ckb_w1d0=   3.3000 
+ + 0:ckb_w1d1=   3.3000   0:ckb_w2d0=   3.3000   0:ckb_w2d1=   3.3000 
+ + 0:ckb_w4d0=   3.3000   0:ckb_w4d1=   3.3000   0:ckb_w8d0=   3.3000 
+ + 0:ckb_w8d1=   3.3000   0:ckd_w1d0=   7.6424n  0:ckd_w1d1=   7.6424n
+ + 0:ckd_w2d0=   7.6424n  0:ckd_w2d1=   7.6424n  0:ckd_w4d0=   7.6424n
+ + 0:ckd_w4d1=   7.6424n  0:ckd_w8d0=   7.6424n  0:ckd_w8d1=   7.6424n
+ + 0:ckdb_w1d=   3.3000   0:ckdb_w1d=   3.3000   0:ckdb_w2d=   3.3000 
+ + 0:ckdb_w2d=   3.3000   0:ckdb_w4d=   3.3000   0:ckdb_w4d=   3.3000 
+ + 0:ckdb_w8d=   3.3000   0:ckdb_w8d=   3.3000   0:ckin    =   0.     
+ + 0:o_w1d0  =   1.6500   0:o_w1d1  =   1.6500   0:o_w2d0  =   1.6500 
+ + 0:o_w2d1  =   1.6500   0:o_w4d0  =   1.6500   0:o_w4d1  =   1.6500 
+ + 0:o_w8d0  =   1.6500   0:o_w8d1  =   1.6500   0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:x_w1d0  =   1.6500 
+ + 0:x_w1d1  =   1.6500   0:x_w2d0  =   1.6500   0:x_w2d1  =   1.6500 
+ + 0:x_w4d0  =   1.6500   0:x_w4d1  =   1.6500   0:x_w8d0  =   1.6500 
+ + 0:x_w8d1  =   1.6500   0:y_w1d0  =   1.6500   0:y_w1d1  =   1.6500 
+ + 0:y_w2d0  =   1.6500   0:y_w2d1  =   1.6500   0:y_w4d0  =   1.6500 
+ + 0:y_w4d1  =   1.6500   0:y_w8d0  =   1.6500   0:y_w8d1  =   1.6500 
+ + 9:c1      =   3.3000   9:d1      =   3.3000  11:c1      =   3.3000 
+ +11:d1      =   3.3000  13:c1      =   3.3000  13:d1      =   3.3000 
+ +15:c1      =   3.3000  15:d1      =   3.3000  17:c1      =   3.3000 
+ +17:d1      =   3.3000  19:c1      =   3.3000  19:d1      =   3.3000 
+ +21:c1      =   3.3000  21:d1      =   3.3000  23:c1      =   3.3000 
+ +23:d1      =   3.3000  31:n1      = 908.6965m 31:n2      = 908.6965m
+ +31:nb      =   2.2443  31:nz      = 908.6965m 31:tail    =   2.5949 
+ +38:n1      = 908.6965m 38:n2      = 908.6965m 38:nb      =   2.2443 
+ +38:nz      = 908.6965m 38:tail    =   2.5949  45:n1      = 908.6965m
+ +45:n2      = 908.6965m 45:nb      =   2.2443  45:nz      = 908.6965m
+ +45:tail    =   2.5949  52:n1      = 908.6965m 52:n2      = 908.6965m
+ +52:nb      =   2.2443  52:nz      = 908.6965m 52:tail    =   2.5949 
+ +59:n1      = 908.6965m 59:n2      = 908.6965m 59:nb      =   2.2443 
+ +59:nz      = 908.6965m 59:tail    =   2.5949  66:n1      = 908.6965m
+ +66:n2      = 908.6965m 66:nb      =   2.2443  66:nz      = 908.6965m
+ +66:tail    =   2.5949  73:n1      = 908.6965m 73:n2      = 908.6965m
+ +73:nb      =   2.2443  73:nz      = 908.6965m 73:tail    =   2.5949 
+ +80:n1      = 908.6965m 80:n2      = 908.6965m 80:nb      =   2.2443 
+ +80:nz      = 908.6965m 80:tail    =   2.5949 
+
+ ******
+ * tb6: charge injection / clock feedthrough of s2
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ ped_w1d0=   1.97694341m
+ ped_w1d1= -78.01148461u
+ ped_w2d0=   3.86875173m
+ ped_w2d1=-113.40524210u
+ ped_w4d0=   7.60014402m
+ ped_w4d1=-287.95627156u
+ ped_w8d0=  14.78529008m
+ ped_w8d1=-955.23796120u
+
+          ***** job concluded
+ ******  
+ * tb6: charge injection / clock feedthrough of s2
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =     525 # elements   =     248
+  # resistors   =      16 # capacitors =      24 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =     204 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.01           1          10
+  transient          0.78       50001        4621        1638 rev=       141
+  readin             0.03
+  errchk             0.01
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.45 megabytes
+           total cpu time            0.83 seconds
+           total elapsed time        8.14 seconds
+           job started at     09:56:38 12/13/2026
+           job ended   at     09:56:46 12/13/2026
+           job total runtime         8.14 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.32(s)

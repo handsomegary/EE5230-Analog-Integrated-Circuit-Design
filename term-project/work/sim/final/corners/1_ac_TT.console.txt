@@ -1,0 +1,7 @@
+.exe -i 1_ac_TT.sp -o 1_ac_TT
+.com -i 1_ac_TT.sp -o 1_ac_TT
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 1_ac_TT.sp -o 1_ac_TT
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

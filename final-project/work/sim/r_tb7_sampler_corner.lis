@@ -1,0 +1,621 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb7_sampler_corner.sp                                             
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb7_sampler_corner.sp -o r_tb7_sampler_corner
+  Start time: Sun Dec 13 09:56:47 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      11024 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb7: process corners (tt, ss, ff, sf, fs) of the required transient test
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb7_sampler_corner.sp:10) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb7_sampler_corner.pa0
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * tb7: process corners (tt, ss, ff, sf, fs) of the required transient test
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck      =   7.6424n  0:ckb     =   3.3000   0:ckd     =   7.6424n
+ + 0:ckdb    =   3.3000   0:ckin    =   0.       0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:vout    =   1.6500 
+ + 0:x       =   1.6500   0:y       =   1.6500   2:c1      =   3.3000 
+ + 2:d1      =   3.3000  10:n1      = 908.6965m 10:n2      = 908.6965m
+ +10:nb      =   2.2443  10:nz      = 908.6965m 10:tail    =   2.5949 
+
+ ******
+ * tb7: process corners (tt, ss, ff, sf, fs) of the required transient test
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vin_s0=   1.95950409 
+ vo_h0=   1.95920478 
+ err0=-299.31158209u
+ vin_s1=   2.45931793 
+ vo_h1=   2.45906168 
+ err1=-256.25169346u
+ vin_s2=   2.64999987 
+ vo_h2=   2.64985400 
+ err2=-145.86532661u
+ vin_s3=   2.45871590 
+ vo_h3=   2.45869186 
+ err3= -24.04291759u
+ vin_s4=   1.95852989 
+ vo_h4=   1.95858800 
+ err4=  58.11123685u
+ vin_s5=   1.34049591 
+ vo_h5=   1.34058225 
+ err5=  86.33954689u
+ vin_s6= 840.68209105m
+ vo_h6= 840.69607313m
+ err6=  13.98208237u
+ vin_s7= 650.00013113m
+ vo_h7= 649.91998237m
+ err7= -80.14875915u
+ vin_s8= 841.28415706m
+ vo_h8= 841.09082477m
+ err8=-193.33228625u
+ vin_s9=   1.34147014 
+ vo_h9=   1.34116254 
+ err9=-307.59898180u
+ vo_m2=   2.64985315 
+ dset2= 849.00814112n
+ vo_m7= 649.91857528m
+ dset7=   1.40709478u
+ idd_avg=-423.00591891u  from=  20.00000000u     to=  30.00000000u
+
+          ***** job concluded
+ ******  
+ * tb7: process corners (tt, ss, ff, sf, fs) of the required transient test
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          10
+  transient          0.68      300001       27266        9753 rev=      1054
+  readin             0.06
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         89.76 megabytes
+           total cpu time            0.75 seconds
+           total elapsed time        8.32 seconds
+           job started at     09:56:47 12/13/2026
+           job ended   at     09:56:55 12/13/2026
+ ******  
+ corner ss
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb7_sampler_corner.sp:10) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb7_sampler_corner.pa1
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner ss
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck      =   5.9446n  0:ckb     =   3.3000   0:ckd     =   5.9446n
+ + 0:ckdb    =   3.3000   0:ckin    =   0.       0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:vout    =   1.6500 
+ + 0:x       =   1.6500   0:y       =   1.6500   2:c1      =   3.3000 
+ + 2:d1      =   3.3000  10:n1      = 977.6973m 10:n2      = 977.6973m
+ +10:nb      =   2.1713  10:nz      = 977.6973m 10:tail    =   2.6696 
+
+ ******
+ corner ss
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vin_s0=   1.95952460 
+ vo_h0=   1.95924290 
+ err0=-281.70067414u
+ vin_s1=   2.45933062 
+ vo_h1=   2.45910688 
+ err1=-223.74100745u
+ vin_s2=   2.64999986 
+ vo_h2=   2.64990731 
+ err2= -92.54761052u
+ vin_s3=   2.45870313 
+ vo_h3=   2.45875682 
+ err3=  53.69662901u
+ vin_s4=   1.95850937 
+ vo_h4=   1.95866055 
+ err4= 151.18391095u
+ vin_s5=   1.34047535 
+ vo_h5=   1.34064148 
+ err5= 166.12848367u
+ vin_s6= 840.66931434m
+ vo_h6= 840.75141929m
+ err6=  82.10494413u
+ vin_s7= 650.00014246m
+ vo_h7= 649.97711781m
+ err7= -23.02464637u
+ vin_s8= 841.29688196m
+ vo_h8= 841.14477747m
+ err8=-152.10449867u
+ vin_s9=   1.34149069 
+ vo_h9=   1.34121295 
+ err9=-277.73673351u
+ vo_m2=   2.64990636 
+ dset2= 951.69273928n
+ vo_m7= 649.97568251m
+ dset7=   1.43529531u
+ idd_avg=-408.54878008u  from=  20.00000000u     to=  30.00000000u
+
+          ***** job concluded
+ ******  
+ corner ss
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          10
+  transient          0.62      300001       27587        9903 rev=      1106
+  readin             0.00
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.55 megabytes
+           total cpu time            0.62 seconds
+           total elapsed time        0.63 seconds
+           job started at     09:56:47 12/13/2026
+           job ended   at     09:56:56 12/13/2026
+ ******  
+ corner ff
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb7_sampler_corner.sp:10) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb7_sampler_corner.pa2
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner ff
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck      =  14.6027n  0:ckb     =   3.3000   0:ckd     =  14.6027n
+ + 0:ckdb    =   3.3000   0:ckin    =   0.       0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:vout    =   1.6500 
+ + 0:x       =   1.6500   0:y       =   1.6500   2:c1      =   3.3000 
+ + 2:d1      =   3.3000  10:n1      = 847.0655m 10:n2      = 847.0655m
+ +10:nb      =   2.3096  10:nz      = 847.0655m 10:tail    =   2.5288 
+
+ ******
+ corner ff
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vin_s0=   1.95948717 
+ vo_h0=   1.95920340 
+ err0=-283.77045318u
+ vin_s1=   2.45930751 
+ vo_h1=   2.45905461 
+ err1=-252.90019601u
+ vin_s2=   2.64999988 
+ vo_h2=   2.64984482 
+ err2=-155.06177095u
+ vin_s3=   2.45872625 
+ vo_h3=   2.45867464 
+ err3= -51.60696910u
+ vin_s4=   1.95854673 
+ vo_h4=   1.95856539 
+ err4=  18.65689584u
+ vin_s5=   1.34051283 
+ vo_h5=   1.34055520 
+ err5=  42.36777488u
+ vin_s6= 840.69249630m
+ vo_h6= 840.67297173m
+ err6= -19.52456465u
+ vin_s7= 650.00012211m
+ vo_h7= 649.90044300m
+ err7= -99.67911168u
+ vin_s8= 841.27372314m
+ vo_h8= 841.06444227m
+ err8=-209.28087165u
+ vin_s9=   1.34145324 
+ vo_h9=   1.34115342 
+ err9=-299.82215697u
+ vo_m2=   2.64984390 
+ dset2= 914.97064370n
+ vo_m7= 649.89906040m
+ dset7=   1.38260272u
+ idd_avg=-435.95950417u  from=  20.00000000u     to=  30.00000000u
+
+          ***** job concluded
+ ******  
+ corner ff
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1           9
+  transient          0.58      300001       26986        9666 rev=      1045
+  readin             0.01
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.55 megabytes
+           total cpu time            0.59 seconds
+           total elapsed time        0.59 seconds
+           job started at     09:56:47 12/13/2026
+           job ended   at     09:56:57 12/13/2026
+ ******  
+ corner sf
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb7_sampler_corner.sp:10) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb7_sampler_corner.pa3
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner sf
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck      =  14.0063n  0:ckb     =   3.3000   0:ckd     =  14.0063n
+ + 0:ckdb    =   3.3000   0:ckin    =   0.       0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:vout    =   1.6500 
+ + 0:x       =   1.6500   0:y       =   1.6500   2:c1      =   3.3000 
+ + 2:d1      =   3.3000  10:n1      = 958.7875m 10:n2      = 958.7875m
+ +10:nb      =   2.2756  10:nz      = 958.7875m 10:tail    =   2.5605 
+
+ ******
+ corner sf
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vin_s0=   1.95949213 
+ vo_h0=   1.95922909 
+ err0=-263.03870829u
+ vin_s1=   2.45931058 
+ vo_h1=   2.45909836 
+ err1=-212.22495673u
+ vin_s2=   2.64999988 
+ vo_h2=   2.64989842 
+ err2=-101.45277557u
+ vin_s3=   2.45872327 
+ vo_h3=   2.45873620 
+ err3=  12.92686427u
+ vin_s4=   1.95854181 
+ vo_h4=   1.95864427 
+ err4= 102.46665159u
+ vin_s5=   1.34050794 
+ vo_h5=   1.34064250 
+ err5= 134.56092526u
+ vin_s6= 840.68946316m
+ vo_h6= 840.74840908m
+ err6=  58.94592400u
+ vin_s7= 650.00012483m
+ vo_h7= 649.96580675m
+ err7= -34.31807712u
+ vin_s8= 841.27679074m
+ vo_h8= 841.11220093m
+ err8=-164.58981547u
+ vin_s9=   1.34145820 
+ vo_h9=   1.34118823 
+ err9=-269.96670446u
+ vo_m2=   2.64989765 
+ dset2= 775.99604698n
+ vo_m7= 649.96436962m
+ dset7=   1.43712890u
+ idd_avg=-429.21463766u  from=  20.00000000u     to=  30.00000000u
+
+          ***** job concluded
+ ******  
+ corner sf
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          10
+  transient          0.42      300001       27292        9768 rev=      1065
+  readin             0.01
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.55 megabytes
+           total cpu time            0.43 seconds
+           total elapsed time        0.43 seconds
+           job started at     09:56:47 12/13/2026
+           job ended   at     09:56:57 12/13/2026
+ ******  
+ corner fs
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb7_sampler_corner.sp:10) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+  Opening plot unit= 79
+ file=r_tb7_sampler_corner.pa4
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ corner fs
+
+ ****** operating point information tnom=  25.000 temp=  27.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+     node    =voltage       node    =voltage       node    =voltage
+
+ + 0:ck      =   5.7787n  0:ckb     =   3.3000   0:ckd     =   5.7787n
+ + 0:ckdb    =   3.3000   0:ckin    =   0.       0:vcm     =   1.6500 
+ + 0:vdd     =   3.3000   0:vin     =   1.6500   0:vout    =   1.6500 
+ + 0:x       =   1.6500   0:y       =   1.6500   2:c1      =   3.3000 
+ + 2:d1      =   3.3000  10:n1      = 874.8313m 10:n2      = 874.8313m
+ +10:nb      =   2.2219  10:nz      = 874.8313m 10:tail    =   2.6205 
+
+ ******
+ corner fs
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vin_s0=   1.95951497 
+ vo_h0=   1.95919948 
+ err0=-315.48427803u
+ vin_s1=   2.45932467 
+ vo_h1=   2.45904869 
+ err1=-275.98635246u
+ vin_s2=   2.64999986 
+ vo_h2=   2.64983404 
+ err2=-165.82080720u
+ vin_s3=   2.45870905 
+ vo_h3=   2.45866905 
+ err3= -40.00010584u
+ vin_s4=   1.95851884 
+ vo_h4=   1.95855796 
+ err4=  39.11976495u
+ vin_s5=   1.34048500 
+ vo_h5=   1.34053142 
+ err5=  46.42207590u
+ vin_s6= 840.67533144m
+ vo_h6= 840.66302190m
+ err6= -12.30954270u
+ vin_s7= 650.00013717m
+ vo_h7= 649.89931700m
+ err7=-100.82016812u
+ vin_s8= 841.29089991m
+ vo_h8= 841.08209093m
+ err8=-208.80897689u
+ vin_s9=   1.34148102 
+ vo_h9=   1.34116445 
+ err9=-316.56511426u
+ vo_m2=   2.64983308 
+ dset2= 960.35818542n
+ vo_m7= 649.89787611m
+ dset7=   1.44088736u
+ idd_avg=-418.56719361u  from=  20.00000000u     to=  30.00000000u
+
+          ***** job concluded
+ ******  
+ corner fs
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          10
+  transient          0.43      300001       27380        9833 rev=      1144
+  readin             0.00
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         90.55 megabytes
+           total cpu time            0.44 seconds
+           total elapsed time        0.44 seconds
+           job started at     09:56:47 12/13/2026
+           job ended   at     09:56:58 12/13/2026
+           job total runtime        10.41 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.58(s)

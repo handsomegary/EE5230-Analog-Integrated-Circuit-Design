@@ -1,0 +1,7 @@
+.exe -i 8_closed-thd_SS.sp -o 8_closed-thd_SS
+.com -i 8_closed-thd_SS.sp -o 8_closed-thd_SS
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 8_closed-thd_SS.sp -o 8_closed-thd_SS
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

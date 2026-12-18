@@ -1,0 +1,7 @@
+.exe -i 11_closed-cmstep.sp -o ../out_plot/11_closed-cmstep
+.com -i 11_closed-cmstep.sp -o ../out_plot/11_closed-cmstep
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 11_closed-cmstep.sp -o ../out_plot/11_closed-cmstep
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

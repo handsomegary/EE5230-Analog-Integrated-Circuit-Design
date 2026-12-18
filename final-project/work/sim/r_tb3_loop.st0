@@ -1,0 +1,55 @@
+****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+Input File: tb3_loop.sp
+lic:
+lic: FLEXlm: SDK_12.9.6
+lic: USER:   <USER>                 HOSTNAME: <HOST>
+lic: HOSTID: <HOSTID>         PID:      14456
+lic: Using FLEXlm license file:
+lic: <LICENSE_FILE>
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12
+lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+lic:
+
+ init: begin read circuit files, cpu clock= 7.36E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     2.00
+       option probe
+       option nomod
+ init: end read circuit files, cpu clock= 7.37E+00 peak memory=      87 mb
+ init: begin check errors, cpu clock= 7.37E+00
+ init: end check errors, cpu clock= 7.37E+00 peak memory=      88 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.37E+00
+       establish matrix -- done, cpu clock= 7.37E+00 peak memory=      88 mb
+       re-order matrix -- done, cpu clock= 7.38E+00 peak memory=      88 mb
+ init: end setup matrix, cpu clock= 7.38E+00 peak memory=      88 mb
+ dcop: begin dcop, cpu clock= 7.38E+00
+ dcop: end dcop, cpu clock= 7.38E+00 peak memory=      88 mb tot_iter=     244
+ output: r_tb3_loop.ma0
+ sweep: ac ac0    begin, #sweeps= 375 cpu clock= 7.38E+00
+ ac: frequency=1.00e+02
+ ac: frequency=5.50e+02
+ ac: frequency=3.02e+03
+ ac: frequency=1.74e+04
+ ac: frequency=9.55e+04
+ ac: frequency=5.50e+05
+ ac: frequency=3.02e+06
+ ac: frequency=1.74e+07
+ ac: frequency=9.55e+07
+ ac: frequency=5.50e+08
+ ac: frequency=3.02e+09
+ sweep: ac ac0    end, cpu clock= 7.39E+00 peak memory=      88 mb
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* tb9: on-resistance of the mos switches versus the signal voltage'
+ ron_s1_max       ron_s3_max       ron_s2_vcm       ron_s1_vcm      
+ ron_s3_vcm       temper           alter#          
+  218.29845608     548.21420983     1.4307822e+03    201.94121923   
+  507.12581417      27.00000000    1               

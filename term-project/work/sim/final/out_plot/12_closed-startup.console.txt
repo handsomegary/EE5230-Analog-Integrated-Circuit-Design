@@ -1,0 +1,7 @@
+.exe -i 12_closed-startup.sp -o ../out_plot/12_closed-startup
+.com -i 12_closed-startup.sp -o ../out_plot/12_closed-startup
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 12_closed-startup.sp -o ../out_plot/12_closed-startup
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

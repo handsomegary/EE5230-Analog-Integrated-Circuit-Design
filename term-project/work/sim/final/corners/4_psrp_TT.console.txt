@@ -1,0 +1,7 @@
+.exe -i 4_psrp_TT.sp -o 4_psrp_TT
+.com -i 4_psrp_TT.sp -o 4_psrp_TT
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 4_psrp_TT.sp -o 4_psrp_TT
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

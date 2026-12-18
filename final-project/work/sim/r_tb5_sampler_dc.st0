@@ -1,0 +1,539 @@
+****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+Input File: tb5_sampler_dc.sp
+lic:
+lic: FLEXlm: SDK_12.9.6
+lic: USER:   <USER>                 HOSTNAME: <HOST>
+lic: HOSTID: <HOSTID>         PID:      9540
+lic: Using FLEXlm license file:
+lic: <LICENSE_FILE>
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12
+lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+lic:
+
+ init: begin read circuit files, cpu clock= 7.58E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+       option runlvl =     6.00
+       option accurate
+       option delmax =    2.000E-11
+       option measdgt =     8.00
+ init: end read circuit files, cpu clock= 7.59E+00 peak memory=      87 mb
+ init: begin check errors, cpu clock= 7.59E+00
+ init: end check errors, cpu clock= 7.59E+00 peak memory=      88 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 7.59E+00
+       establish matrix -- done, cpu clock= 7.59E+00 peak memory=      88 mb
+       re-order matrix -- done, cpu clock= 7.59E+00 peak memory=      88 mb
+ init: end setup matrix, cpu clock= 7.59E+00 peak memory=      88 mb
+ sweep: data            data1            begin, #sweeps =  33
+ data: data=dcin            vdc             =    5.00E-02
+ dcop: begin dcop, cpu clock= 7.59E+00
+ dcop: end dcop, cpu clock= 7.59E+00 peak memory=      88 mb tot_iter=       8
+ sweep: tran tran1    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 7.59E+00
+ tran: time= 5.0001E-07 tot_iter=   50193 conv_iter=   25051 cpu clock= 7.97E+00
+ tran: time= 1.0000E-06 tot_iter=  100374 conv_iter=   50100 cpu clock= 8.34E+00
+ tran: time= 1.5000E-06 tot_iter=  150567 conv_iter=   75154 cpu clock= 8.71E+00
+ tran: time= 2.0000E-06 tot_iter=  200748 conv_iter=  100204 cpu clock= 9.08E+00
+ tran: time= 2.5000E-06 tot_iter=  250943 conv_iter=  125259 cpu clock= 9.45E+00
+ tran: time= 3.0000E-06 tot_iter=  301120 conv_iter=  150307 cpu clock= 9.81E+00
+ tran: time= 3.5000E-06 tot_iter=  351315 conv_iter=  175362 cpu clock= 1.03E+01
+ tran: time= 4.0000E-06 tot_iter=  401496 conv_iter=  200412 cpu clock= 1.08E+01
+ tran: time= 4.5000E-06 tot_iter=  451689 conv_iter=  225466 cpu clock= 1.14E+01
+ tran: time= 5.0000E-06 tot_iter=  501868 conv_iter=  250515 cpu clock= 1.19E+01
+ sweep: tran tran1    end, cpu clock= 1.19E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    1.50E-01
+ dcop: begin dcop, cpu clock= 1.19E+01
+ dcop: end dcop, cpu clock= 1.19E+01 peak memory=      87 mb tot_iter=      16
+ sweep: tran tran2    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.19E+01
+ tran: time= 5.0001E-07 tot_iter=   50195 conv_iter=   25052 cpu clock= 1.22E+01
+ tran: time= 1.0000E-06 tot_iter=  100385 conv_iter=   50104 cpu clock= 1.25E+01
+ tran: time= 1.5000E-06 tot_iter=  150589 conv_iter=   75162 cpu clock= 1.28E+01
+ tran: time= 2.0000E-06 tot_iter=  200789 conv_iter=  100219 cpu clock= 1.33E+01
+ tran: time= 2.5000E-06 tot_iter=  250982 conv_iter=  125275 cpu clock= 1.39E+01
+ tran: time= 3.0000E-06 tot_iter=  301178 conv_iter=  150329 cpu clock= 1.44E+01
+ tran: time= 3.5000E-06 tot_iter=  351390 conv_iter=  175390 cpu clock= 1.49E+01
+ tran: time= 4.0000E-06 tot_iter=  401590 conv_iter=  200447 cpu clock= 1.54E+01
+ tran: time= 4.5000E-06 tot_iter=  451781 conv_iter=  225502 cpu clock= 1.59E+01
+ tran: time= 5.0000E-06 tot_iter=  501979 conv_iter=  250557 cpu clock= 1.65E+01
+ sweep: tran tran2    end, cpu clock= 1.65E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    2.50E-01
+ dcop: begin dcop, cpu clock= 1.65E+01
+ dcop: end dcop, cpu clock= 1.65E+01 peak memory=      87 mb tot_iter=      24
+ sweep: tran tran3    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.65E+01
+ tran: time= 5.0001E-07 tot_iter=   50198 conv_iter=   25053 cpu clock= 1.69E+01
+ tran: time= 1.0000E-06 tot_iter=  100381 conv_iter=   50104 cpu clock= 1.75E+01
+ tran: time= 1.5000E-06 tot_iter=  150578 conv_iter=   75162 cpu clock= 1.80E+01
+ tran: time= 2.0000E-06 tot_iter=  200768 conv_iter=  100216 cpu clock= 1.85E+01
+ tran: time= 2.5000E-06 tot_iter=  250967 conv_iter=  125275 cpu clock= 1.90E+01
+ tran: time= 3.0000E-06 tot_iter=  301153 conv_iter=  150327 cpu clock= 1.94E+01
+ tran: time= 3.5000E-06 tot_iter=  351352 conv_iter=  175386 cpu clock= 2.00E+01
+ tran: time= 4.0000E-06 tot_iter=  401542 conv_iter=  200440 cpu clock= 2.04E+01
+ tran: time= 4.5000E-06 tot_iter=  451739 conv_iter=  225498 cpu clock= 2.09E+01
+ tran: time= 5.0000E-06 tot_iter=  501927 conv_iter=  250551 cpu clock= 2.14E+01
+ sweep: tran tran3    end, cpu clock= 2.14E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    3.50E-01
+ dcop: begin dcop, cpu clock= 2.14E+01
+ dcop: end dcop, cpu clock= 2.14E+01 peak memory=      87 mb tot_iter=      32
+ sweep: tran tran4    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 2.14E+01
+ tran: time= 5.0001E-07 tot_iter=   50195 conv_iter=   25052 cpu clock= 2.19E+01
+ tran: time= 1.0000E-06 tot_iter=  100396 conv_iter=   50109 cpu clock= 2.25E+01
+ tran: time= 1.5000E-06 tot_iter=  150585 conv_iter=   75159 cpu clock= 2.29E+01
+ tran: time= 2.0000E-06 tot_iter=  200795 conv_iter=  100221 cpu clock= 2.33E+01
+ tran: time= 2.5000E-06 tot_iter=  250995 conv_iter=  125280 cpu clock= 2.39E+01
+ tran: time= 3.0000E-06 tot_iter=  301194 conv_iter=  150335 cpu clock= 2.44E+01
+ tran: time= 3.5000E-06 tot_iter=  351395 conv_iter=  175394 cpu clock= 2.49E+01
+ tran: time= 4.0000E-06 tot_iter=  401584 conv_iter=  200447 cpu clock= 2.54E+01
+ tran: time= 4.5000E-06 tot_iter=  451782 conv_iter=  225505 cpu clock= 2.58E+01
+ tran: time= 5.0000E-06 tot_iter=  501978 conv_iter=  250561 cpu clock= 2.64E+01
+ sweep: tran tran4    end, cpu clock= 2.64E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    4.50E-01
+ dcop: begin dcop, cpu clock= 2.64E+01
+ dcop: end dcop, cpu clock= 2.64E+01 peak memory=      87 mb tot_iter=      40
+ sweep: tran tran5    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 2.64E+01
+ tran: time= 5.0001E-07 tot_iter=   50198 conv_iter=   25054 cpu clock= 2.69E+01
+ tran: time= 1.0000E-06 tot_iter=  100395 conv_iter=   50110 cpu clock= 2.74E+01
+ tran: time= 1.5000E-06 tot_iter=  150592 conv_iter=   75167 cpu clock= 2.78E+01
+ tran: time= 2.0000E-06 tot_iter=  200798 conv_iter=  100227 cpu clock= 2.83E+01
+ tran: time= 2.5000E-06 tot_iter=  251003 conv_iter=  125286 cpu clock= 2.89E+01
+ tran: time= 3.0000E-06 tot_iter=  301198 conv_iter=  150341 cpu clock= 2.94E+01
+ tran: time= 3.5000E-06 tot_iter=  351403 conv_iter=  175400 cpu clock= 2.99E+01
+ tran: time= 4.0000E-06 tot_iter=  401602 conv_iter=  200457 cpu clock= 3.03E+01
+ tran: time= 4.5000E-06 tot_iter=  451805 conv_iter=  225515 cpu clock= 3.08E+01
+ tran: time= 5.0000E-06 tot_iter=  502002 conv_iter=  250571 cpu clock= 3.13E+01
+ sweep: tran tran5    end, cpu clock= 3.13E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    5.50E-01
+ dcop: begin dcop, cpu clock= 3.13E+01
+ dcop: end dcop, cpu clock= 3.13E+01 peak memory=      87 mb tot_iter=      48
+ sweep: tran tran6    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 3.13E+01
+ tran: time= 5.0001E-07 tot_iter=   50211 conv_iter=   25059 cpu clock= 3.19E+01
+ tran: time= 1.0000E-06 tot_iter=  100405 conv_iter=   50113 cpu clock= 3.25E+01
+ tran: time= 1.5000E-06 tot_iter=  150598 conv_iter=   75166 cpu clock= 3.30E+01
+ tran: time= 2.0000E-06 tot_iter=  200806 conv_iter=  100227 cpu clock= 3.36E+01
+ tran: time= 2.5000E-06 tot_iter=  251006 conv_iter=  125284 cpu clock= 3.40E+01
+ tran: time= 3.0000E-06 tot_iter=  301196 conv_iter=  150336 cpu clock= 3.45E+01
+ tran: time= 3.5000E-06 tot_iter=  351395 conv_iter=  175393 cpu clock= 3.51E+01
+ tran: time= 4.0000E-06 tot_iter=  401599 conv_iter=  200451 cpu clock= 3.56E+01
+ tran: time= 4.5000E-06 tot_iter=  451797 conv_iter=  225507 cpu clock= 3.61E+01
+ tran: time= 5.0000E-06 tot_iter=  501989 conv_iter=  250560 cpu clock= 3.65E+01
+ sweep: tran tran6    end, cpu clock= 3.65E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    6.50E-01
+ dcop: begin dcop, cpu clock= 3.65E+01
+ dcop: end dcop, cpu clock= 3.65E+01 peak memory=      87 mb tot_iter=      56
+ sweep: tran tran7    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 3.65E+01
+ tran: time= 5.0001E-07 tot_iter=   50196 conv_iter=   25052 cpu clock= 3.71E+01
+ tran: time= 1.0000E-06 tot_iter=  100385 conv_iter=   50105 cpu clock= 3.75E+01
+ tran: time= 1.5000E-06 tot_iter=  150587 conv_iter=   75163 cpu clock= 3.80E+01
+ tran: time= 2.0000E-06 tot_iter=  200773 conv_iter=  100214 cpu clock= 3.84E+01
+ tran: time= 2.5000E-06 tot_iter=  250977 conv_iter=  125273 cpu clock= 3.90E+01
+ tran: time= 3.0000E-06 tot_iter=  301159 conv_iter=  150322 cpu clock= 3.94E+01
+ tran: time= 3.5000E-06 tot_iter=  351363 conv_iter=  175381 cpu clock= 4.00E+01
+ tran: time= 4.0000E-06 tot_iter=  401549 conv_iter=  200432 cpu clock= 4.04E+01
+ tran: time= 4.5000E-06 tot_iter=  451751 conv_iter=  225490 cpu clock= 4.10E+01
+ tran: time= 5.0000E-06 tot_iter=  501935 conv_iter=  250540 cpu clock= 4.14E+01
+ sweep: tran tran7    end, cpu clock= 4.14E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    7.50E-01
+ dcop: begin dcop, cpu clock= 4.14E+01
+ dcop: end dcop, cpu clock= 4.14E+01 peak memory=      87 mb tot_iter=      64
+ sweep: tran tran8    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 4.14E+01
+ tran: time= 5.0000E-07 tot_iter=   50198 conv_iter=   25053 cpu clock= 4.20E+01
+ tran: time= 1.0000E-06 tot_iter=  100407 conv_iter=   50116 cpu clock= 4.24E+01
+ tran: time= 1.5000E-06 tot_iter=  150594 conv_iter=   75166 cpu clock= 4.28E+01
+ tran: time= 2.0000E-06 tot_iter=  200803 conv_iter=  100230 cpu clock= 4.32E+01
+ tran: time= 2.5000E-06 tot_iter=  251010 conv_iter=  125291 cpu clock= 4.37E+01
+ tran: time= 3.0000E-06 tot_iter=  301209 conv_iter=  150350 cpu clock= 4.43E+01
+ tran: time= 3.5000E-06 tot_iter=  351416 conv_iter=  175411 cpu clock= 4.47E+01
+ tran: time= 4.0000E-06 tot_iter=  401619 conv_iter=  200472 cpu clock= 4.51E+01
+ tran: time= 4.5000E-06 tot_iter=  451824 conv_iter=  225532 cpu clock= 4.56E+01
+ tran: time= 5.0000E-06 tot_iter=  502025 conv_iter=  250592 cpu clock= 4.61E+01
+ sweep: tran tran8    end, cpu clock= 4.61E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    8.50E-01
+ dcop: begin dcop, cpu clock= 4.61E+01
+ dcop: end dcop, cpu clock= 4.61E+01 peak memory=      87 mb tot_iter=      73
+ sweep: tran tran9    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 4.61E+01
+ tran: time= 5.0000E-07 tot_iter=   50196 conv_iter=   25053 cpu clock= 4.67E+01
+ tran: time= 1.0000E-06 tot_iter=  100374 conv_iter=   50103 cpu clock= 4.71E+01
+ tran: time= 1.5000E-06 tot_iter=  150575 conv_iter=   75160 cpu clock= 4.75E+01
+ tran: time= 2.0000E-06 tot_iter=  200771 conv_iter=  100218 cpu clock= 4.80E+01
+ tran: time= 2.5000E-06 tot_iter=  250951 conv_iter=  125267 cpu clock= 4.85E+01
+ tran: time= 3.0000E-06 tot_iter=  301126 conv_iter=  150315 cpu clock= 4.90E+01
+ tran: time= 3.5000E-06 tot_iter=  351327 conv_iter=  175372 cpu clock= 4.94E+01
+ tran: time= 4.0000E-06 tot_iter=  401509 conv_iter=  200423 cpu clock= 4.99E+01
+ tran: time= 4.5000E-06 tot_iter=  451708 conv_iter=  225479 cpu clock= 5.03E+01
+ tran: time= 5.0000E-06 tot_iter=  501888 conv_iter=  250529 cpu clock= 5.06E+01
+ sweep: tran tran9    end, cpu clock= 5.06E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    9.50E-01
+ dcop: begin dcop, cpu clock= 5.06E+01
+ dcop: end dcop, cpu clock= 5.06E+01 peak memory=      87 mb tot_iter=      82
+ sweep: tran tran10   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 5.06E+01
+ tran: time= 5.0001E-07 tot_iter=   50192 conv_iter=   25051 cpu clock= 5.12E+01
+ tran: time= 1.0000E-06 tot_iter=  100397 conv_iter=   50112 cpu clock= 5.15E+01
+ tran: time= 1.5000E-06 tot_iter=  150613 conv_iter=   75176 cpu clock= 5.18E+01
+ tran: time= 2.0000E-06 tot_iter=  200804 conv_iter=  100230 cpu clock= 5.22E+01
+ tran: time= 2.5000E-06 tot_iter=  251013 conv_iter=  125291 cpu clock= 5.27E+01
+ tran: time= 3.0000E-06 tot_iter=  301193 conv_iter=  150340 cpu clock= 5.31E+01
+ tran: time= 3.5000E-06 tot_iter=  351405 conv_iter=  175402 cpu clock= 5.36E+01
+ tran: time= 4.0000E-06 tot_iter=  401589 conv_iter=  200453 cpu clock= 5.40E+01
+ tran: time= 4.5000E-06 tot_iter=  451799 conv_iter=  225514 cpu clock= 5.46E+01
+ tran: time= 5.0000E-06 tot_iter=  501981 conv_iter=  250564 cpu clock= 5.50E+01
+ sweep: tran tran10   end, cpu clock= 5.50E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    1.05E+00
+ dcop: begin dcop, cpu clock= 5.50E+01
+ dcop: end dcop, cpu clock= 5.50E+01 peak memory=      87 mb tot_iter=      91
+ sweep: tran tran11   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 5.50E+01
+ tran: time= 5.0001E-07 tot_iter=   50192 conv_iter=   25051 cpu clock= 5.54E+01
+ tran: time= 1.0000E-06 tot_iter=  100384 conv_iter=   50107 cpu clock= 5.59E+01
+ tran: time= 1.5000E-06 tot_iter=  150592 conv_iter=   75167 cpu clock= 5.64E+01
+ tran: time= 2.0000E-06 tot_iter=  200786 conv_iter=  100224 cpu clock= 5.68E+01
+ tran: time= 2.5000E-06 tot_iter=  250996 conv_iter=  125285 cpu clock= 5.72E+01
+ tran: time= 3.0000E-06 tot_iter=  301186 conv_iter=  150340 cpu clock= 5.78E+01
+ tran: time= 3.5000E-06 tot_iter=  351396 conv_iter=  175401 cpu clock= 5.83E+01
+ tran: time= 4.0000E-06 tot_iter=  401590 conv_iter=  200458 cpu clock= 5.88E+01
+ tran: time= 4.5000E-06 tot_iter=  451798 conv_iter=  225518 cpu clock= 5.93E+01
+ tran: time= 5.0000E-06 tot_iter=  501990 conv_iter=  250574 cpu clock= 5.98E+01
+ sweep: tran tran11   end, cpu clock= 5.98E+01 peak memory=      89 mb
+ data: data=dcin            vdc             =    1.15E+00
+ dcop: begin dcop, cpu clock= 5.98E+01
+ dcop: end dcop, cpu clock= 5.98E+01 peak memory=      87 mb tot_iter=     100
+ sweep: tran tran12   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 5.98E+01
+ tran: time= 5.0001E-07 tot_iter=   50195 conv_iter=   25052 cpu clock= 6.03E+01
+ tran: time= 1.0000E-06 tot_iter=  100371 conv_iter=   50100 cpu clock= 6.08E+01
+ tran: time= 1.5000E-06 tot_iter=  150566 conv_iter=   75155 cpu clock= 6.11E+01
+ tran: time= 2.0000E-06 tot_iter=  200760 conv_iter=  100212 cpu clock= 6.14E+01
+ tran: time= 2.5000E-06 tot_iter=  250964 conv_iter=  125270 cpu clock= 6.18E+01
+ tran: time= 3.0000E-06 tot_iter=  301153 conv_iter=  150324 cpu clock= 6.21E+01
+ tran: time= 3.5000E-06 tot_iter=  351367 conv_iter=  175386 cpu clock= 6.25E+01
+ tran: time= 4.0000E-06 tot_iter=  401558 conv_iter=  200442 cpu clock= 6.28E+01
+ tran: time= 4.5000E-06 tot_iter=  451770 conv_iter=  225503 cpu clock= 6.32E+01
+ tran: time= 5.0000E-06 tot_iter=  501959 conv_iter=  250558 cpu clock= 6.36E+01
+ sweep: tran tran12   end, cpu clock= 6.36E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.25E+00
+ dcop: begin dcop, cpu clock= 6.36E+01
+ dcop: end dcop, cpu clock= 6.36E+01 peak memory=      84 mb tot_iter=     109
+ sweep: tran tran13   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 6.36E+01
+ tran: time= 5.0001E-07 tot_iter=   50196 conv_iter=   25052 cpu clock= 6.40E+01
+ tran: time= 1.0000E-06 tot_iter=  100370 conv_iter=   50101 cpu clock= 6.44E+01
+ tran: time= 1.5000E-06 tot_iter=  150581 conv_iter=   75161 cpu clock= 6.48E+01
+ tran: time= 2.0000E-06 tot_iter=  200756 conv_iter=  100211 cpu clock= 6.52E+01
+ tran: time= 2.5000E-06 tot_iter=  250963 conv_iter=  125270 cpu clock= 6.57E+01
+ tran: time= 3.0000E-06 tot_iter=  301154 conv_iter=  150326 cpu clock= 6.60E+01
+ tran: time= 3.5000E-06 tot_iter=  351365 conv_iter=  175386 cpu clock= 6.63E+01
+ tran: time= 4.0000E-06 tot_iter=  401540 conv_iter=  200436 cpu clock= 6.66E+01
+ tran: time= 4.5000E-06 tot_iter=  451745 conv_iter=  225494 cpu clock= 6.70E+01
+ tran: time= 5.0000E-06 tot_iter=  501923 conv_iter=  250543 cpu clock= 6.73E+01
+ sweep: tran tran13   end, cpu clock= 6.73E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.35E+00
+ dcop: begin dcop, cpu clock= 6.73E+01
+ dcop: end dcop, cpu clock= 6.73E+01 peak memory=      84 mb tot_iter=     119
+ sweep: tran tran14   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 6.73E+01
+ tran: time= 5.0001E-07 tot_iter=   50194 conv_iter=   25051 cpu clock= 6.76E+01
+ tran: time= 1.0000E-06 tot_iter=  100379 conv_iter=   50104 cpu clock= 6.79E+01
+ tran: time= 1.5000E-06 tot_iter=  150586 conv_iter=   75161 cpu clock= 6.83E+01
+ tran: time= 2.0000E-06 tot_iter=  200780 conv_iter=  100218 cpu clock= 6.86E+01
+ tran: time= 2.5000E-06 tot_iter=  250995 conv_iter=  125278 cpu clock= 6.91E+01
+ tran: time= 3.0000E-06 tot_iter=  301185 conv_iter=  150333 cpu clock= 6.95E+01
+ tran: time= 3.5000E-06 tot_iter=  351400 conv_iter=  175393 cpu clock= 7.00E+01
+ tran: time= 4.0000E-06 tot_iter=  401594 conv_iter=  200450 cpu clock= 7.05E+01
+ tran: time= 4.5000E-06 tot_iter=  451807 conv_iter=  225509 cpu clock= 7.11E+01
+ tran: time= 5.0000E-06 tot_iter=  501999 conv_iter=  250565 cpu clock= 7.15E+01
+ sweep: tran tran14   end, cpu clock= 7.15E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.45E+00
+ dcop: begin dcop, cpu clock= 7.15E+01
+ dcop: end dcop, cpu clock= 7.15E+01 peak memory=      84 mb tot_iter=     129
+ sweep: tran tran15   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 7.15E+01
+ tran: time= 5.0001E-07 tot_iter=   50198 conv_iter=   25053 cpu clock= 7.19E+01
+ tran: time= 1.0000E-06 tot_iter=  100388 conv_iter=   50108 cpu clock= 7.24E+01
+ tran: time= 1.5000E-06 tot_iter=  150593 conv_iter=   75166 cpu clock= 7.29E+01
+ tran: time= 2.0000E-06 tot_iter=  200796 conv_iter=  100225 cpu clock= 7.35E+01
+ tran: time= 2.5000E-06 tot_iter=  251000 conv_iter=  125284 cpu clock= 7.40E+01
+ tran: time= 3.0000E-06 tot_iter=  301171 conv_iter=  150332 cpu clock= 7.45E+01
+ tran: time= 3.5000E-06 tot_iter=  351371 conv_iter=  175388 cpu clock= 7.50E+01
+ tran: time= 4.0000E-06 tot_iter=  401572 conv_iter=  200447 cpu clock= 7.55E+01
+ tran: time= 4.5000E-06 tot_iter=  451772 conv_iter=  225503 cpu clock= 7.60E+01
+ tran: time= 5.0000E-06 tot_iter=  501954 conv_iter=  250555 cpu clock= 7.64E+01
+ sweep: tran tran15   end, cpu clock= 7.64E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.55E+00
+ dcop: begin dcop, cpu clock= 7.64E+01
+ dcop: end dcop, cpu clock= 7.64E+01 peak memory=      84 mb tot_iter=     139
+ sweep: tran tran16   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 7.64E+01
+ tran: time= 5.0001E-07 tot_iter=   50196 conv_iter=   25052 cpu clock= 7.68E+01
+ tran: time= 1.0000E-06 tot_iter=  100385 conv_iter=   50106 cpu clock= 7.74E+01
+ tran: time= 1.5000E-06 tot_iter=  150575 conv_iter=   75159 cpu clock= 7.78E+01
+ tran: time= 2.0000E-06 tot_iter=  200781 conv_iter=  100221 cpu clock= 7.82E+01
+ tran: time= 2.5000E-06 tot_iter=  251001 conv_iter=  125287 cpu clock= 7.88E+01
+ tran: time= 3.0000E-06 tot_iter=  301197 conv_iter=  150346 cpu clock= 7.92E+01
+ tran: time= 3.5000E-06 tot_iter=  351407 conv_iter=  175408 cpu clock= 7.96E+01
+ tran: time= 4.0000E-06 tot_iter=  401606 conv_iter=  200466 cpu clock= 8.00E+01
+ tran: time= 4.5000E-06 tot_iter=  451794 conv_iter=  225520 cpu clock= 8.05E+01
+ tran: time= 5.0000E-06 tot_iter=  501990 conv_iter=  250577 cpu clock= 8.10E+01
+ sweep: tran tran16   end, cpu clock= 8.10E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.65E+00
+ dcop: begin dcop, cpu clock= 8.10E+01
+ dcop: end dcop, cpu clock= 8.10E+01 peak memory=      84 mb tot_iter=     149
+ sweep: tran tran17   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 8.10E+01
+ tran: time= 5.0001E-07 tot_iter=   50194 conv_iter=   25053 cpu clock= 8.15E+01
+ tran: time= 1.0000E-06 tot_iter=  100397 conv_iter=   50113 cpu clock= 8.20E+01
+ tran: time= 1.5000E-06 tot_iter=  150594 conv_iter=   75169 cpu clock= 8.25E+01
+ tran: time= 2.0000E-06 tot_iter=  200797 conv_iter=  100228 cpu clock= 8.30E+01
+ tran: time= 2.5000E-06 tot_iter=  250996 conv_iter=  125285 cpu clock= 8.34E+01
+ tran: time= 3.0000E-06 tot_iter=  301195 conv_iter=  150342 cpu clock= 8.38E+01
+ tran: time= 3.5000E-06 tot_iter=  351394 conv_iter=  175399 cpu clock= 8.43E+01
+ tran: time= 4.0000E-06 tot_iter=  401597 conv_iter=  200458 cpu clock= 8.48E+01
+ tran: time= 4.5000E-06 tot_iter=  451794 conv_iter=  225514 cpu clock= 8.51E+01
+ tran: time= 5.0000E-06 tot_iter=  501995 conv_iter=  250572 cpu clock= 8.55E+01
+ sweep: tran tran17   end, cpu clock= 8.55E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.75E+00
+ dcop: begin dcop, cpu clock= 8.55E+01
+ dcop: end dcop, cpu clock= 8.55E+01 peak memory=      84 mb tot_iter=     159
+ sweep: tran tran18   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 8.55E+01
+ tran: time= 5.0001E-07 tot_iter=   50192 conv_iter=   25052 cpu clock= 8.61E+01
+ tran: time= 1.0000E-06 tot_iter=  100401 conv_iter=   50114 cpu clock= 8.66E+01
+ tran: time= 1.5000E-06 tot_iter=  150616 conv_iter=   75178 cpu clock= 8.71E+01
+ tran: time= 2.0000E-06 tot_iter=  200832 conv_iter=  100243 cpu clock= 8.76E+01
+ tran: time= 2.5000E-06 tot_iter=  251058 conv_iter=  125310 cpu clock= 8.80E+01
+ tran: time= 3.0000E-06 tot_iter=  301270 conv_iter=  150373 cpu clock= 8.85E+01
+ tran: time= 3.5000E-06 tot_iter=  351496 conv_iter=  175440 cpu clock= 8.90E+01
+ tran: time= 4.0000E-06 tot_iter=  401712 conv_iter=  200505 cpu clock= 8.95E+01
+ tran: time= 4.5000E-06 tot_iter=  451936 conv_iter=  225571 cpu clock= 9.00E+01
+ tran: time= 5.0000E-06 tot_iter=  502150 conv_iter=  250635 cpu clock= 9.04E+01
+ sweep: tran tran18   end, cpu clock= 9.04E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.85E+00
+ dcop: begin dcop, cpu clock= 9.04E+01
+ dcop: end dcop, cpu clock= 9.04E+01 peak memory=      84 mb tot_iter=     170
+ sweep: tran tran19   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 9.04E+01
+ tran: time= 5.0001E-07 tot_iter=   50207 conv_iter=   25057 cpu clock= 9.08E+01
+ tran: time= 1.0000E-06 tot_iter=  100404 conv_iter=   50116 cpu clock= 9.13E+01
+ tran: time= 1.5000E-06 tot_iter=  150610 conv_iter=   75175 cpu clock= 9.18E+01
+ tran: time= 2.0000E-06 tot_iter=  200818 conv_iter=  100237 cpu clock= 9.23E+01
+ tran: time= 2.5000E-06 tot_iter=  251039 conv_iter=  125303 cpu clock= 9.29E+01
+ tran: time= 3.0000E-06 tot_iter=  301248 conv_iter=  150365 cpu clock= 9.34E+01
+ tran: time= 3.5000E-06 tot_iter=  351468 conv_iter=  175431 cpu clock= 9.40E+01
+ tran: time= 4.0000E-06 tot_iter=  401678 conv_iter=  200495 cpu clock= 9.45E+01
+ tran: time= 4.5000E-06 tot_iter=  451896 conv_iter=  225560 cpu clock= 9.50E+01
+ tran: time= 5.0000E-06 tot_iter=  502104 conv_iter=  250623 cpu clock= 9.55E+01
+ sweep: tran tran19   end, cpu clock= 9.55E+01 peak memory=      86 mb
+ data: data=dcin            vdc             =    1.95E+00
+ dcop: begin dcop, cpu clock= 9.55E+01
+ dcop: end dcop, cpu clock= 9.55E+01 peak memory=      84 mb tot_iter=     181
+ sweep: tran tran20   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 9.55E+01
+ tran: time= 5.0001E-07 tot_iter=   50193 conv_iter=   25052 cpu clock= 9.61E+01
+ tran: time= 1.0000E-06 tot_iter=  100386 conv_iter=   50110 cpu clock= 9.66E+01
+ tran: time= 1.5000E-06 tot_iter=  150595 conv_iter=   75172 cpu clock= 9.70E+01
+ tran: time= 2.0000E-06 tot_iter=  200802 conv_iter=  100234 cpu clock= 9.76E+01
+ tran: time= 2.5000E-06 tot_iter=  251023 conv_iter=  125301 cpu clock= 9.81E+01
+ tran: time= 3.0000E-06 tot_iter=  301211 conv_iter=  150356 cpu clock= 9.87E+01
+ tran: time= 3.5000E-06 tot_iter=  351430 conv_iter=  175421 cpu clock= 9.92E+01
+ tran: time= 4.0000E-06 tot_iter=  401644 conv_iter=  200485 cpu clock= 9.96E+01
+ tran: time= 4.5000E-06 tot_iter=  451866 conv_iter=  225550 cpu clock= 1.00E+02
+ tran: time= 5.0000E-06 tot_iter=  502059 conv_iter=  250608 cpu clock= 1.01E+02
+ sweep: tran tran20   end, cpu clock= 1.01E+02 peak memory=      86 mb
+ data: data=dcin            vdc             =    2.05E+00
+ dcop: begin dcop, cpu clock= 1.01E+02
+ dcop: end dcop, cpu clock= 1.01E+02 peak memory=      84 mb tot_iter=     192
+ sweep: tran tran21   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.01E+02
+ tran: time= 5.0001E-07 tot_iter=   50193 conv_iter=   25052 cpu clock= 1.01E+02
+ tran: time= 1.0000E-06 tot_iter=  100412 conv_iter=   50120 cpu clock= 1.02E+02
+ tran: time= 1.5000E-06 tot_iter=  150633 conv_iter=   75186 cpu clock= 1.02E+02
+ tran: time= 2.0000E-06 tot_iter=  200828 conv_iter=  100244 cpu clock= 1.03E+02
+ tran: time= 2.5000E-06 tot_iter=  251049 conv_iter=  125311 cpu clock= 1.03E+02
+ tran: time= 3.0000E-06 tot_iter=  301266 conv_iter=  150377 cpu clock= 1.04E+02
+ tran: time= 3.5000E-06 tot_iter=  351486 conv_iter=  175444 cpu clock= 1.04E+02
+ tran: time= 4.0000E-06 tot_iter=  401707 conv_iter=  200512 cpu clock= 1.05E+02
+ tran: time= 4.5000E-06 tot_iter=  451925 conv_iter=  225578 cpu clock= 1.05E+02
+ tran: time= 5.0000E-06 tot_iter=  502144 conv_iter=  250645 cpu clock= 1.06E+02
+ sweep: tran tran21   end, cpu clock= 1.06E+02 peak memory=      86 mb
+ data: data=dcin            vdc             =    2.15E+00
+ dcop: begin dcop, cpu clock= 1.06E+02
+ dcop: end dcop, cpu clock= 1.06E+02 peak memory=      84 mb tot_iter=     203
+ sweep: tran tran22   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.06E+02
+ tran: time= 5.0001E-07 tot_iter=   50206 conv_iter=   25058 cpu clock= 1.06E+02
+ tran: time= 1.0000E-06 tot_iter=  100424 conv_iter=   50124 cpu clock= 1.07E+02
+ tran: time= 1.5000E-06 tot_iter=  150656 conv_iter=   75193 cpu clock= 1.07E+02
+ tran: time= 2.0000E-06 tot_iter=  200850 conv_iter=  100249 cpu clock= 1.08E+02
+ tran: time= 2.5000E-06 tot_iter=  251077 conv_iter=  125317 cpu clock= 1.08E+02
+ tran: time= 3.0000E-06 tot_iter=  301265 conv_iter=  150370 cpu clock= 1.09E+02
+ tran: time= 3.5000E-06 tot_iter=  351486 conv_iter=  175436 cpu clock= 1.09E+02
+ tran: time= 4.0000E-06 tot_iter=  401698 conv_iter=  200501 cpu clock= 1.10E+02
+ tran: time= 4.5000E-06 tot_iter=  451928 conv_iter=  225568 cpu clock= 1.10E+02
+ tran: time= 5.0000E-06 tot_iter=  502119 conv_iter=  250623 cpu clock= 1.11E+02
+ sweep: tran tran22   end, cpu clock= 1.11E+02 peak memory=      86 mb
+ data: data=dcin            vdc             =    2.25E+00
+ dcop: begin dcop, cpu clock= 1.11E+02
+ dcop: end dcop, cpu clock= 1.11E+02 peak memory=      84 mb tot_iter=     215
+ sweep: tran tran23   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.11E+02
+ tran: time= 5.0001E-07 tot_iter=   50193 conv_iter=   25052 cpu clock= 1.11E+02
+ tran: time= 1.0000E-06 tot_iter=  100397 conv_iter=   50111 cpu clock= 1.12E+02
+ tran: time= 1.5000E-06 tot_iter=  150617 conv_iter=   75177 cpu clock= 1.12E+02
+ tran: time= 2.0000E-06 tot_iter=  200828 conv_iter=  100240 cpu clock= 1.13E+02
+ tran: time= 2.5000E-06 tot_iter=  251050 conv_iter=  125307 cpu clock= 1.13E+02
+ tran: time= 3.0000E-06 tot_iter=  301257 conv_iter=  150368 cpu clock= 1.14E+02
+ tran: time= 3.5000E-06 tot_iter=  351477 conv_iter=  175435 cpu clock= 1.14E+02
+ tran: time= 4.0000E-06 tot_iter=  401688 conv_iter=  200498 cpu clock= 1.15E+02
+ tran: time= 4.5000E-06 tot_iter=  451906 conv_iter=  225564 cpu clock= 1.15E+02
+ tran: time= 5.0000E-06 tot_iter=  502115 conv_iter=  250626 cpu clock= 1.16E+02
+ sweep: tran tran23   end, cpu clock= 1.16E+02 peak memory=      86 mb
+ data: data=dcin            vdc             =    2.35E+00
+ dcop: begin dcop, cpu clock= 1.16E+02
+ dcop: end dcop, cpu clock= 1.16E+02 peak memory=      84 mb tot_iter=     227
+ sweep: tran tran24   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.16E+02
+ tran: time= 5.0001E-07 tot_iter=   50198 conv_iter=   25053 cpu clock= 1.16E+02
+ tran: time= 1.0000E-06 tot_iter=  100409 conv_iter=   50116 cpu clock= 1.17E+02
+ tran: time= 1.5000E-06 tot_iter=  150624 conv_iter=   75177 cpu clock= 1.17E+02
+ tran: time= 2.0000E-06 tot_iter=  200834 conv_iter=  100240 cpu clock= 1.18E+02
+ tran: time= 2.5000E-06 tot_iter=  251071 conv_iter=  125312 cpu clock= 1.18E+02
+ tran: time= 3.0000E-06 tot_iter=  301277 conv_iter=  150369 cpu clock= 1.19E+02
+ tran: time= 3.5000E-06 tot_iter=  351504 conv_iter=  175435 cpu clock= 1.20E+02
+ tran: time= 4.0000E-06 tot_iter=  401712 conv_iter=  200494 cpu clock= 1.20E+02
+ tran: time= 4.5000E-06 tot_iter=  451929 conv_iter=  225559 cpu clock= 1.20E+02
+ tran: time= 5.0000E-06 tot_iter=  502123 conv_iter=  250614 cpu clock= 1.21E+02
+ sweep: tran tran24   end, cpu clock= 1.21E+02 peak memory=      86 mb
+ data: data=dcin            vdc             =    2.45E+00
+ dcop: begin dcop, cpu clock= 1.21E+02
+ dcop: end dcop, cpu clock= 1.21E+02 peak memory=      84 mb tot_iter=     239
+ sweep: tran tran25   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.21E+02
+ tran: time= 5.0001E-07 tot_iter=   50207 conv_iter=   25057 cpu clock= 1.21E+02
+ tran: time= 1.0000E-06 tot_iter=  100407 conv_iter=   50112 cpu clock= 1.22E+02
+ tran: time= 1.5000E-06 tot_iter=  150622 conv_iter=   75176 cpu clock= 1.22E+02
+ tran: time= 2.0000E-06 tot_iter=  200842 conv_iter=  100239 cpu clock= 1.23E+02
+ tran: time= 2.5000E-06 tot_iter=  251065 conv_iter=  125307 cpu clock= 1.23E+02
+ tran: time= 3.0000E-06 tot_iter=  301263 conv_iter=  150360 cpu clock= 1.24E+02
+ tran: time= 3.5000E-06 tot_iter=  351485 conv_iter=  175426 cpu clock= 1.24E+02
+ tran: time= 4.0000E-06 tot_iter=  401688 conv_iter=  200483 cpu clock= 1.25E+02
+ tran: time= 4.5000E-06 tot_iter=  451893 conv_iter=  225542 cpu clock= 1.25E+02
+ tran: time= 5.0000E-06 tot_iter=  502109 conv_iter=  250604 cpu clock= 1.26E+02
+ sweep: tran tran25   end, cpu clock= 1.26E+02 peak memory=      86 mb
+ data: data=dcin            vdc             =    2.55E+00
+ dcop: begin dcop, cpu clock= 1.26E+02
+ dcop: end dcop, cpu clock= 1.26E+02 peak memory=      84 mb tot_iter=     251
+ sweep: tran tran26   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.26E+02
+ tran: time= 5.0001E-07 tot_iter=   50211 conv_iter=   25059 cpu clock= 1.26E+02
+ tran: time= 1.0000E-06 tot_iter=  100427 conv_iter=   50123 cpu clock= 1.27E+02
+ tran: time= 1.5000E-06 tot_iter=  150654 conv_iter=   75190 cpu clock= 1.27E+02
+ tran: time= 2.0000E-06 tot_iter=  200876 conv_iter=  100256 cpu clock= 1.28E+02
+ tran: time= 2.5000E-06 tot_iter=  251103 conv_iter=  125323 cpu clock= 1.28E+02
+ tran: time= 3.0000E-06 tot_iter=  301299 conv_iter=  150377 cpu clock= 1.29E+02
+ tran: time= 3.5000E-06 tot_iter=  351528 conv_iter=  175446 cpu clock= 1.29E+02
+ tran: time= 4.0000E-06 tot_iter=  401750 conv_iter=  200511 cpu clock= 1.30E+02
+ tran: time= 4.5000E-06 tot_iter=  451975 conv_iter=  225578 cpu clock= 1.30E+02
+ tran: time= 5.0000E-06 tot_iter=  502192 conv_iter=  250642 cpu clock= 1.31E+02
+ sweep: tran tran26   end, cpu clock= 1.31E+02 peak memory=      85 mb
+ data: data=dcin            vdc             =    2.65E+00
+ dcop: begin dcop, cpu clock= 1.31E+02
+ dcop: end dcop, cpu clock= 1.31E+02 peak memory=      83 mb tot_iter=     264
+ sweep: tran tran27   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.31E+02
+ tran: time= 5.0001E-07 tot_iter=   50208 conv_iter=   25057 cpu clock= 1.31E+02
+ tran: time= 1.0000E-06 tot_iter=  100413 conv_iter=   50115 cpu clock= 1.32E+02
+ tran: time= 1.5000E-06 tot_iter=  150619 conv_iter=   75174 cpu clock= 1.32E+02
+ tran: time= 2.0000E-06 tot_iter=  200810 conv_iter=  100227 cpu clock= 1.33E+02
+ tran: time= 2.5000E-06 tot_iter=  251031 conv_iter=  125291 cpu clock= 1.33E+02
+ tran: time= 3.0000E-06 tot_iter=  301236 conv_iter=  150349 cpu clock= 1.34E+02
+ tran: time= 3.5000E-06 tot_iter=  351452 conv_iter=  175412 cpu clock= 1.34E+02
+ tran: time= 4.0000E-06 tot_iter=  401637 conv_iter=  200463 cpu clock= 1.34E+02
+ tran: time= 4.5000E-06 tot_iter=  451870 conv_iter=  225534 cpu clock= 1.35E+02
+ tran: time= 5.0000E-06 tot_iter=  502072 conv_iter=  250591 cpu clock= 1.35E+02
+ sweep: tran tran27   end, cpu clock= 1.35E+02 peak memory=      81 mb
+ data: data=dcin            vdc             =    2.75E+00
+ dcop: begin dcop, cpu clock= 1.35E+02
+ dcop: end dcop, cpu clock= 1.35E+02 peak memory=      79 mb tot_iter=     278
+ sweep: tran tran28   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.35E+02
+ tran: time= 5.0000E-07 tot_iter=   50208 conv_iter=   25058 cpu clock= 1.36E+02
+ tran: time= 1.0000E-06 tot_iter=  100423 conv_iter=   50121 cpu clock= 1.36E+02
+ tran: time= 1.5000E-06 tot_iter=  150618 conv_iter=   75174 cpu clock= 1.37E+02
+ tran: time= 2.0000E-06 tot_iter=  200840 conv_iter=  100239 cpu clock= 1.37E+02
+ tran: time= 2.5000E-06 tot_iter=  251073 conv_iter=  125308 cpu clock= 1.38E+02
+ tran: time= 3.0000E-06 tot_iter=  301274 conv_iter=  150365 cpu clock= 1.38E+02
+ tran: time= 3.5000E-06 tot_iter=  351492 conv_iter=  175429 cpu clock= 1.39E+02
+ tran: time= 4.0000E-06 tot_iter=  401712 conv_iter=  200493 cpu clock= 1.40E+02
+ tran: time= 4.5000E-06 tot_iter=  451925 conv_iter=  225557 cpu clock= 1.40E+02
+ tran: time= 5.0000E-06 tot_iter=  502139 conv_iter=  250619 cpu clock= 1.41E+02
+ sweep: tran tran28   end, cpu clock= 1.41E+02 peak memory=      81 mb
+ data: data=dcin            vdc             =    2.85E+00
+ dcop: begin dcop, cpu clock= 1.41E+02
+ dcop: end dcop, cpu clock= 1.41E+02 peak memory=      79 mb tot_iter=     293
+ sweep: tran tran29   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.41E+02
+ tran: time= 5.0001E-07 tot_iter=   50211 conv_iter=   25058 cpu clock= 1.41E+02
+ tran: time= 1.0000E-06 tot_iter=  100411 conv_iter=   50114 cpu clock= 1.41E+02
+ tran: time= 1.5000E-06 tot_iter=  150630 conv_iter=   75180 cpu clock= 1.42E+02
+ tran: time= 2.0000E-06 tot_iter=  200835 conv_iter=  100238 cpu clock= 1.43E+02
+ tran: time= 2.5000E-06 tot_iter=  251059 conv_iter=  125306 cpu clock= 1.43E+02
+ tran: time= 3.0000E-06 tot_iter=  301254 conv_iter=  150360 cpu clock= 1.44E+02
+ tran: time= 3.5000E-06 tot_iter=  351474 conv_iter=  175425 cpu clock= 1.44E+02
+ tran: time= 4.0000E-06 tot_iter=  401678 conv_iter=  200482 cpu clock= 1.45E+02
+ tran: time= 4.5000E-06 tot_iter=  451889 conv_iter=  225542 cpu clock= 1.45E+02
+ tran: time= 5.0000E-06 tot_iter=  502092 conv_iter=  250599 cpu clock= 1.46E+02
+ sweep: tran tran29   end, cpu clock= 1.46E+02 peak memory=      81 mb
+ data: data=dcin            vdc             =    2.95E+00
+ dcop: begin dcop, cpu clock= 1.46E+02
+ dcop: end dcop, cpu clock= 1.46E+02 peak memory=      79 mb tot_iter=     309
+ sweep: tran tran30   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.46E+02
+ tran: time= 5.0001E-07 tot_iter=   50197 conv_iter=   25053 cpu clock= 1.46E+02
+ tran: time= 1.0000E-06 tot_iter=  100406 conv_iter=   50113 cpu clock= 1.47E+02
+ tran: time= 1.5000E-06 tot_iter=  150618 conv_iter=   75177 cpu clock= 1.47E+02
+ tran: time= 2.0000E-06 tot_iter=  200834 conv_iter=  100239 cpu clock= 1.48E+02
+ tran: time= 2.5000E-06 tot_iter=  251046 conv_iter=  125299 cpu clock= 1.48E+02
+ tran: time= 3.0000E-06 tot_iter=  301237 conv_iter=  150351 cpu clock= 1.49E+02
+ tran: time= 3.5000E-06 tot_iter=  351453 conv_iter=  175417 cpu clock= 1.49E+02
+ tran: time= 4.0000E-06 tot_iter=  401664 conv_iter=  200478 cpu clock= 1.50E+02
+ tran: time= 4.5000E-06 tot_iter=  451890 conv_iter=  225546 cpu clock= 1.50E+02
+ tran: time= 5.0000E-06 tot_iter=  502093 conv_iter=  250604 cpu clock= 1.51E+02
+ sweep: tran tran30   end, cpu clock= 1.51E+02 peak memory=      81 mb
+ data: data=dcin            vdc             =    3.05E+00
+ dcop: begin dcop, cpu clock= 1.51E+02
+ dcop: end dcop, cpu clock= 1.51E+02 peak memory=      79 mb tot_iter=     325
+ sweep: tran tran31   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.51E+02
+ tran: time= 5.0001E-07 tot_iter=   50209 conv_iter=   25057 cpu clock= 1.51E+02
+ tran: time= 1.0000E-06 tot_iter=  100404 conv_iter=   50111 cpu clock= 1.52E+02
+ tran: time= 1.5000E-06 tot_iter=  150607 conv_iter=   75169 cpu clock= 1.52E+02
+ tran: time= 2.0000E-06 tot_iter=  200817 conv_iter=  100229 cpu clock= 1.53E+02
+ tran: time= 2.5000E-06 tot_iter=  251035 conv_iter=  125294 cpu clock= 1.53E+02
+ tran: time= 3.0000E-06 tot_iter=  301221 conv_iter=  150345 cpu clock= 1.54E+02
+ tran: time= 3.5000E-06 tot_iter=  351434 conv_iter=  175409 cpu clock= 1.54E+02
+ tran: time= 4.0000E-06 tot_iter=  401638 conv_iter=  200466 cpu clock= 1.55E+02
+ tran: time= 4.5000E-06 tot_iter=  451854 conv_iter=  225530 cpu clock= 1.55E+02
+ tran: time= 5.0000E-06 tot_iter=  502056 conv_iter=  250586 cpu clock= 1.56E+02
+ sweep: tran tran31   end, cpu clock= 1.56E+02 peak memory=      81 mb
+ data: data=dcin            vdc             =    3.15E+00
+ dcop: begin dcop, cpu clock= 1.56E+02
+ dcop: end dcop, cpu clock= 1.56E+02 peak memory=      79 mb tot_iter=     342
+ sweep: tran tran32   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.56E+02
+ tran: time= 5.0001E-07 tot_iter=   50201 conv_iter=   25053 cpu clock= 1.56E+02
+ tran: time= 1.0000E-06 tot_iter=  100384 conv_iter=   50101 cpu clock= 1.57E+02
+ tran: time= 1.5000E-06 tot_iter=  150602 conv_iter=   75165 cpu clock= 1.57E+02
+ tran: time= 2.0000E-06 tot_iter=  200784 conv_iter=  100213 cpu clock= 1.58E+02
+ tran: time= 2.5000E-06 tot_iter=  251004 conv_iter=  125278 cpu clock= 1.58E+02
+ tran: time= 3.0000E-06 tot_iter=  301182 conv_iter=  150324 cpu clock= 1.59E+02
+ tran: time= 3.5000E-06 tot_iter=  351402 conv_iter=  175389 cpu clock= 1.59E+02
+ tran: time= 4.0000E-06 tot_iter=  401585 conv_iter=  200437 cpu clock= 1.60E+02
+ tran: time= 4.5000E-06 tot_iter=  451803 conv_iter=  225501 cpu clock= 1.60E+02
+ tran: time= 5.0000E-06 tot_iter=  502001 conv_iter=  250554 cpu clock= 1.61E+02
+ sweep: tran tran32   end, cpu clock= 1.61E+02 peak memory=      81 mb
+ data: data=dcin            vdc             =    3.25E+00
+ dcop: begin dcop, cpu clock= 1.61E+02
+ dcop: end dcop, cpu clock= 1.61E+02 peak memory=      79 mb tot_iter=     359
+ sweep: tran tran33   begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 1.61E+02
+ tran: time= 5.0001E-07 tot_iter=   50209 conv_iter=   25056 cpu clock= 1.61E+02
+ tran: time= 1.0000E-06 tot_iter=  100395 conv_iter=   50104 cpu clock= 1.62E+02
+ tran: time= 1.5000E-06 tot_iter=  150599 conv_iter=   75162 cpu clock= 1.62E+02
+ tran: time= 2.0000E-06 tot_iter=  200808 conv_iter=  100220 cpu clock= 1.63E+02
+ tran: time= 2.5000E-06 tot_iter=  251013 conv_iter=  125280 cpu clock= 1.63E+02
+ tran: time= 3.0000E-06 tot_iter=  301213 conv_iter=  150335 cpu clock= 1.64E+02
+ tran: time= 3.5000E-06 tot_iter=  351412 conv_iter=  175388 cpu clock= 1.64E+02
+ tran: time= 4.0000E-06 tot_iter=  401621 conv_iter=  200446 cpu clock= 1.65E+02
+ tran: time= 4.5000E-06 tot_iter=  451829 conv_iter=  225506 cpu clock= 1.65E+02
+ tran: time= 5.0000E-06 tot_iter=  502036 conv_iter=  250563 cpu clock= 1.66E+02
+ sweep: tran tran33   end, cpu clock= 1.66E+02 peak memory=      81 mb
+ sweep: data            data            1 end
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

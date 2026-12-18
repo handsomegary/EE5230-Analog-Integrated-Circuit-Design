@@ -1,0 +1,6 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='S-2021.09 win64' PARAM_COUNT=0
+.TITLE '* tb1: op amp open-loop ac response (dc gain, gbw, phase margin) and operating point'
+ a0_db            gbw              ph_gbw           pm              
+ f3db             temper           alter#          
+   90.5145         3.467e+07       -101.9533          78.0467       
+  1.096e+03         27.0000        1               

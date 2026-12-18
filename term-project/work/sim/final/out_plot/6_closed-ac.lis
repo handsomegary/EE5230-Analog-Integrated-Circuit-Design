@@ -1,0 +1,606 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: 6_closed-ac.sp                                                    
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 6_closed-ac.sp -o ../out_plot/6_closed-ac
+  Start time: Sun Dec 13 08:54:24 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      31928 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * 6_closed-ac.sp : closed-loop (gain = 1) frequency response
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xop.                            my_op              1.00 
+ ***************************************************************************
+ ***        model parameters  model name:   0:n_18.1           model type:nmos   ***
+ ***************************************************************************
+
+   *** general parameters ***
+    deriv=   0.           
+
+   ***  level 49  model parameters  ***
+
+       hspver=    2006.03               level=         49         
+      version=        3.2            paramchk=          0         
+       apwarn=          1                lite=          0         
+       vgslim=          0             binUnit=          1         
+       capMod=          2               xpart=          1         
+       mobMod=          1              nqsMod=          0         
+       stiMod=          0                 elm=          5         
+     sfvtflag=          0                 tox=    4.2e-09 meter   
+           xj=    1.6e-07 meter       binflag=          0         
+         lmin=    1.8e-07 meter          lmax=      5e-05 meter   
+         wmin=    2.5e-07 meter          wmax=     0.0001 meter   
+         lref=          0 meter          wref=          0 meter   
+         lint=  1.587e-08 meter          wint=  1.022e-08 meter   
+        lmult=          1               wmult=          1         
+           ll= -1.062e-15                 lln=          1         
+           lw=  2.996e-15                 lwn=          1         
+          lwl=          0                  wl=          0         
+          wln=          1                  ww=  7.262e-16         
+          wwn=          1                 wwl=          0         
+          dwg= -3.396e-09 m/V             dwb=  1.346e-09 m/V^1/2 
+           xl=  -1.05e-08                  xw=          0         
+           a0=       1.93                 ags=     0.5072 V^-1    
+           b0=  1.486e-06 meter            b1=  9.064e-06 meter   
+         keta=    0.01752 V^-1           voff=    -0.1088 V       
+        ngate=      1e+23 cm^-3           vbx=          0 V       
+          vbm=         -3 V                xt=   1.55e-07 meter   
+         vth0=     0.3075 V               nch= 3.7446e+17 cm^-3   
+         nsub=      6e+16 cm^-3           nlx=  4.279e-07 meter   
+       gamma1=          0 V^-1/2       gamma2=          0 V^-1/2  
+           k1=     0.4578 V^1/2            k2=   -0.02638         
+           k3=     -10.88                 k3b=     0.2379 V^-1    
+           w0= -8.813e-08 meter          dvt0=     0.4042         
+         dvt1=     0.3237                dvt2=    -0.8602 V^-1    
+        dvt0w=      0.383 meter^-1      dvt1w=     600000 meter^-1
+        dvt2w=     -0.025 V^-1           dsub=   0.001592         
+         eta0=   0.001004                etab=  -0.001459 V^-1    
+           u0=      324.1 cm^2/V/sec         ua= -9.201e-10 m/V     
+           ub=  1.907e-18 (m/V)^2          uc=  4.355e-11 V^-1    
+         vsat=      72580 m/sec            a1=          0 v^-1    
+           a2=          1               delta=       0.01 V       
+         rdsw=      4.905 ohm-um         prwg=          0 V^-1    
+         prwb=          0 V^-1/2           wr=          1         
+         pclm=      1.091             pdiblc1=   0.003061         
+      pdiblc2=      1e-06             pdiblcb=          0 V^-1    
+       pscbe1=  4.866e+08 V/m          pscbe2=    2.8e-07 V/m     
+        drout=   0.001592                pvag=    -0.2958         
+      nfactor=      1.038                cdsc=   0.002275 f/m^2   
+        cdscb=  0.0008241 f/V/m^2       cdscd=    -0.0005 f/V/m^2 
+          cit=  -0.001511 f/m^2        alpha0=          0 m/V     
+        beta0=         30 V               dlc=      4e-08 meter   
+          dwc=          0 meter           clc=      1e-07 meter   
+          cle=        0.6                cgso=   2.35e-10 f/m     
+         cgdo=   2.35e-10 f/m            cgbo=          0 f/m     
+         cgsl=          0 f/m            cgdl=          0 f/m     
+       ckappa=        0.6                  cf=  1.533e-10 f/m     
+         acde=          1 m/V            moin=         15 V^1/2   
+         toxm=    4.2e-09 m            dtoxcv=          0 m       
+          vfb (not used)                alpha1=          0 1/V     
+         ijth=          0 A              noff=          1         
+       voffcv=          0                 tcj=          0 1/K     
+        tcjsw=          0 1/K          tcjswg=          0 1/K     
+          tpb=          0 V/K           tpbsw=          0 V/K     
+       tpbswg=          0 V/K             llc=  -6.64e-15         
+          lwc=          0                lwlc=          0         
+          wlc=          0                 wwc=          0         
+         wwlc=          0                tnom=     298.15 K       
+          kt1=    -0.2255 V              kt1l= -4.275e-09         
+          kt2=   -0.02527                 ute=     -1.186         
+          ua1=  2.253e-09 m/V             ub1= -2.673e-18 (m/V)^2 
+          uc1= -3.832e-11 m/V^2            at=      14490 m/s     
+          prt=     -10.18         
+          using Berkeley noise model       noiMod=          1         
+         noia=      1e+20                noib=      50000         
+         noic=   -1.4e-12                  em=    4.2e+07         
+           ef=          1                  af=          1         
+           kf=          0              gdsnoi=-1.23457e-29         
+          using Hspice diodes            using ACM 
+          acm=         3                 hdif=   2.6e-07 meter    
+         ldif=     8e-08 meter             js=     1e-06 amp/m^2  
+          jsw=     7e-11 amp/m            xti=         3          
+            n=         1                   cj=   0.00103 f/m^2    
+           mj=     0.443                   pb=     0.823 V        
+         cjsw=  1.34e-10 f/m             mjsw=      0.33          
+          php=      0.88 V               pbsw (not used)           
+       cjgate=     5e-10 f/m            cjswg (not used)           
+        mjswg (not used)                 pbswg (not used)           
+          la0=    -0.4667                lags=     0.3028         
+        lketa=   -0.01942               lvoff=  -0.004208         
+        lvth0=     -0.001                lnlx= -2.854e-08         
+        leta0=   0.001574            lpdiblc2=  -0.004752         
+          wa0=   -0.04731                wags=   0.004242         
+        wvoff= -0.0004078               wvth0=    0.06027         
+          wu0=       0.54                 wua=  -1.88e-11         
+        wvsat=       5066                wute=    0.06373         
+          wat=       7067                 pa0=   -0.02649         
+        pvoff= -0.0003788                 pw0=    1.3e-09         
+          pub=    3.8e-20         
+ ***************************************************************************
+ ***        model parameters  model name:   0:p_18.1           model type:pmos   ***
+ ***************************************************************************
+
+   *** general parameters ***
+    deriv=   0.           
+
+   ***  level 49  model parameters  ***
+
+       hspver=    2006.03               level=         49         
+      version=        3.2            paramchk=          0         
+       apwarn=          1                lite=          0         
+       vgslim=          0             binUnit=          1         
+       capMod=          2               xpart=          1         
+       mobMod=          3              nqsMod=          0         
+       stiMod=          0                 elm=          5         
+     sfvtflag=          0                 tox=    4.2e-09 meter   
+           xj=      1e-07 meter       binflag=          0         
+         lmin=    1.8e-07 meter          lmax=      5e-05 meter   
+         wmin=    2.5e-07 meter          wmax=     0.0001 meter   
+         lref=          0 meter          wref=          0 meter   
+         lint= -1.041e-08 meter          wint= -1.525e-07 meter   
+        lmult=          1               wmult=          1         
+           ll=  6.635e-15                 lln=          1         
+           lw= -2.873e-16                 lwn=          1         
+          lwl=          0                  wl=          0         
+          wln=          1                  ww=  1.236e-14         
+          wwn=          1                 wwl=          0         
+          dwg= -1.251e-07 m/V             dwb= -1.039e-07 m/V^1/2 
+           xl=     -2e-09                  xw=          0         
+           a0=       1.35                 ags=     0.3818 V^-1    
+           b0= -3.088e-07 meter            b1=          0 meter   
+         keta=    0.01044 V^-1           voff=    -0.1073 V       
+        ngate=      1e+23 cm^-3           vbx=          0 V       
+          vbm=         -3 V                xt=   1.55e-07 meter   
+         vth0=    -0.4555 V               nch=  6.231e+17 cm^-3   
+         nsub=      6e+16 cm^-3           nlx=   2.53e-07 meter   
+       gamma1=          0 V^-1/2       gamma2=          0 V^-1/2  
+           k1=     0.5704 V^1/2            k2=   0.006973         
+           k3=     -2.833                 k3b=      1.326 V^-1    
+           w0= -1.943e-07 meter          dvt0=     0.4885         
+         dvt1=    0.07578                dvt2=     0.1187 V^-1    
+        dvt0w=    -0.1261 meter^-1      dvt1w=      24790 meter^-1
+        dvt2w=     0.6915 V^-1           dsub=     1.9191         
+         eta0=      1.071                etab=    -0.9291 V^-1    
+           u0=      124.5 cm^2/V/sec         ua=   1.54e-09 m/V     
+           ub=  2.646e-19 (m/V)^2          uc=   -0.09587 V^-1    
+         vsat=      53400 m/sec            a1=          0 v^-1    
+           a2=          1               delta=       0.01 V       
+         rdsw=      792.1 ohm-um         prwg=          0 V^-1    
+         prwb=          0 V^-1/2           wr=          1         
+         pclm=      2.653             pdiblc1=          0         
+      pdiblc2=      5e-06             pdiblcb=          0 V^-1    
+       pscbe1=  4.866e+08 V/m          pscbe2=    2.8e-07 V/m     
+        drout=      1.457                pvag=      1.262         
+      nfactor=      1.535                cdsc=  0.0007578 f/m^2   
+        cdscb=     0.0001 f/V/m^2       cdscd= -2.883e-05 f/V/m^2 
+          cit=  -0.001067 f/m^2        alpha0=          0 m/V     
+        beta0=         30 V               dlc=   7.01e-08 meter   
+          dwc=          0 meter           clc=      1e-07 meter   
+          cle=        0.6                cgso=  2.054e-10 f/m     
+         cgdo=  2.054e-10 f/m            cgbo=          0 f/m     
+         cgsl=          0 f/m            cgdl=          0 f/m     
+       ckappa=        0.6                  cf=  1.533e-10 f/m     
+         acde=          1 m/V            moin=         15 V^1/2   
+         toxm=    4.2e-09 m            dtoxcv=          0 m       
+          vfb (not used)                alpha1=          0 1/V     
+         ijth=          0 A              noff=          1         
+       voffcv=          0                 tcj=          0 1/K     
+        tcjsw=          0 1/K          tcjswg=          0 1/K     
+          tpb=          0 V/K           tpbsw=          0 V/K     
+       tpbswg=          0 V/K             llc=  -1.31e-14         
+          lwc=          0                lwlc=          0         
+          wlc=          0                 wwc=          0         
+         wwlc=          0                tnom=     298.15 K       
+          kt1=    -0.2294 V              kt1l= -8.204e-09         
+          kt2=  -0.009487                 ute=    -0.4484         
+          ua1=  4.571e-09 m/V             ub1= -6.026e-18 (m/V)^2 
+          uc1=    -0.0985 m/V^2            at=      12030 m/s     
+          prt=          0         
+          using Berkeley noise model       noiMod=          1         
+         noia=      1e+20                noib=      50000         
+         noic=   -1.4e-12                  em=    4.2e+07         
+           ef=          1                  af=          1         
+           kf=          0              gdsnoi=-1.23457e-29         
+          using Hspice diodes            using ACM 
+          acm=         3                 hdif=   2.6e-07 meter    
+         ldif=     8e-08 meter             js=     3e-06 amp/m^2  
+          jsw=  4.22e-11 amp/m            xti=         3          
+            n=         1                   cj=   0.00124 f/m^2    
+           mj=     0.395                   pb=     0.762 V        
+         cjsw=  1.74e-10 f/m             mjsw=     0.324          
+          php=     0.665 V               pbsw (not used)           
+       cjgate=  1.74e-10 f/m            cjswg (not used)           
+        mjswg (not used)                 pbswg (not used)           
+          la0=     -0.281                lags=    0.04454         
+        lketa=     -0.012               lvoff= -0.0009871         
+        lvth0=     0.0044                lnlx= -1.584e-08         
+          lua= -8.253e-11            lpdiblc2=   0.003012         
+          wa0=   -0.04807                wags=   -0.04277         
+        wvoff=  -0.009816               wvth0=    -0.0148         
+          wua=   2.63e-09               wvsat=     -14200         
+        wrdsw=      10.07                wute=    -0.2682         
+          wat=      -6405                wprt=      226.6         
+          pa0=    0.08661                pags=   -0.04076         
+        pvoff= -9.833e-05               pvth0=     0.0032         
+          pua=  5.855e-11               pvsat=       -434         
+ 
+
+  
+      
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000000  
+  Opening plot unit= 79
+ file=..\out_plot\6_closed-ac.pa0
+
+ **info** dc convergence successful at Newton-Raphson method 
+ ******  
+ * 6_closed-ac.sp : closed-loop (gain = 1) frequency response
+
+ ****** operating point information tnom=  25.000 temp=  25.000 ******
+ ****** operating point status is all       simulation time is   0.000000e+00
+    node    =voltage         node    =voltage         node    =voltage
+
+ +0:test1   = 3.500000e-01 0:test2   = 3.500000e-01 0:vdd     = 5.000000e-01
+ +0:vinn    = 3.600710e-01 0:vinp    = 3.600710e-01 0:vocm    = 2.500000e-01
+ +0:von     = 2.500314e-01 0:vop     = 2.500314e-01 0:vss     = 0.000000e+00
+ +1:c2n     = 1.939028e-01 1:c2p     = 1.939028e-01 1:cmfb    = 2.039141e-01
+ +1:d2n     = 1.364147e-01 1:d2p     = 1.364147e-01 1:e2      = 2.039237e-01
+ +1:ea      = 1.007460e-01 1:eb      = 1.007286e-01 1:nb      = 3.021317e-01
+ +1:nw      = 9.850601e-02 1:o1n     = 3.581053e-01 1:o1p     = 3.581053e-01
+ +1:o2n     = 1.939028e-01 1:o2p     = 1.939028e-01 1:pb      = 1.828733e-01
+ +1:r       = 3.872147e-01 1:s       = 3.872438e-01 1:ta      = 7.959080e-02
+ +1:tb      = 7.959080e-02
+
+
+ **** voltage sources
+
+ subckt                                                          
+ element     0:vdd         0:vocm        0:vss         0:vt1     
+  volts    5.000000e-01  2.500000e-01  0.000000e+00  3.500000e-01
+  current -1.235762e-04  9.147647e-07  7.164808e-05  5.035514e-07
+  power    6.178811e-05 -2.286912e-07  0.000000e+00 -1.762430e-07
+
+ subckt                
+ element     0:vt2     
+  volts    3.500000e-01
+  current  5.035514e-07
+  power   -1.762430e-07
+
+     total voltage source power dissipation=  6.120693e-05    watts
+
+
+
+ **** resistors
+
+ subckt                                                          
+ element     0:rtest1      0:rtest2      0:rtest3      0:rtest4  
+  r value  2.000000e+04  2.000000e+04  2.000000e+04  2.000000e+04
+  v drop  -1.007103e-02 -1.007103e-02  1.100397e-01  1.100397e-01
+  current -5.035514e-07 -5.035514e-07  5.501984e-06  5.501984e-06
+  power    5.071281e-09  5.071281e-09  6.054365e-07  6.054365e-07
+
+ subckt                                                          
+ element     0:ra          0:rb          0:rload1      0:rload2  
+  r value  2.330000e+04  2.330000e+04  1.000000e+04  1.000000e+04
+  v drop  -1.399290e-01 -1.399290e-01  2.500314e-01  2.500314e-01
+  current -6.005535e-06 -6.005535e-06  2.500314e-05  2.500314e-05
+  power    8.403484e-07  8.403484e-07  6.251568e-06  6.251568e-06
+
+ subckt   xop           xop           xop           xop          
+ element     1:rb          1:rw1         1:rw2         1:rd      
+  r value  2.000000e+05  4.300000e+05  7.000000e+04  8.000000e+03
+  v drop   1.978683e-01  4.014940e-01  9.850601e-02  9.206635e-12
+  current  9.893413e-07  9.337069e-07  1.407229e-06  1.150829e-15
+  power    1.957593e-07  3.748777e-07  1.386205e-07  1.059527e-26
+
+ subckt   xop           xop           xop           xop          
+ element     1:rzp         1:rzn         1:rs1         1:rs2     
+  r value  3.000000e+04  3.000000e+04  3.000000e+05  3.000000e+05
+  v drop   0.000000e+00  0.000000e+00 -1.372124e-01 -1.372124e-01
+  current  0.000000e+00  0.000000e+00 -4.573748e-07 -4.573748e-07
+  power    0.000000e+00  0.000000e+00  6.275750e-08  6.275750e-08
+
+ subckt   xop           xop          
+ element     1:rr          1:rea     
+  r value  1.500000e+05  1.800000e+05
+  v drop  -1.372147e-01  1.737814e-05
+  current -9.147647e-07  9.654521e-11
+  power    1.255192e-07  1.677776e-15
+
+
+
+ **** mosfets
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:mb1         1:mb2         1:mb3         1:mt1     
+ model       0:n_18.1      0:n_18.1      0:p_18.1      0:n_18.1  
+ region   Subth         Subth         Subth         Subth        
+  id       9.893407e-07  9.630579e-07 -9.630581e-07  3.704435e-06
+  ibs     -1.526086e-22 -1.485544e-22 -8.840478e-09 -5.573959e-22
+  ibd     -4.481216e-16 -2.712376e-16 -3.708363e-14 -4.606073e-16
+  vgs      3.021317e-01  3.021317e-01 -3.171267e-01  3.021317e-01
+  vds      3.021317e-01  1.828733e-01 -3.171267e-01  7.959080e-02
+  vbs      0.000000e+00  0.000000e+00 -4.014940e-01  0.000000e+00
+  vth      3.497677e-01  3.503540e-01 -4.050722e-01  3.503695e-01
+  vdsat    4.674138e-02  4.662256e-02 -4.726744e-02  4.677648e-02
+  vod     -4.763592e-02 -4.822226e-02  8.794552e-02 -4.823780e-02
+  beta     3.025265e-03  3.025485e-03  5.233298e-03  1.210584e-02
+  gam eff  5.074459e-01  5.074459e-01  5.594877e-01  5.074459e-01
+  gm       2.466846e-05  2.404810e-05  2.148393e-05  9.180482e-05
+  gds      2.059420e-07  2.521304e-07  1.620680e-07  5.487204e-06
+  gmb      5.219701e-06  5.100992e-06  4.379795e-06  1.953899e-05
+  cdtot    2.875130e-14  2.972373e-14  4.480425e-14  1.251728e-13
+  cgtot    1.085236e-13  1.081175e-13  5.917524e-14  4.342666e-13
+  cstot    6.912702e-14  6.837454e-14  5.795361e-14  2.721874e-13
+  cbtot    1.105675e-13  1.114593e-13  8.694893e-14  4.491416e-13
+  cgs      4.176787e-14  4.124978e-14  3.398024e-14  1.660745e-13
+  cgd      7.642657e-15  7.679011e-15  1.148261e-14  3.194089e-14
+
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:mt2         1:m1          1:m2          1:m3      
+ model       0:n_18.1      0:n_18.1      0:n_18.1      0:p_18.1  
+ region   Subth         Subth         Subth         Subth        
+  id       3.704435e-06  3.704434e-06  3.704434e-06 -3.745618e-06
+  ibs     -5.573959e-22 -1.145726e-15 -1.145726e-15 -5.679153e-08
+  ibd     -4.606073e-16 -5.154996e-15 -5.154996e-15 -2.268198e-10
+  vgs      3.021317e-01  2.804802e-01  2.804802e-01 -2.960859e-01
+  vds      7.959080e-02  2.785145e-01  2.785145e-01 -1.418947e-01
+  vbs      0.000000e+00 -7.959080e-02 -7.959080e-02 -4.014940e-01
+  vth      3.503695e-01  3.660470e-01  3.660470e-01 -4.050682e-01
+  vdsat    4.677648e-02  4.165711e-02  4.165711e-02 -4.515748e-02
+  vod     -4.823780e-02 -8.556678e-02 -8.556678e-02  1.089823e-01
+  beta     1.210584e-02  3.033642e-02  3.033642e-02  3.409324e-02
+  gam eff  5.074459e-01  5.096291e-01  5.096291e-01  5.594877e-01
+  gm       9.180482e-05  1.012898e-04  1.012898e-04  8.515701e-05
+  gds      5.487204e-06  8.707433e-07  8.707433e-07  1.294405e-06
+  gmb      1.953899e-05  2.062584e-05  2.062584e-05  1.754486e-05
+  cdtot    1.251728e-13  2.828162e-13  2.828162e-13  3.093759e-13
+  cgtot    4.342666e-13  8.673991e-13  8.673991e-13  3.729735e-13
+  cstot    2.721874e-13  4.053073e-13  4.053073e-13  3.553554e-13
+  cbtot    4.491416e-13  1.071190e-12  1.071190e-12  5.829150e-13
+  cgs      1.660745e-13  1.686940e-13  1.686940e-13  2.051618e-13
+  cgd      3.194089e-14  7.730986e-14  7.730986e-14  7.470807e-14
+
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:m4          1:mx1         1:mx2         1:m21p    
+ model       0:p_18.1      0:n_18.1      0:n_18.1      0:n_18.1  
+ region   Subth         Saturation    Saturation    Subth        
+  id      -3.745618e-06  4.095364e-08  4.095364e-08  3.330226e-06
+  ibs     -5.679153e-08 -1.841003e-23 -1.841003e-23 -5.136967e-22
+  ibd     -2.268198e-10 -3.869684e-17 -3.869684e-17 -2.023297e-16
+  vgs     -2.960859e-01  3.581053e-01  3.581053e-01  3.581053e-01
+  vds     -1.418947e-01  3.581053e-01  3.581053e-01  1.364147e-01
+  vbs     -4.014940e-01  0.000000e+00  0.000000e+00  0.000000e+00
+  vth     -4.050682e-01  3.508763e-01  3.508763e-01  3.878809e-01
+  vdsat   -4.515748e-02  6.138775e-02  6.138775e-02  5.391830e-02
+  vod      1.089823e-01  7.228996e-03  7.228996e-03 -2.977564e-02
+  beta     3.409324e-02  3.627208e-05  3.627208e-05  6.206132e-03
+  gam eff  5.594877e-01  5.074459e-01  5.074459e-01  5.074459e-01
+  gm       8.515701e-05  8.788854e-07  8.788854e-07  7.827120e-05
+  gds      1.294405e-06  4.938857e-09  4.938857e-09  1.741184e-06
+  gmb      1.754486e-05  1.815790e-07  1.815790e-07  1.654756e-05
+  cdtot    3.093759e-13  8.355096e-16  8.355096e-16  3.021528e-14
+  cgtot    3.729735e-13  9.101590e-15  9.101590e-15  6.977634e-14
+  cstot    3.553554e-13  8.324267e-15  8.324267e-15  6.219778e-14
+  cbtot    5.829150e-13  4.776106e-15  4.776106e-15  7.757020e-14
+  cgs      2.051618e-13  6.832678e-15  6.832678e-15  3.600126e-14
+  cgd      7.470807e-14  1.776970e-16  1.776970e-16  7.681895e-15
+
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:m22p        1:m24p        1:m23p        1:m21n    
+ model       0:p_18.1      0:p_18.1      0:n_18.1      0:n_18.1  
+ region   Subth         Subth         Subth         Subth        
+  id      -3.330226e-06 -3.299201e-06  3.299201e-06  3.330226e-06
+  ibs     -1.125204e-08 -1.125204e-08 -4.897411e-22 -5.136967e-22
+  ibd     -6.200733e-15 -7.349322e-14 -1.190082e-15 -2.023297e-16
+  vgs     -3.635853e-01 -3.635853e-01  3.021317e-01  3.581053e-01
+  vds     -3.635853e-01 -3.060972e-01  1.939028e-01  1.364147e-01
+  vbs     -4.014940e-01 -4.014940e-01  0.000000e+00  0.000000e+00
+  vth     -4.052217e-01 -4.052217e-01  3.291221e-01  3.878809e-01
+  vdsat   -5.538011e-02 -5.537976e-02  5.035162e-02  5.391830e-02
+  vod      4.163640e-02  4.163640e-02 -2.699042e-02 -2.977564e-02
+  beta     6.507829e-03  6.507830e-03  6.423607e-03  6.206132e-03
+  gam eff  5.594877e-01  5.594877e-01  5.074459e-01  5.074459e-01
+  gm       7.049337e-05  6.984137e-05  7.872218e-05  7.827120e-05
+  gds      5.191255e-07  5.633266e-07  5.935159e-07  1.741184e-06
+  gmb      1.406779e-05  1.393514e-05  1.660148e-05  1.654756e-05
+  cdtot    5.521318e-14  5.639457e-14  1.282890e-13  3.021528e-14
+  cgtot    8.503237e-14  8.504767e-14  1.081041e-12  6.977634e-14
+  cstot    9.007947e-14  9.007155e-14  7.415820e-13  6.219778e-14
+  cbtot    1.082174e-13  1.093884e-13  7.761464e-13  7.757020e-14
+  cgs      5.640358e-14  5.641720e-14  5.781663e-13  3.600126e-14
+  cgd      1.435881e-14  1.436364e-14  3.261557e-14  7.681895e-15
+
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:m22n        1:m24n        1:m23n        1:m31p    
+ model       0:p_18.1      0:p_18.1      0:n_18.1      0:p_18.1  
+ region   Subth         Subth         Subth         Subth        
+  id      -3.330226e-06 -3.299201e-06  3.299201e-06 -4.188106e-05
+  ibs     -1.125204e-08 -1.125204e-08 -4.897411e-22 -1.301887e-07
+  ibd     -6.200733e-15 -7.349322e-14 -1.190082e-15 -7.725382e-12
+  vgs     -3.635853e-01 -3.635853e-01  3.021317e-01 -3.060972e-01
+  vds     -3.635853e-01 -3.060972e-01  1.939028e-01 -2.499686e-01
+  vbs     -4.014940e-01 -4.014940e-01  0.000000e+00 -4.014940e-01
+  vth     -4.052217e-01 -4.052217e-01  3.291221e-01 -4.214218e-01
+  vdsat   -5.538011e-02 -5.537976e-02  5.035162e-02 -5.855904e-02
+  vod      4.163640e-02  4.163640e-02 -2.699042e-02  1.153246e-01
+  beta     6.507829e-03  6.507830e-03  6.423607e-03  2.681698e-01
+  gam eff  5.594877e-01  5.594877e-01  5.074459e-01  5.594877e-01
+  gm       7.049337e-05  6.984137e-05  7.872218e-05  8.954508e-04
+  gds      5.191255e-07  5.633266e-07  5.935159e-07  2.341374e-05
+  gmb      1.406779e-05  1.393514e-05  1.660148e-05  1.880764e-04
+  cdtot    5.521318e-14  5.639457e-14  1.282890e-13  6.865956e-13
+  cgtot    8.503237e-14  8.504767e-14  1.081041e-12  5.839121e-13
+  cstot    9.007947e-14  9.007155e-14  7.415820e-13  7.821411e-13
+  cbtot    1.082174e-13  1.093884e-13  7.761464e-13  1.195739e-12
+  cgs      5.640358e-14  5.641720e-14  5.781663e-13  3.117846e-13
+  cgd      1.435881e-14  1.436364e-14  3.261557e-14  1.721894e-13
+
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:m32p        1:m31n        1:m32n        1:ml1     
+ model       0:n_18.1      0:p_18.1      0:n_18.1      0:p_18.1  
+ region   Subth         Subth         Subth         Subth        
+  id       2.283727e-05 -4.188106e-05  2.283727e-05 -9.148595e-07
+  ibs     -3.456212e-21 -1.301887e-07 -3.456212e-21 -8.840479e-09
+  ibd     -2.364993e-15 -7.725382e-12 -2.364993e-15 -1.097597e-10
+  vgs      3.581053e-01 -3.060972e-01  3.581053e-01 -3.171267e-01
+  vds      2.500314e-01 -2.499686e-01  2.500314e-01 -1.127562e-01
+  vbs      0.000000e+00 -4.014940e-01  0.000000e+00 -4.014940e-01
+  vth      3.866380e-01 -4.214218e-01  3.866380e-01 -4.050722e-01
+  vdsat    5.440267e-02 -5.855904e-02  5.440267e-02 -4.726799e-02
+  vod     -2.853275e-02  1.153246e-01 -2.853275e-02  8.794552e-02
+  beta     4.034339e-02  2.681698e-01  4.034339e-02  5.233297e-03
+  gam eff  5.074459e-01  5.594877e-01  5.074459e-01  5.594877e-01
+  gm       5.359970e-04  8.954508e-04  5.359970e-04  2.037401e-05
+  gds      6.915786e-06  2.341374e-05  6.915786e-06  5.159309e-07
+  gmb      1.130369e-04  1.880764e-04  1.130369e-04  4.151158e-06
+  cdtot    1.890866e-13  6.865956e-13  1.890866e-13  4.822338e-14
+  cgtot    4.575261e-13  5.839121e-13  4.575261e-13  5.924433e-14
+  cstot    4.115435e-13  7.821411e-13  4.115435e-13  5.792582e-14
+  cbtot    4.976381e-13  1.195739e-12  4.976381e-13  9.027312e-14
+  cgs      2.392938e-13  3.117846e-13  2.392938e-13  3.402400e-14
+  cgd      4.944424e-14  1.721894e-13  4.944424e-14  1.152285e-14
+
+
+
+ subckt   xop           xop           xop           xop          
+ element     1:ml2         1:me0a        1:me0b        1:me1     
+ model       0:p_18.1      0:n_18.1      0:n_18.1      0:n_18.1  
+ region   Subth         Subth         Subth         Subth        
+  id      -9.148745e-07  9.321357e-07  9.321238e-07  9.322325e-07
+  ibs     -8.840479e-09 -1.437846e-22 -1.437827e-22 -4.620293e-16
+  ibd     -1.096356e-10 -1.494263e-16 -1.494005e-16 -9.351662e-16
+  vgs     -3.171267e-01  3.021317e-01  3.021317e-01  2.864978e-01
+  vds     -1.127853e-01  1.007460e-01  1.007286e-01  1.031681e-01
+  vbs     -4.014940e-01  0.000000e+00  0.000000e+00 -1.007460e-01
+  vth     -4.050722e-01  3.507578e-01  3.507579e-01  4.084494e-01
+  vdsat   -4.726799e-02  4.654137e-02  4.654135e-02  4.144010e-02
+  vod      8.794552e-02 -4.862604e-02 -4.862612e-02 -1.219516e-01
+  beta     5.233297e-03  3.025636e-03  3.025636e-03  1.990889e-02
+  gam eff  5.594877e-01  5.074459e-01  5.074459e-01  5.101941e-01
+  gm       2.037437e-05  2.322803e-05  2.322768e-05  2.752741e-05
+  gds      5.156214e-07  6.872137e-07  6.875228e-07  7.544774e-07
+  gmb      4.151232e-06  4.937346e-06  4.937277e-06  5.571781e-06
+  cdtot    4.822284e-14  3.080242e-14  3.080277e-14  9.398273e-14
+  cgtot    5.924429e-14  1.080627e-13  1.080627e-13  1.513079e-13
+  cstot    5.792583e-14  6.775004e-14  6.774988e-14  1.007929e-13
+  cbtot    9.027264e-14  1.121934e-13  1.121936e-13  2.395501e-13
+  cgs      3.402398e-14  4.103547e-14  4.103545e-14  2.859824e-14
+  cgd      1.152282e-14  7.835911e-15  7.835993e-15  2.484605e-14
+
+
+
+ subckt   xop           xop           xop          
+ element     1:me2         1:me3         1:me4     
+ model       0:n_18.1      0:p_18.1      0:p_18.1  
+ region   Subth         Subth         Subth        
+  id       9.320274e-07 -9.322327e-07 -9.320277e-07
+  ibs     -4.619496e-16 -1.366214e-08 -1.366214e-08
+  ibd     -9.352102e-16 -1.328164e-13 -1.328669e-13
+  vgs      2.864861e-01 -2.960859e-01 -2.960763e-01
+  vds      1.031951e-01 -2.960859e-01 -2.960763e-01
+  vbs     -1.007286e-01 -4.014940e-01 -4.014940e-01
+  vth      4.084457e-01 -4.050678e-01 -4.050678e-01
+  vdsat    4.143963e-02 -4.515955e-02 -4.515877e-02
+  vod     -1.219596e-01  1.089819e-01  1.089915e-01
+  beta     1.990888e-02  8.194669e-03  8.194671e-03
+  gam eff  5.101937e-01  5.594877e-01  5.594877e-01
+  gm       2.752189e-05  2.120572e-05  2.120124e-05
+  gds      7.539270e-07  1.626020e-07  1.625688e-07
+  gmb      5.570731e-06  4.371281e-06  4.370380e-06
+  cdtot    9.398245e-14  7.042899e-14  7.042924e-14
+  cgtot    1.513082e-13  8.961766e-14  8.961671e-14
+  cstot    1.007922e-13  8.544589e-14  8.544412e-14
+  cbtot    2.395515e-13  1.362359e-13  1.362362e-13
+  cgs      2.859715e-14  4.928876e-14  4.928744e-14
+  cgd      2.484604e-14  1.793961e-14  1.793961e-14
+
+
+
+ ******
+ * 6_closed-ac.sp : closed-loop (gain = 1) frequency response
+
+ ****** ac analysis tnom=  25.000 temp=  25.000 ******
+ dcgain_in_db=-1.155275e-03
+ dcgain= 9.998670e-01
+ peak_in_db=-1.155275e-03    at= 1.000000e+00
+             from= 1.000000e+00    to= 1.000000e+09
+ bw_3db= 2.679484e+06
+
+          ***** job concluded
+ ******  
+ * 6_closed-ac.sp : closed-loop (gain = 1) frequency response
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      91 # elements   =      60
+  # resistors   =      18 # capacitors =       6 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       5
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      31 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1          28
+  ac analysis        0.04         901         901
+  readin             0.02
+  errchk             0.01
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         88.51 megabytes
+           total cpu time            0.07 seconds
+           total elapsed time        8.53 seconds
+           job started at     08:54:24 12/13/2026
+           job ended   at     08:54:33 12/13/2026
+           job total runtime         8.53 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        8.44(s)

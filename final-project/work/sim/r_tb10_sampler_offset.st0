@@ -1,0 +1,56 @@
+****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+Input File: tb10_sampler_offset.sp
+lic:
+lic: FLEXlm: SDK_12.9.6
+lic: USER:   <USER>                 HOSTNAME: <HOST>
+lic: HOSTID: <HOSTID>         PID:      22216
+lic: Using FLEXlm license file:
+lic: <LICENSE_FILE>
+lic: Checkout 1 hspice
+lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12
+lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+lic:
+
+ init: begin read circuit files, cpu clock= 8.15E+00
+       option search = C:/synopsys/Hspice_S-2021.09/parts/behave/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/AD/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/XILINX/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/TI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/SIGNET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PCI/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/LIN_TECH/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/PET/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/DI0/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/COMLINE/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BURR_BRM/
+       option search = C:/synopsys/Hspice_S-2021.09/parts/BJT/
+       option post =     0.00
+       option nomod
+       option runlvl =     6.00
+       option accurate
+       option delmax =    2.000E-11
+       option measdgt =     8.00
+ init: end read circuit files, cpu clock= 8.16E+00 peak memory=      87 mb
+ init: begin check errors, cpu clock= 8.16E+00
+ init: end check errors, cpu clock= 8.16E+00 peak memory=      88 mb
+ init: begin setup matrix, pivot=     0 cpu clock= 8.16E+00
+       establish matrix -- done, cpu clock= 8.16E+00 peak memory=      88 mb
+       re-order matrix -- done, cpu clock= 8.16E+00 peak memory=      88 mb
+ init: end setup matrix, cpu clock= 8.16E+00 peak memory=      88 mb
+ dcop: begin dcop, cpu clock= 8.16E+00
+ dcop: end dcop, cpu clock= 8.17E+00 peak memory=      88 mb tot_iter=      11
+ sweep: tran tran0    begin, stop_t=  5.00E-06 #sweeps=**** cpu clock= 8.17E+00
+ tran: time= 5.0001E-07 tot_iter=   50196 conv_iter=   25051 cpu clock= 9.60E+00
+ tran: time= 1.0000E-06 tot_iter=  100395 conv_iter=   50108 cpu clock= 1.06E+01
+ tran: time= 1.5000E-06 tot_iter=  150614 conv_iter=   75172 cpu clock= 1.16E+01
+ tran: time= 2.0000E-06 tot_iter=  200817 conv_iter=  100230 cpu clock= 1.25E+01
+ tran: time= 2.5000E-06 tot_iter=  251038 conv_iter=  125295 cpu clock= 1.35E+01
+ tran: time= 3.0000E-06 tot_iter=  301237 conv_iter=  150351 cpu clock= 1.45E+01
+ tran: time= 3.5000E-06 tot_iter=  351458 conv_iter=  175416 cpu clock= 1.55E+01
+ tran: time= 4.0000E-06 tot_iter=  401661 conv_iter=  200474 cpu clock= 1.64E+01
+ tran: time= 4.5000E-06 tot_iter=  451880 conv_iter=  225538 cpu clock= 1.73E+01
+ tran: time= 5.0000E-06 tot_iter=  502081 conv_iter=  250595 cpu clock= 1.83E+01
+ sweep: tran tran0    end, cpu clock= 1.83E+01 peak memory=      87 mb
+>info:         ***** hspice job concluded
+ lic: Release hspice token(s)

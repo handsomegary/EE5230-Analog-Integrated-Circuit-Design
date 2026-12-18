@@ -1,0 +1,7 @@
+.exe -i 3_cmr_FF.sp -o 3_cmr_FF
+.com -i 3_cmr_FF.sp -o 3_cmr_FF
+C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i 3_cmr_FF.sp -o 3_cmr_FF
+
+>info:         ***** hspice job concluded                                       
+
+>info:         ***** hspice job concluded

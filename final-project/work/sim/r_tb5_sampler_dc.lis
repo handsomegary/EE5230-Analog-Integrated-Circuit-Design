@@ -1,0 +1,559 @@
+ ****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: tb5_sampler_dc.sp                                                 
+  Command line options: C:\synopsys\Hspice_S-2021.09\WIN64\hspice.com -i tb5_sampler_dc.sp -o r_tb5_sampler_dc
+  Start time: Sun Dec 13 09:52:58 2026
+  lic:  
+  lic: FLEXlm: SDK_12.9.6 
+  lic: USER:   <USER>                 HOSTNAME: <HOST> 
+  lic: HOSTID: <HOSTID>         PID:      9540 
+  lic: Using FLEXlm license file: 
+  lic: <LICENSE_FILE> 
+  lic: Checkout 1 hspice 
+  lic: License/Maintenance for hspice will expire on 30-dec-2030/2030.12 
+  lic: 1(in_use)/99(total) FLOATING license(s) on SERVER <LICENSE_FILE>
+ 
+  lic:   
+
+ **info** IF-.ELSE condition won’t be re-calculated for each data/parameter sweep. If .data/sweep parameter assignments are used in .if condition, please use .alter as a workaround.
+
+1****** PrimeSim HSPICE -- S-2021.09 win64 (Aug 25 2021 7230000) ******
+ ******  
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xs.                             sampler            1.00 
+        2 xs.xck.                         clkgen             1.00 
+        3 xs.xsc.                         sc_core            1.00 
+        4 xs.xck.xi1.                     inv                1.00 
+        5 xs.xck.xi2.                     inv                1.00 
+        6 xs.xck.xi3.                     inv                1.00 
+        7 xs.xck.xi4.                     inv                1.00 
+        8 xs.xck.xi5.                     inv                1.00 
+        9 xs.xck.xi6.                     inv                1.00 
+       10 xs.xsc.xop.                     opamp              1.00 
+  **info** (tb5_sampler_dc.sp:12) DC voltage reset to initial transient source value in source 0:vck. new dc=0.0000D+00
+ 
+
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 6         bypass  = 2.0000    
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     1 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=  53.59452155m
+ vx_hold=   1.65363282 
+ vx_samp=   1.65000517 
+ err=   3.59452155m
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     2 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 150.33862988m
+ vx_hold=   1.65044314 
+ vx_samp=   1.65000521 
+ err= 338.62988047u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     3 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 250.00618684m
+ vx_hold=   1.65011702 
+ vx_samp=   1.65000518 
+ err=   6.18683997u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     4 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 349.95967671m
+ vx_hold=   1.65007258 
+ vx_samp=   1.65000517 
+ err= -40.32328851u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     5 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 449.94233484m
+ vx_hold=   1.65005673 
+ vx_samp=   1.65000520 
+ err= -57.66515943u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     6 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 549.92992445m
+ vx_hold=   1.65004736 
+ vx_samp=   1.65000519 
+ err= -70.07555455u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     7 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 649.92175273m
+ vx_hold=   1.65004069 
+ vx_samp=   1.65000519 
+ err= -78.24726820u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     8 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 749.91559678m
+ vx_hold=   1.65003543 
+ vx_samp=   1.65000519 
+ err= -84.40322396u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =     9 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 849.90888821m
+ vx_hold=   1.65003102 
+ vx_samp=   1.65000519 
+ err= -91.11179082u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    10 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold= 949.90501212m
+ vx_hold=   1.65002714 
+ vx_samp=   1.65000519 
+ err= -94.98788204u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    11 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.04989836 
+ vx_hold=   1.65002363 
+ vx_samp=   1.65000520 
+ err=-101.64429367u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    12 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.14989321 
+ vx_hold=   1.65002031 
+ vx_samp=   1.65000518 
+ err=-106.78747447u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    13 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.24988982 
+ vx_hold=   1.65001716 
+ vx_samp=   1.65000519 
+ err=-110.18362042u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    14 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.34988932 
+ vx_hold=   1.65001413 
+ vx_samp=   1.65000521 
+ err=-110.67995242u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    15 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.44989010 
+ vx_hold=   1.65001113 
+ vx_samp=   1.65000520 
+ err=-109.89545303u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    16 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.54989043 
+ vx_hold=   1.65000815 
+ vx_samp=   1.65000519 
+ err=-109.56841061u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    17 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.64988886 
+ vx_hold=   1.65000518 
+ vx_samp=   1.65000520 
+ err=-111.13690634u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    18 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.74988681 
+ vx_hold=   1.65000218 
+ vx_samp=   1.65000521 
+ err=-113.18968174u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    19 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.84988443 
+ vx_hold=   1.64999913 
+ vx_samp=   1.65000518 
+ err=-115.57092882u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    20 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   1.94988209 
+ vx_hold=   1.64999602 
+ vx_samp=   1.65000519 
+ err=-117.90705925u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    21 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.04987778 
+ vx_hold=   1.64999278 
+ vx_samp=   1.65000518 
+ err=-122.21811757u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    22 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.14987361 
+ vx_hold=   1.64998942 
+ vx_samp=   1.65000518 
+ err=-126.38827697u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    23 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.24986992 
+ vx_hold=   1.64998586 
+ vx_samp=   1.65000519 
+ err=-130.07890874u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    24 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.34986489 
+ vx_hold=   1.64998207 
+ vx_samp=   1.65000519 
+ err=-135.10716078u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    25 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.44986200 
+ vx_hold=   1.64997794 
+ vx_samp=   1.65000517 
+ err=-137.99515042u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    26 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.54985799 
+ vx_hold=   1.64997334 
+ vx_samp=   1.65000520 
+ err=-142.00542167u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    27 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.64985479 
+ vx_hold=   1.64996807 
+ vx_samp=   1.65000519 
+ err=-145.20861879u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    28 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.74985042 
+ vx_hold=   1.64996167 
+ vx_samp=   1.65000522 
+ err=-149.57998963u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    29 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.84984363 
+ vx_hold=   1.64995296 
+ vx_samp=   1.65000518 
+ err=-156.36614703u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    30 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   2.94982854 
+ vx_hold=   1.64993622 
+ vx_samp=   1.65000518 
+ err=-171.45930590u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    31 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   3.04975830 
+ vx_hold=   1.64986566 
+ vx_samp=   1.65000519 
+ err=-241.70213827u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    32 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   3.14944401 
+ vx_hold=   1.64955621 
+ vx_samp=   1.65000519 
+ err=-555.98717789u
+
+          ***** job concluded
+ **info** dc convergence successful at Newton-Raphson method 
+
+   *** data name = dcin , index =    33 ***
+
+ ******
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** transient analysis tnom=  25.000 temp=  27.000 ******
+ vo_hold=   3.24852256 
+ vx_hold=   1.64865283 
+ vx_samp=   1.65000518 
+ err=  -1.47744492m
+
+          ***** job concluded
+ ******  
+ * tb5: static accuracy, dc input swept 0.05 v - 3.25 v (33 points, 0.1 v step)
+
+ ****** job statistics summary tnom=  25.000 temp=  27.000 ******
+
+  ******  PrimeSim HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :    32
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      71 # elements   =      35
+  # resistors   =       2 # capacitors =       3 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       4
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =      26 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.02           1         359
+  transient        158.17     1650033    16567052     8269253 rev=      2911
+  readin             0.02
+  errchk             0.00
+  setup              0.00
+  output             0.00
+
+
+           peak memory used         91.62 megabytes
+           total cpu time          158.22 seconds
+           total elapsed time      165.79 seconds
+           job started at     09:52:58 12/13/2026
+           job ended   at     09:55:43 12/13/2026
+           job total runtime       165.79 seconds
+
+
+  lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        7.56(s)
